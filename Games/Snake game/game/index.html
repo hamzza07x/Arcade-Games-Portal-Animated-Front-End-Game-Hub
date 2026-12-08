@@ -3,147 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#080d0a">
+    <meta name="description" content="Play Snake — a classic arcade game with three difficulty levels, keyboard and touch controls, board themes, and local high scores.">
+    <title>Snake — Arcade Games Portal</title>
+
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-classic">
-    <div class="game-container">
-        <div class="menu-screen" id="mainMenu">
-            <h1 class="menu-title">SNAKE GAME</h1>
-            <button class="btn menu-btn" onclick="startGame()">
-                <i class="fas fa-play"></i> Start Game
-            </button>
-            <button class="btn menu-btn" onclick="showLevels()">
-                <i class="fas fa-layer-group"></i> Levels
-            </button>
-            <button class="btn menu-btn" onclick="showAbout()">
-                <i class="fas fa-info-circle"></i> About
-            </button>
-            <button class="btn menu-btn" onclick="showSettings()">
-                <i class="fas fa-cog"></i> Settings
-            </button>
+<body data-board="classic">
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="sk-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.7-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z" fill="currentColor"/></symbol>
+        <symbol id="sk-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-levels" viewBox="0 0 24 24"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.5V17M12 7h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+        <symbol id="sk-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.4-1 2.4-2.2 0-.8-.4-1.4-.4-2.1 0-1 .8-1.7 1.9-1.7H18A3 3 0 0 0 21 12a9 9 0 0 0-9-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="9.8" cy="7.6" r="1.1" fill="currentColor"/><circle cx="14.4" cy="7.3" r="1.1" fill="currentColor"/></symbol>
+        <symbol id="sk-home" viewBox="0 0 24 24"><path d="m4 10 8-6.5 8 6.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a4 4 0 0 0 4 4M17 6h3v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9.5h.01M9.5 9.5h.01M12.5 9.5h.01M15.5 9.5h.01M18 9.5h.01M7 12.8h.01M10 12.8h.01M13 12.8h.01M16 12.8h.01M8.5 15.8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="sk-swipe" viewBox="0 0 24 24"><path d="M8 13V6.5a2 2 0 1 1 4 0V11m0-1.5a2 2 0 1 1 4 0V12m0-1a2 2 0 1 1 4 0v4.5A6.5 6.5 0 0 1 13.5 22h-1a6.5 6.5 0 0 1-5.5-3.1L4.4 14a1.8 1.8 0 0 1 3-2L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+        <symbol id="sk-chevron-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-restart" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 5.7M4 5v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sk-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    </svg>
 
-            <div class="submenu" id="levelsMenu">
-                <button class="btn back-btn" onclick="showMainMenu()">
-                    <i class="fas fa-arrow-left"></i> Back
-                </button>
-                <button class="btn menu-btn difficulty-btn" onclick="setDifficulty('easy')">
-                    <i class="fas fa-leaf"></i> Easy
-                </button>
-                <button class="btn menu-btn difficulty-btn" onclick="setDifficulty('medium')">
-                    <i class="fas fa-star"></i> Medium
-                </button>
-                <button class="btn menu-btn difficulty-btn" onclick="setDifficulty('hard')">
-                    <i class="fas fa-fire"></i> Hard
-                </button>
-            </div>
+    <header class="topbar">
+        <a class="topbar__back" href="../index.html">
+            <svg aria-hidden="true"><use href="#sk-arrow-left"></use></svg>
+            Snake
+        </a>
+        <p class="topbar__brand">
+            <span class="topbar__mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M7 22.5h7.5a4 4 0 0 0 4-4v-3a4 4 0 0 1 4-4H25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="25" cy="11.5" r="2" fill="currentColor"/>
+                </svg>
+            </span>
+            Arcade <span class="topbar__divider" aria-hidden="true">/</span> <span class="topbar__cabinet">Cabinet 01</span>
+        </p>
+        <a class="topbar__all" href="../../../index.html">
+            <span>All cabinets</span>
+            <svg aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
+        </a>
+    </header>
 
-            <div class="submenu" id="aboutMenu">
-                <button class="btn back-btn" onclick="showMainMenu()">
-                    <i class="fas fa-arrow-left"></i> Back
-                </button>
-                <div style="text-align: left; margin-top: 20px;">
-                    <h4>Snake Game v1.0</h4>
-                    <p>Classic snake game with modern features!</p>
-                    <p><strong>Controls:</strong></p>
-                    <p>• Use arrow keys to move</p>
-                    <p>• Eat food to grow and score</p>
-                    <p>• Avoid hitting walls or yourself</p>
-                    <p><strong>Difficulty Levels:</strong></p>
-                    <p>• Easy: Slow pace, perfect for beginners</p>
-                    <p>• Medium: Moderate speed</p>
-                    <p>• Hard: Fast pace for experts</p>
+    <main class="game-shell">
+        <section class="menu-screen" id="menuScreen" aria-labelledby="menuTitle">
+            <div class="menu-screen__main">
+                <div class="menu-head">
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Insert coin · Free play</p>
+                    <h1 class="menu-title" id="menuTitle">Snake</h1>
+                    <p class="menu-tagline">Eat. Grow. Repeat.</p>
+                    <p class="menu-copy">Three speeds, local records, and a board that fits your mood. Pick a pace and see how long you last.</p>
                 </div>
-            </div>
 
-            <div class="submenu" id="settingsMenu">
-                <button class="btn back-btn" onclick="showMainMenu()">
-                    <i class="fas fa-arrow-left"></i> Back
-                </button>
-                <h4 style="margin-bottom: 20px;">Background Themes</h4>
-                <div>
-                    <div class="bg-option bg-classic" onclick="changeBackground('classic')" title="Classic"></div>
-                    <div class="bg-option bg-forest" onclick="changeBackground('forest')" title="Forest"></div>
-                    <div class="bg-option bg-ocean" onclick="changeBackground('ocean')" title="Ocean"></div>
-                    <div class="bg-option bg-sunset" onclick="changeBackground('sunset')" title="Sunset"></div>
-                    <div class="bg-option bg-galaxy" onclick="changeBackground('galaxy')" title="Galaxy"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="game-screen" id="gameScreen">
-            <div class="game-info">
-                <div>Score: <span id="score">0</span></div>
-                <div>Level: <span id="currentLevel">Easy</span></div>
-                <div>High Score: <span id="highScore">0</span></div>
-            </div>
-            <canvas id="gameCanvas" width="600" height="600"></canvas>
-            <div class="game-controls">
-                <p class="d-none d-md-block">Use arrow keys to control the snake | Press ESC to pause</p>
-                <p class="d-md-none">Swipe to control the snake</p>
-                
-                <div class="mobile-controls d-md-none mb-3">
-                    <div class="d-flex justify-content-center mb-2">
-                        <button class="btn btn-outline-light control-btn" id="upBtn">
-                            <i class="fas fa-chevron-up"></i>
+                <div class="menu-views">
+                    <div class="menu-view" id="mainMenu">
+                        <button class="menu-btn menu-btn--primary" id="startBtn" type="button">
+                            <span class="menu-btn__icon"><svg aria-hidden="true"><use href="#sk-play"></use></svg></span>
+                            <span class="menu-btn__text"><strong>Start game</strong><small>Enter or tap</small></span>
+                            <svg class="menu-btn__chevron" aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
                         </button>
+
+                        <div class="menu-grid">
+                            <button class="menu-btn" type="button" data-open="levels">
+                                <span class="menu-btn__icon"><svg aria-hidden="true"><use href="#sk-levels"></use></svg></span>
+                                <span class="menu-btn__text"><strong>Levels</strong><small>Current: <span id="selectedLevel">Easy</span></small></span>
+                            </button>
+                            <button class="menu-btn" type="button" data-open="about">
+                                <span class="menu-btn__icon"><svg aria-hidden="true"><use href="#sk-info"></use></svg></span>
+                                <span class="menu-btn__text"><strong>How to play</strong><small>Controls &amp; scoring</small></span>
+                            </button>
+                            <button class="menu-btn" type="button" data-open="settings">
+                                <span class="menu-btn__icon"><svg aria-hidden="true"><use href="#sk-palette"></use></svg></span>
+                                <span class="menu-btn__text"><strong>Board theme</strong><small>Five moods</small></span>
+                            </button>
+                            <a class="menu-btn" href="../../../index.html">
+                                <span class="menu-btn__icon"><svg aria-hidden="true"><use href="#sk-home"></use></svg></span>
+                                <span class="menu-btn__text"><strong>All cabinets</strong><small>Back to the arcade</small></span>
+                            </a>
+                        </div>
                     </div>
-                    <div class="d-flex justify-content-center gap-3">
-                        <button class="btn btn-outline-light control-btn" id="leftBtn">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <button class="btn btn-outline-light control-btn" id="rightBtn">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div>
-                    <div class="d-flex justify-content-center mt-2">
-                        <button class="btn btn-outline-light control-btn" id="downBtn">
-                            <i class="fas fa-chevron-down"></i>
-                        </button>
-                    </div>
-                </div>
-                
-                <button class="btn btn-secondary mt-2" onclick="pauseGame()">
-                    <i class="fas fa-pause"></i> Pause
-                </button>
-                <button class="btn btn-danger mt-2" onclick="backToMenu()">
-                    <i class="fas fa-home"></i> Menu
-                </button>
-            </div>
-        </div>
-    </div>
 
-    <div class="modal fade" id="gameOverModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">
-                        <i class="fas fa-skull-crossbones"></i> Game Over!
-                    </h5>
+                    <div class="menu-view" id="levelsMenu" hidden>
+                        <div class="menu-view__head">
+                            <button class="text-btn" type="button" data-back>
+                                <svg aria-hidden="true"><use href="#sk-arrow-left"></use></svg>
+                                Back
+                            </button>
+                            <p class="menu-view__title" id="levelsTitle" tabindex="-1">Choose a pace</p>
+                        </div>
+                        <div class="level-list">
+                            <button class="level-btn" type="button" data-level="easy" aria-pressed="true">
+                                <span class="level-btn__mark level-btn__mark--easy" aria-hidden="true"></span>
+                                <span class="level-btn__text"><strong>Easy</strong><small>Relaxed · 200 ms per move</small></span>
+                                <span class="level-btn__score"><small>Best</small><span data-score="easy">0</span></span>
+                            </button>
+                            <button class="level-btn" type="button" data-level="medium" aria-pressed="false">
+                                <span class="level-btn__mark level-btn__mark--medium" aria-hidden="true"></span>
+                                <span class="level-btn__text"><strong>Medium</strong><small>Steady · 130 ms per move</small></span>
+                                <span class="level-btn__score"><small>Best</small><span data-score="medium">0</span></span>
+                            </button>
+                            <button class="level-btn" type="button" data-level="hard" aria-pressed="false">
+                                <span class="level-btn__mark level-btn__mark--hard" aria-hidden="true"></span>
+                                <span class="level-btn__text"><strong>Hard</strong><small>Feverish · 80 ms per move</small></span>
+                                <span class="level-btn__score"><small>Best</small><span data-score="hard">0</span></span>
+                            </button>
+                        </div>
+                        <p class="menu-view__note">Changing the pace starts fresh on your next run. Records are kept per level.</p>
+                    </div>
+
+                    <div class="menu-view" id="aboutMenu" hidden>
+                        <div class="menu-view__head">
+                            <button class="text-btn" type="button" data-back>
+                                <svg aria-hidden="true"><use href="#sk-arrow-left"></use></svg>
+                                Back
+                            </button>
+                            <p class="menu-view__title" id="aboutTitle" tabindex="-1">How to play</p>
+                        </div>
+                        <div class="guide-list">
+                            <div class="guide-row">
+                                <span class="guide-row__icon"><svg aria-hidden="true"><use href="#sk-keyboard"></use></svg></span>
+                                <span><strong>Steer</strong><small>Arrow keys or W A S D. Press Esc to pause.</small></span>
+                            </div>
+                            <div class="guide-row">
+                                <span class="guide-row__icon"><svg aria-hidden="true"><use href="#sk-swipe"></use></svg></span>
+                                <span><strong>Touch</strong><small>Swipe the board or use the on-screen pad on mobile.</small></span>
+                            </div>
+                            <div class="guide-row">
+                                <span class="guide-row__icon"><svg aria-hidden="true"><use href="#sk-trophy"></use></svg></span>
+                                <span><strong>Score</strong><small>Each apple adds 10 points and one segment. Walls and your own tail end the run.</small></span>
+                            </div>
+                        </div>
+                        <p class="menu-view__note">Tip: plan one turn ahead. The snake gets longer fast.</p>
+                    </div>
+
+                    <div class="menu-view" id="settingsMenu" hidden>
+                        <div class="menu-view__head">
+                            <button class="text-btn" type="button" data-back>
+                                <svg aria-hidden="true"><use href="#sk-arrow-left"></use></svg>
+                                Back
+                            </button>
+                            <p class="menu-view__title" id="settingsTitle" tabindex="-1">Board theme</p>
+                        </div>
+                        <div class="board-themes" role="group" aria-label="Choose a board theme">
+                            <button class="theme-swatch" type="button" data-board-theme="classic" aria-pressed="true">
+                                <span class="theme-swatch__chip theme-swatch__chip--classic" aria-hidden="true"></span>
+                                <span>Classic</span>
+                            </button>
+                            <button class="theme-swatch" type="button" data-board-theme="forest" aria-pressed="false">
+                                <span class="theme-swatch__chip theme-swatch__chip--forest" aria-hidden="true"></span>
+                                <span>Forest</span>
+                            </button>
+                            <button class="theme-swatch" type="button" data-board-theme="ocean" aria-pressed="false">
+                                <span class="theme-swatch__chip theme-swatch__chip--ocean" aria-hidden="true"></span>
+                                <span>Ocean</span>
+                            </button>
+                            <button class="theme-swatch" type="button" data-board-theme="sunset" aria-pressed="false">
+                                <span class="theme-swatch__chip theme-swatch__chip--sunset" aria-hidden="true"></span>
+                                <span>Sunset</span>
+                            </button>
+                            <button class="theme-swatch" type="button" data-board-theme="galaxy" aria-pressed="false">
+                                <span class="theme-swatch__chip theme-swatch__chip--galaxy" aria-hidden="true"></span>
+                                <span>Galaxy</span>
+                            </button>
+                        </div>
+                        <p class="menu-view__note">The theme changes the board and ambient glow. Your choice is saved for next time.</p>
+                    </div>
                 </div>
-                <div class="modal-body text-center">
-                    <h4>Final Score: <span id="finalScore">0</span></h4>
-                    <p id="newHighScore" class="text-warning hidden">
-                        <i class="fas fa-trophy"></i> New High Score!
-                    </p>
-                    <p>Better luck next time!</p>
+            </div>
+
+            <aside class="menu-rail" aria-label="Records and controls">
+                <div class="rail-card">
+                    <p class="rail-label"><svg aria-hidden="true"><use href="#sk-trophy"></use></svg>Local records</p>
+                    <ul class="record-list">
+                        <li><span>Easy</span><span data-score="easy">0</span></li>
+                        <li><span>Medium</span><span data-score="medium">0</span></li>
+                        <li><span>Hard</span><span data-score="hard">0</span></li>
+                    </ul>
+                    <p class="rail-note">Saved in this browser only.</p>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-success" onclick="restartGame()">
-                        <i class="fas fa-redo"></i> Play Again
+                <div class="rail-card rail-card--quiet">
+                    <p class="rail-label"><svg aria-hidden="true"><use href="#sk-keyboard"></use></svg>Quick controls</p>
+                    <div class="quick-keys">
+                        <span><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> Steer</span>
+                        <span><kbd>Esc</kbd> Pause</span>
+                    </div>
+                    <p class="rail-note">On touch screens, swipe the board or use the pad.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="game-screen" id="gameScreen" aria-label="Snake playfield" hidden>
+            <div class="scorebar">
+                <div class="scorebar__item scorebar__item--main">
+                    <span>Score</span>
+                    <strong id="score">0</strong>
+                </div>
+                <div class="scorebar__item">
+                    <span>Level</span>
+                    <strong id="currentLevel">Easy</strong>
+                </div>
+                <div class="scorebar__item">
+                    <span>Best</span>
+                    <strong id="highScore">0</strong>
+                </div>
+            </div>
+
+            <div class="board-frame">
+                <div class="board-frame__bar">
+                    <span>Playfield / 01</span>
+                    <span class="board-status"><span class="board-status__dot" aria-hidden="true"></span><span id="boardStatus">Live</span></span>
+                </div>
+                <div class="board-wrap">
+                    <canvas id="gameCanvas" width="600" height="600" tabindex="0" aria-label="Snake playfield. Use arrow keys or WASD to steer.">
+                        Your browser does not support the canvas element. Please use a modern browser to play.
+                    </canvas>
+                    <div class="paused-badge" id="pauseBadge" hidden>
+                        <span>Paused</span>
+                        <small>Press Esc to resume</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-actions">
+                <p class="game-hint">
+                    <svg aria-hidden="true"><use href="#sk-keyboard"></use></svg>
+                    <span class="game-hint__desktop">Arrows or WASD · Esc pauses</span>
+                    <span class="game-hint__touch">Swipe the board or use the pad</span>
+                </p>
+                <div class="game-actions__buttons">
+                    <button class="btn btn--quiet" id="pauseBtn" type="button" aria-pressed="false">
+                        <svg aria-hidden="true"><use href="#sk-pause"></use></svg>
+                        <span id="pauseLabel">Pause</span>
                     </button>
-                    <button type="button" class="btn btn-secondary" onclick="backToMenu()">
-                        <i class="fas fa-home"></i> Main Menu
+                    <button class="btn btn--quiet" id="menuBtn" type="button">
+                        <svg aria-hidden="true"><use href="#sk-home"></use></svg>
+                        Menu
                     </button>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
+            <div class="dpad" aria-label="On-screen direction controls">
+                <button class="dpad__btn dpad__btn--up" type="button" data-dir="up" aria-label="Move up">
+                    <svg aria-hidden="true"><use href="#sk-chevron-up"></use></svg>
+                </button>
+                <button class="dpad__btn dpad__btn--left" type="button" data-dir="left" aria-label="Move left">
+                    <svg aria-hidden="true"><use href="#sk-chevron-left"></use></svg>
+                </button>
+                <button class="dpad__btn dpad__btn--right" type="button" data-dir="right" aria-label="Move right">
+                    <svg aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
+                </button>
+                <button class="dpad__btn dpad__btn--down" type="button" data-dir="down" aria-label="Move down">
+                    <svg aria-hidden="true"><use href="#sk-chevron-down"></use></svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Personal records stay on this device.</span>
+        <a href="../../../index.html">Arcade Games Portal <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <dialog class="result-dialog" id="gameOverDialog" aria-labelledby="resultTitle">
+        <div class="result-dialog__inner">
+            <p class="result-kicker">Run complete</p>
+            <h2 id="resultTitle">Game over</h2>
+            <p class="result-score"><span id="finalScore">0</span><small>points</small></p>
+            <p class="result-best" id="newHighScore" hidden>
+                <svg aria-hidden="true"><use href="#sk-trophy"></use></svg>
+                New personal best
+            </p>
+            <p class="result-copy">The cabinet remembers your best. Ready for one more run?</p>
+            <div class="result-actions">
+                <button class="btn btn--primary" id="restartBtn" type="button">
+                    <svg aria-hidden="true"><use href="#sk-restart"></use></svg>
+                    Play again
+                </button>
+                <button class="btn btn--quiet" id="menuFromDialog" type="button">
+                    Main menu
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js" defer></script>
 </body>
 </html>

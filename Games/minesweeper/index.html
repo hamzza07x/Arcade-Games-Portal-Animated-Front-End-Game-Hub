@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Play Minesweeper in the Arcade Games Portal. Read the numbers, flag the mines, and clear the field.">
+    <meta name="theme-color" content="#090c0a">
+    <title>Minesweeper — Arcade Games Portal</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('arcade-theme');
+                document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="../_shared/arcade-game.css">
+    <style>
+        .mine-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .45rem;
+            padding: .7rem .8rem 0;
+        }
+
+        .mine-controls .g-seg button {
+            min-height: 30px;
+            padding: .26rem .6rem;
+            font-size: .63rem;
+        }
+
+        .mine-flag {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            min-height: 34px;
+            padding: .35rem .7rem;
+            border: 1px solid var(--g-line);
+            border-radius: 999px;
+            background: var(--g-surface);
+            color: var(--g-ink-2);
+            font-size: .68rem;
+            font-weight: 600;
+        }
+
+        .mine-flag svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .mine-flag[aria-pressed="true"] {
+            color: var(--g-amber);
+            border-color: rgba(255, 176, 114, .38);
+            background: var(--g-amber-soft);
+        }
+
+        .mine-scroll {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: .75rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--stage-line) transparent;
+        }
+
+        .mine-board {
+            display: grid;
+            grid-template-columns: repeat(var(--cols, 9), var(--cell, 38px));
+            grid-auto-rows: var(--cell, 38px);
+            gap: 2px;
+            width: max-content;
+            margin-inline: auto;
+            padding: 6px;
+            border: 1px solid rgba(197, 235, 209, .14);
+            border-radius: 10px;
+            background: #0a140f;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 18px 36px -26px #000;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .mine-board[data-difficulty="beginner"] { --cell: clamp(30px, 8vw, 38px); }
+        .mine-board[data-difficulty="intermediate"] { --cell: clamp(23px, 5.2vw, 30px); }
+        .mine-board[data-difficulty="expert"] { --cell: clamp(21px, 4vw, 26px); }
+
+        .mine-cell {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(145deg, #264436, #1a3026);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 -1px 0 rgba(0, 0, 0, .25);
+            color: #e6f2e8;
+            font-family: var(--g-font-mono);
+            font-size: calc(var(--cell, 38px) * .46);
+            font-weight: 700;
+            line-height: 1;
+            transition: background-color .1s var(--g-ease-soft), transform .1s var(--g-ease-soft);
+        }
+
+        .mine-cell:hover:not(.is-revealed):not(:disabled) {
+            background: linear-gradient(145deg, #315844, #214233);
+        }
+
+        .mine-cell:active:not(.is-revealed):not(:disabled) {
+            transform: scale(.94);
+        }
+
+        .mine-cell.is-revealed {
+            background: #0d1913;
+            box-shadow: inset 0 0 0 1px rgba(197, 235, 209, .055);
+            cursor: default;
+        }
+
+        .mine-cell.is-flagged {
+            color: #ff9b7d;
+        }
+
+        .mine-cell.is-flagged svg {
+            width: 55%;
+            height: 55%;
+        }
+
+        .mine-cell.is-mine {
+            background: #e06b4d;
+        }
+
+        .mine-cell.is-wrong {
+            background: #4a2b24;
+        }
+
+        .mine-cell.is-mine svg,
+        .mine-cell.is-wrong svg {
+            color: #2a1510;
+        }
+
+        .mine-cell.is-revealed[data-number="1"] { color: #7fb7ff; }
+        .mine-cell.is-revealed[data-number="2"] { color: #7fe1a6; }
+        .mine-cell.is-revealed[data-number="3"] { color: #ff9b88; }
+        .mine-cell.is-revealed[data-number="4"] { color: #c6a6ff; }
+        .mine-cell.is-revealed[data-number="5"] { color: #e8be7a; }
+        .mine-cell.is-revealed[data-number="6"] { color: #7bd8d3; }
+        .mine-cell.is-revealed[data-number="7"] { color: #e8e3d2; }
+        .mine-cell.is-revealed[data-number="8"] { color: #b7bdb3; }
+
+        .mine-status {
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem .85rem .75rem;
+            color: var(--g-ink-3);
+            font-size: .67rem;
+        }
+
+        .mine-status::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            flex: none;
+            border-radius: 50%;
+            background: var(--g-green-deep);
+        }
+
+        .mine-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .45rem;
+            margin-top: .65rem;
+        }
+
+        .mine-toolbar .g-chip {
+            margin-left: auto;
+        }
+
+        @media (max-width: 620px) {
+            .mine-scroll {
+                padding: .5rem;
+            }
+
+            .mine-controls {
+                padding: .55rem .6rem 0;
+            }
+
+            .mine-toolbar .g-chip {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="g-shell">
+        <header class="g-nav">
+            <a class="g-brand" href="../../index.html" aria-label="Arcade Games Portal — home">
+                <span class="g-brand__mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M7 22.5h7.5a4 4 0 0 0 4-4v-3a4 4 0 0 1 4-4H25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="25" cy="11.5" r="2" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="g-brand__text">
+                    <span class="g-brand__name">Arcade</span>
+                    <span class="g-brand__sub">Games Portal</span>
+                </span>
+            </a>
+            <div class="g-nav__right">
+                <span class="g-nav__cat">Puzzle</span>
+                <button class="g-theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+                    <span class="g-theme__track" aria-hidden="true">
+                        <span class="g-theme__thumb"></span>
+                        <svg class="g-theme__icon g-theme__icon--sun" width="12" height="12"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <svg class="g-theme__icon g-theme__icon--moon" width="12" height="12"><path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    </span>
+                </button>
+                <a class="g-back" href="../../index.html#games">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>All games</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="g-main">
+            <section class="g-hero">
+                <p class="g-eyebrow"><span class="g-dot" aria-hidden="true"></span>Puzzle · 1 player</p>
+                <h1>Minesweeper</h1>
+                <p class="g-lede">Read the numbers, flag the mines, and clear the field without a wrong step. The first click is always safe; the rest is on you.</p>
+                <div class="g-chips">
+                    <span class="g-chip">Tap · right-click</span>
+                    <span class="g-chip">First click safe</span>
+                    <span class="g-chip">3 difficulties</span>
+                    <span class="g-chip">Best times</span>
+                </div>
+            </section>
+
+            <div class="g-layout">
+                <section class="g-card g-card--stage" aria-label="Minesweeper game">
+                    <div class="g-stage g-stage--flush">
+                        <div class="mine-controls">
+                            <div class="g-seg" role="group" aria-label="Difficulty">
+                                <button type="button" class="is-active" data-difficulty="beginner" aria-pressed="true">Beginner</button>
+                                <button type="button" data-difficulty="intermediate" aria-pressed="false">Intermediate</button>
+                                <button type="button" data-difficulty="expert" aria-pressed="false">Expert</button>
+                            </div>
+                            <button class="mine-flag" type="button" data-flag-mode aria-pressed="false" title="When on, tapping marks a flag instead of revealing">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                Flag mode
+                            </button>
+                        </div>
+
+                        <div class="mine-scroll">
+                            <div class="mine-board" id="mineBoard" data-difficulty="beginner" style="--cols:9" role="grid" aria-label="Minesweeper field"></div>
+                        </div>
+
+                        <p class="mine-status" data-status aria-live="polite">First click is always safe. Start anywhere.</p>
+
+                        <div class="g-overlay is-visible" id="mineOverlay" role="dialog" aria-labelledby="mineOverlayTitle">
+                            <div class="g-overlay__card">
+                                <p class="g-eyebrow" id="mineOverlayEyebrow">Puzzle</p>
+                                <h2 class="g-overlay__title" id="mineOverlayTitle">Clear the field.</h2>
+                                <p class="g-overlay__text" id="mineOverlayText">Reveal every safe square. Numbers count the mines touching that cell. Flag what you cannot clear.</p>
+                                <div class="g-overlay__score" id="mineOverlayStats" hidden>
+                                    <span>Time<strong data-overlay-time>0:00</strong></span>
+                                    <span>Cleared<strong data-overlay-cleared>0</strong></span>
+                                </div>
+                                <div class="g-overlay__actions">
+                                    <button class="g-btn g-btn--primary g-btn--wide" type="button" data-overlay-primary>Start sweeping</button>
+                                    <button class="g-btn g-btn--quiet g-btn--wide" type="button" data-overlay-secondary hidden>Back to arcade</button>
+                                </div>
+                                <p class="g-overlay__hint" id="mineOverlayHint">Press Enter to start</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="g-hud" aria-live="polite">
+                        <div class="g-stat"><span>Mines left</span><strong data-mines>10</strong></div>
+                        <div class="g-stat"><span>Time</span><strong data-time>0:00</strong></div>
+                        <div class="g-stat"><span>Best</span><strong data-best>—</strong></div>
+                        <div class="g-stat"><span>Size</span><strong data-size>9×9</strong></div>
+                    </div>
+
+                    <div class="mine-toolbar">
+                        <button class="g-btn g-btn--primary g-btn--small" type="button" data-new>New field</button>
+                        <span class="g-spacer"></span>
+                        <span class="g-chip">Right-click or hold to flag</span>
+                    </div>
+                </section>
+
+                <aside class="g-side">
+                    <section class="g-panel">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.5 5 13h5.2l-1 8.5L19 10h-5.4l-.4-7.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                            How to play
+                        </div>
+                        <h2>Numbers never lie.</h2>
+                        <ul class="g-rules">
+                            <li>The first square you open is always mine-free.</li>
+                            <li>A number tells you how many mines touch that square.</li>
+                            <li>Right-click, long-press or use flag mode to mark a mine.</li>
+                            <li>Clear every safe square to win. One mine ends the field.</li>
+                        </ul>
+                    </section>
+
+                    <section class="g-panel">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9.5h.01M9.5 9.5h.01M12.5 9.5h.01M15.5 9.5h.01M18 9.5h.01M8.5 15.8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            Controls
+                        </div>
+                        <div class="g-control-list">
+                            <div class="g-control-row"><span>Reveal</span><span>Click / tap</span></div>
+                            <div class="g-control-row"><span>Flag</span><span>Right-click / hold</span></div>
+                            <div class="g-control-row"><span>Flag mode</span><span>Tap toggles flags</span></div>
+                            <div class="g-control-row"><span>Keyboard</span><span>Tab + Enter</span></div>
+                        </div>
+                    </section>
+
+                    <section class="g-panel g-panel--best">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a4 4 0 0 0 4 4M17 6h3v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Personal best
+                        </div>
+                        <div class="g-bestline"><span>This difficulty</span><strong data-best-side>—</strong></div>
+                        <p>Best times are stored separately for each difficulty.</p>
+                    </section>
+
+                    <a class="g-panel g-panel--link" href="../../index.html#games">
+                        Back to all games
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="g-foot">
+            <span>Arcade Games Portal · Minesweeper</span>
+            <a href="../../index.html#games">All games</a>
+        </footer>
+    </div>
+
+    <script src="../_shared/arcade-game.js" defer></script>
+    <script src="game.js" defer></script>
+</body>
+</html>

@@ -3,61 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game - Landing Page</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#080d0a">
+    <meta name="description" content="Play Snake — a classic arcade game rebuilt for the browser with three difficulty levels, keyboard and touch controls, and local high scores.">
+    <title>Snake — Arcade Games Portal</title>
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loader">
-            <div class="snake-loader"></div>
-        </div>
-        <div class="loading-text">Loading Snake Game...</div>
-        <div class="loading-progress">
-            <div class="loading-bar"></div>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="lg-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.7-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z" fill="currentColor"/></symbol>
+        <symbol id="lg-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="lg-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="lg-gamepad" viewBox="0 0 24 24"><path d="M7.5 8h9c2.6 0 4.3 2 4.7 4.6l.5 3.1c.2 1.4-1.5 2.3-2.5 1.3l-2.3-2.2H7.1l-2.3 2.2c-1 1-2.7.1-2.5-1.3l.5-3.1C3.2 10 4.9 8 7.5 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11.2v3M6.5 12.7h3M15.5 11.7h.01M17.6 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="lg-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a4 4 0 0 0 4 4M17 6h3v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="lg-mobile" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="lg-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9.5h.01M9.5 9.5h.01M12.5 9.5h.01M15.5 9.5h.01M18 9.5h.01M7 12.8h.01M10 12.8h.01M13 12.8h.01M16 12.8h.01M8.5 15.8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="lg-spark" viewBox="0 0 24 24"><path d="M12 3c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite" aria-label="Loading Snake">
+        <div class="loading-card">
+            <div class="loading-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M7 22.5h7.5a4 4 0 0 0 4-4v-3a4 4 0 0 1 4-4H25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="25" cy="11.5" r="2" fill="currentColor"/>
+                </svg>
+            </div>
+            <p class="loading-brand">Arcade</p>
+            <p class="loading-text">Loading Snake</p>
+            <div class="loading-progress"><div class="loading-bar"></div></div>
         </div>
     </div>
 
     <div class="landing-page" id="landingPage">
-        <div class="bg-animation" id="bgAnimation"></div>
+        <div class="bg-animation" id="bgAnimation" aria-hidden="true"></div>
 
-        <div class="content-container">
-            <h1 class="game-title">SNAKE GAME</h1>
-            <p class="game-subtitle">Classic Gaming Experience Reimagined</p>
-            
-            <div class="play-button-container">
-                <div class="pulse-ring"></div>
-                <button class="play-button" id="playBtn">
-                    <i class="fas fa-play"></i> PLAY NOW
-                </button>
-            </div>
-        </div>
+        <header class="game-header">
+            <a class="cabinet-home" href="../../index.html">
+                <span class="cabinet-home__mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M7 22.5h7.5a4 4 0 0 0 4-4v-3a4 4 0 0 1 4-4H25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="25" cy="11.5" r="2" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>All cabinets</span>
+            </a>
+            <span class="cabinet-status">
+                <span class="cabinet-status__dot" aria-hidden="true"></span>
+                Cabinet 01 · Online
+            </span>
+        </header>
 
-        <div class="features">
+        <main class="content-container">
+            <div class="hero-column">
+                <p class="eyebrow">
+                    <span class="eyebrow__dot" aria-hidden="true"></span>
+                    Free play · No account
+                </p>
+                <h1 class="game-title">Snake</h1>
+                <p class="game-subtitle">Eat. Grow. Repeat.</p>
+                <p class="game-description">
+                    The original time-killer, rebuilt for the modern screen. Three speeds,
+                    crisp keyboard and touch controls, and a high score that lives in your
+                    browser — not on a leaderboard you'll never crack.
+                </p>
+
+                <div class="play-button-container">
+                    <button class="play-button" id="playBtn" type="button">
+                        <svg class="play-button__icon" aria-hidden="true"><use href="#lg-play"></use></svg>
+                        Play now
+                        <svg class="play-button__arrow" aria-hidden="true"><use href="#lg-arrow-right"></use></svg>
+                    </button>
+                    <span class="play-hint">
+                        <span class="play-hint__desktop">Enter to start · Esc to pause</span>
+                        <span class="play-hint__touch">Tap to start · Swipe to steer</span>
+                    </span>
+                </div>
+
+                <div class="hero-meta">
+                    <span><svg aria-hidden="true"><use href="#lg-keyboard"></use></svg>Arrow keys</span>
+                    <span><svg aria-hidden="true"><use href="#lg-mobile"></use></svg>Swipe &amp; tap</span>
+                    <span><svg aria-hidden="true"><use href="#lg-trophy"></use></svg>Local high scores</span>
+                </div>
+            </div>
+
+            <div class="art-column" aria-hidden="true">
+                <div class="art-frame">
+                    <div class="art-hud">
+                        <span>Playfield 01</span>
+                        <span>Ready</span>
+                    </div>
+                    <svg class="art-board" viewBox="0 0 520 520" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <radialGradient id="landing-glow" cx=".25" cy=".15" r=".85">
+                                <stop offset="0" stop-color="#ffb36b" stop-opacity=".24"/>
+                                <stop offset=".6" stop-color="#ffb36b" stop-opacity="0"/>
+                            </radialGradient>
+                            <pattern id="landing-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+                                <path d="M26 0H0v26" fill="none" stroke="#a7eab9" stroke-opacity=".09" stroke-width="1"/>
+                            </pattern>
+                            <linearGradient id="landing-snake" x1=".1" y1=".9" x2=".9" y2=".1">
+                                <stop offset="0" stop-color="#45b36e"/>
+                                <stop offset="1" stop-color="#c4f6d1"/>
+                            </linearGradient>
+                            <filter id="landing-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".5"/>
+                            </filter>
+                        </defs>
+                        <rect width="520" height="520" fill="#0d2117"/>
+                        <rect width="520" height="520" fill="url(#landing-grid)"/>
+                        <rect width="520" height="520" fill="url(#landing-glow)"/>
+                        <circle cx="470" cy="42" r="130" fill="#7bdc9a" opacity=".06"/>
+                        <path d="M78 400h152a48 48 0 0 0 48-48v-70a48 48 0 0 1 48-48h76" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 12)" filter="url(#landing-shadow)"/>
+                        <path d="M78 400h152a48 48 0 0 0 48-48v-70a48 48 0 0 1 48-48h76" fill="none" stroke="url(#landing-snake)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M78 400h152a48 48 0 0 0 48-48v-70a48 48 0 0 1 48-48h76" fill="none" stroke="#f1fff4" stroke-opacity=".2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 -6)"/>
+                        <g class="board-head">
+                            <circle cx="398" cy="234" r="29" fill="#b4f6c7"/>
+                            <circle cx="398" cy="234" r="29" fill="none" stroke="#f1fff4" stroke-opacity=".35" stroke-width="2"/>
+                            <circle cx="408" cy="227" r="3.2" fill="#143522"/>
+                            <circle cx="418" cy="227" r="3.2" fill="#143522"/>
+                            <path d="M407 243c3 3 7 3 10 0" fill="none" stroke="#2c6b43" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <g class="board-food">
+                            <circle cx="446" cy="142" r="17" fill="#ff8a4c"/>
+                            <circle cx="440" cy="136" r="4" fill="#ffd0ae" opacity=".8"/>
+                            <path d="M446 124c2-8 8-12 15-12-1 8-7 13-15 12Z" fill="#8fdd9f"/>
+                        </g>
+                        <g class="board-dots" fill="#cfe8d8" fill-opacity=".35">
+                            <circle cx="78" cy="460" r="4"/>
+                            <circle cx="100" cy="460" r="4"/>
+                            <circle cx="122" cy="460" r="4"/>
+                        </g>
+                    </svg>
+                    <div class="art-caption">
+                        <span class="art-caption__label">Input</span>
+                        <span>Keys, swipe or tap</span>
+                    </div>
+                    <div class="art-chip">
+                        <svg aria-hidden="true"><use href="#lg-spark"></use></svg>
+                        3 difficulty levels
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="features">
             <div class="feature-item">
-                <i class="fas fa-gamepad feature-icon"></i>
-                <span class="feature-text">Easy Controls</span>
+                <span class="feature-icon"><svg aria-hidden="true"><use href="#lg-gamepad"></use></svg></span>
+                <span class="feature-text">Easy controls</span>
             </div>
             <div class="feature-item">
-                <i class="fas fa-trophy feature-icon" style="animation-delay: 0.2s;"></i>
-                <span class="feature-text">High Scores</span>
+                <span class="feature-icon"><svg aria-hidden="true"><use href="#lg-trophy"></use></svg></span>
+                <span class="feature-text">High scores</span>
             </div>
             <div class="feature-item">
-                <i class="fas fa-mobile-alt feature-icon" style="animation-delay: 0.4s;"></i>
-                <span class="feature-text">Mobile Ready</span>
+                <span class="feature-icon"><svg aria-hidden="true"><use href="#lg-mobile"></use></svg></span>
+                <span class="feature-text">Mobile ready</span>
             </div>
+            <span class="features__note">No installs. No sign-ups. Just one more run.</span>
+        </footer>
+    </div>
+
+    <div class="transition-overlay" id="transitionOverlay" role="status" aria-live="polite">
+        <div class="transition-card">
+            <div class="transition-loader" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <p>Inserting coin</p>
+            <span class="transition-text">Loading Snake</span>
+            <span class="transition-line" aria-hidden="true"><span></span></span>
         </div>
     </div>
 
-    <div class="transition-overlay" id="transitionOverlay">
-        <div class="loader">
-            <div class="snake-loader"></div>
-        </div>
-        <div class="transition-text">Get Ready!</div>
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

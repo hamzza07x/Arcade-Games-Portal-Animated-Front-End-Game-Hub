@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Play Breakout in the Arcade Games Portal. Clear every brick with three lives and an escalating ball.">
+    <meta name="theme-color" content="#090c0a">
+    <title>Breakout — Arcade Games Portal</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('arcade-theme');
+                document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="../_shared/arcade-game.css">
+    <style>
+        .breakout-frame {
+            width: 100%;
+            padding: clamp(.45rem, 1.6vw, .7rem);
+        }
+
+        .breakout-frame canvas {
+            width: 100%;
+            height: auto;
+            border: 1px solid rgba(197, 235, 209, .13);
+            border-radius: 12px;
+            background: #060d09;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .breakout-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .45rem;
+            margin-top: .65rem;
+        }
+
+        .breakout-toolbar .g-chip {
+            margin-left: auto;
+        }
+
+        @media (max-width: 620px) {
+            .breakout-frame {
+                padding: .4rem;
+            }
+
+            .breakout-toolbar .g-btn {
+                flex: 1;
+            }
+
+            .breakout-toolbar .g-chip {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="g-shell">
+        <header class="g-nav">
+            <a class="g-brand" href="../../index.html" aria-label="Arcade Games Portal — home">
+                <span class="g-brand__mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M7 22.5h7.5a4 4 0 0 0 4-4v-3a4 4 0 0 1 4-4H25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="25" cy="11.5" r="2" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="g-brand__text">
+                    <span class="g-brand__name">Arcade</span>
+                    <span class="g-brand__sub">Games Portal</span>
+                </span>
+            </a>
+            <div class="g-nav__right">
+                <span class="g-nav__cat">Classic Arcade</span>
+                <button class="g-theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+                    <span class="g-theme__track" aria-hidden="true">
+                        <span class="g-theme__thumb"></span>
+                        <svg class="g-theme__icon g-theme__icon--sun" width="12" height="12"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <svg class="g-theme__icon g-theme__icon--moon" width="12" height="12"><path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    </span>
+                </button>
+                <a class="g-back" href="../../index.html#games">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>All games</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="g-main">
+            <section class="g-hero">
+                <p class="g-eyebrow"><span class="g-dot" aria-hidden="true"></span>Classic Arcade · 1 player</p>
+                <h1>Breakout</h1>
+                <p class="g-lede">Bounce the ball, clear every brick, and keep the paddle underneath it. Three lives, escalating speed, and a stubborn last row.</p>
+                <div class="g-chips">
+                    <span class="g-chip">Mouse · arrows</span>
+                    <span class="g-chip">3 lives</span>
+                    <span class="g-chip">Endless levels</span>
+                    <span class="g-chip">Local best</span>
+                </div>
+            </section>
+
+            <div class="g-layout">
+                <section class="g-card g-card--stage" aria-label="Breakout game">
+                    <div class="g-stage g-stage--flush">
+                        <div class="breakout-frame">
+                            <canvas id="breakoutCanvas" width="800" height="560" aria-label="Breakout court">Your browser needs canvas support to play Breakout.</canvas>
+                        </div>
+
+                        <div class="g-overlay is-visible" id="breakoutOverlay" role="dialog" aria-labelledby="breakoutOverlayTitle">
+                            <div class="g-overlay__card">
+                                <p class="g-eyebrow" id="breakoutOverlayEyebrow">Classic Arcade</p>
+                                <h2 class="g-overlay__title" id="breakoutOverlayTitle">Bring down the wall.</h2>
+                                <p class="g-overlay__text" id="breakoutOverlayText">Move the paddle with arrows or the mouse. Launch with Space or a tap, and do not let the ball fall.</p>
+                                <div class="g-overlay__score" id="breakoutOverlayStats" hidden>
+                                    <span>Score<strong data-overlay-score>0</strong></span>
+                                    <span>Level<strong data-overlay-level>1</strong></span>
+                                </div>
+                                <div class="g-overlay__actions">
+                                    <button class="g-btn g-btn--primary g-btn--wide" type="button" data-overlay-primary>Start game</button>
+                                    <button class="g-btn g-btn--quiet g-btn--wide" type="button" data-overlay-secondary hidden>Back to arcade</button>
+                                </div>
+                                <p class="g-overlay__hint" id="breakoutOverlayHint">Press Enter to start</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="g-hud" aria-live="polite">
+                        <div class="g-stat"><span>Score</span><strong data-score>0</strong></div>
+                        <div class="g-stat"><span>Level</span><strong data-level>1</strong></div>
+                        <div class="g-stat"><span>Lives</span><strong data-lives>3</strong></div>
+                        <div class="g-stat"><span>Best</span><strong data-best>—</strong></div>
+                    </div>
+
+                    <div class="breakout-toolbar">
+                        <button class="g-btn g-btn--quiet g-btn--small" type="button" data-launch disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.7-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z" fill="currentColor"/></svg>
+                            Launch ball
+                        </button>
+                        <button class="g-btn g-btn--quiet g-btn--small" type="button" data-pause disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <span data-pause-label>Pause</span>
+                        </button>
+                        <button class="g-btn g-btn--quiet g-btn--small" type="button" data-restart>Restart</button>
+                        <span class="g-chip">Drag to move</span>
+                    </div>
+                </section>
+
+                <aside class="g-side">
+                    <section class="g-panel">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.5 5 13h5.2l-1 8.5L19 10h-5.4l-.4-7.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                            How to play
+                        </div>
+                        <h2>One paddle. One ball.</h2>
+                        <ul class="g-rules">
+                            <li>Clear every brick in the wall to advance a level.</li>
+                            <li>Catch the ball with the centre of the paddle for a straighter return.</li>
+                            <li>Edges send it wide; the speed climbs with every level.</li>
+                            <li>You have three lives. Losing the ball costs one.</li>
+                        </ul>
+                    </section>
+
+                    <section class="g-panel">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9.5h.01M9.5 9.5h.01M12.5 9.5h.01M15.5 9.5h.01M18 9.5h.01M8.5 15.8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            Controls
+                        </div>
+                        <div class="g-control-list">
+                            <div class="g-control-row"><span>Move paddle</span><span class="g-keys"><span class="g-key">←</span><span class="g-key">→</span></span></div>
+                            <div class="g-control-row"><span>Alternative</span><span class="g-keys"><span class="g-key">A</span><span class="g-key">D</span></span></div>
+                            <div class="g-control-row"><span>Mouse / touch</span><span>Slide to move</span></div>
+                            <div class="g-control-row"><span>Launch</span><span class="g-keys"><span class="g-key">Space</span></span></div>
+                            <div class="g-control-row"><span>Pause</span><span class="g-keys"><span class="g-key">P</span><span class="g-key">Esc</span></span></div>
+                        </div>
+                    </section>
+
+                    <section class="g-panel g-panel--best">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a4 4 0 0 0 4 4M17 6h3v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Personal best
+                        </div>
+                        <div class="g-bestline"><span>Highest score</span><strong data-best-side>—</strong></div>
+                        <p>Brick points grow with the level. Your best run stays local.</p>
+                    </section>
+
+                    <a class="g-panel g-panel--link" href="../../index.html#games">
+                        Back to all games
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="g-foot">
+            <span>Arcade Games Portal · Breakout</span>
+            <a href="../../index.html#games">All games</a>
+        </footer>
+    </div>
+
+    <script src="../_shared/arcade-game.js" defer></script>
+    <script src="game.js" defer></script>
+</body>
+</html>

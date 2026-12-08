@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Play Simon Says in the Arcade Games Portal. Watch the sequence, repeat it, and survive one more colour every round.">
+    <meta name="theme-color" content="#090c0a">
+    <title>Simon Says — Arcade Games Portal</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('arcade-theme');
+                document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="../_shared/arcade-game.css">
+    <style>
+        .simon-wrap {
+            width: 100%;
+            padding: clamp(1rem, 3vw, 1.9rem);
+        }
+
+        .simon-board {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(.5rem, 1.6vw, .8rem);
+            width: min(100%, 440px);
+            margin-inline: auto;
+            aspect-ratio: 1;
+        }
+
+        .simon-pad {
+            position: relative;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: clamp(16px, 4vw, 30px);
+            background: var(--pad-bg);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, .1), inset 0 -26px 40px -30px #000, 0 18px 34px -26px #000;
+            color: rgba(255, 255, 255, .32);
+            font-family: var(--g-font-display);
+            font-size: clamp(1.6rem, 6vw, 2.4rem);
+            font-weight: 700;
+            line-height: 1;
+            transition: transform .12s var(--g-ease), filter .18s var(--g-ease-soft), box-shadow .18s var(--g-ease-soft);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .simon-pad::after {
+            content: "";
+            position: absolute;
+            inset: 12%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .13), transparent 68%);
+            opacity: .5;
+            pointer-events: none;
+        }
+
+        .simon-pad[data-pad="0"] { --pad-bg: linear-gradient(150deg, #2e6b45, #1b452c); --pad-lit: linear-gradient(150deg, #8df0a9, #3fbd69); }
+        .simon-pad[data-pad="1"] { --pad-bg: linear-gradient(150deg, #7a3226, #4a1d16); --pad-lit: linear-gradient(150deg, #ffa085, #e05a3a); }
+        .simon-pad[data-pad="2"] { --pad-bg: linear-gradient(150deg, #75601f, #453711); --pad-lit: linear-gradient(150deg, #ffe79a, #d8a93b); }
+        .simon-pad[data-pad="3"] { --pad-bg: linear-gradient(150deg, #274d74, #162d46); --pad-lit: linear-gradient(150deg, #9dd8ff, #4a95d8); }
+
+        .simon-pad:hover {
+            filter: brightness(1.12);
+        }
+
+        .simon-pad:active {
+            transform: scale(.98);
+        }
+
+        .simon-pad.is-lit {
+            background: var(--pad-lit);
+            color: rgba(10, 20, 14, .55);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 0 44px -6px var(--pad-glow, rgba(255, 255, 255, .35)), 0 18px 34px -26px #000;
+            filter: brightness(1.08);
+        }
+
+        .simon-pad[data-pad="0"] { --pad-glow: rgba(105, 225, 150, .5); }
+        .simon-pad[data-pad="1"] { --pad-glow: rgba(255, 120, 90, .5); }
+        .simon-pad[data-pad="2"] { --pad-glow: rgba(255, 216, 110, .5); }
+        .simon-pad[data-pad="3"] { --pad-glow: rgba(110, 190, 255, .5); }
+
+        .simon-pad span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .simon-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45rem;
+            min-height: 30px;
+            margin-top: .65rem;
+            color: var(--g-ink-2);
+            font-size: .74rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .simon-status::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            flex: none;
+            border-radius: 50%;
+            background: var(--g-green-deep);
+        }
+
+        .simon-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .45rem;
+            margin-top: .6rem;
+        }
+
+        .simon-toolbar .g-chip {
+            margin-left: auto;
+        }
+
+        @media (max-width: 420px) {
+            .simon-toolbar .g-chip {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="g-shell">
+        <header class="g-nav">
+            <a class="g-brand" href="../../index.html" aria-label="Arcade Games Portal — home">
+                <span class="g-brand__mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M7 22.5h7.5a4 4 0 0 0 4-4v-3a4 4 0 0 1 4-4H25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="25" cy="11.5" r="2" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="g-brand__text">
+                    <span class="g-brand__name">Arcade</span>
+                    <span class="g-brand__sub">Games Portal</span>
+                </span>
+            </a>
+            <div class="g-nav__right">
+                <span class="g-nav__cat">Casual</span>
+                <button class="g-theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+                    <span class="g-theme__track" aria-hidden="true">
+                        <span class="g-theme__thumb"></span>
+                        <svg class="g-theme__icon g-theme__icon--sun" width="12" height="12"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <svg class="g-theme__icon g-theme__icon--moon" width="12" height="12"><path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    </span>
+                </button>
+                <a class="g-back" href="../../index.html#games">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>All games</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="g-main">
+            <section class="g-hero">
+                <p class="g-eyebrow"><span class="g-dot" aria-hidden="true"></span>Casual · 1 player</p>
+                <h1>Simon Says</h1>
+                <p class="g-lede">Watch the sequence, repeat it, and survive one more colour every round. Four pads, four tones, no room for autopilot.</p>
+                <div class="g-chips">
+                    <span class="g-chip">Tap · 1–4</span>
+                    <span class="g-chip">Growing sequence</span>
+                    <span class="g-chip">Tone cues</span>
+                    <span class="g-chip">Local best</span>
+                </div>
+            </section>
+
+            <div class="g-layout">
+                <section class="g-card g-card--stage" aria-label="Simon Says game">
+                    <div class="g-stage g-stage--flush">
+                        <div class="simon-wrap">
+                            <div class="simon-board" id="simonBoard" role="group" aria-label="Simon pads">
+                                <button class="simon-pad" type="button" data-pad="0" aria-label="Green pad, key 1"><span>1</span></button>
+                                <button class="simon-pad" type="button" data-pad="1" aria-label="Coral pad, key 2"><span>2</span></button>
+                                <button class="simon-pad" type="button" data-pad="2" aria-label="Amber pad, key 3"><span>3</span></button>
+                                <button class="simon-pad" type="button" data-pad="3" aria-label="Blue pad, key 4"><span>4</span></button>
+                            </div>
+                        </div>
+                        <p class="simon-status" data-status aria-live="polite">Press start, then watch the first colour.</p>
+
+                        <div class="g-overlay is-visible" id="simonOverlay" role="dialog" aria-labelledby="simonOverlayTitle">
+                            <div class="g-overlay__card">
+                                <p class="g-eyebrow" id="simonOverlayEyebrow">Casual</p>
+                                <h2 class="g-overlay__title" id="simonOverlayTitle">Follow the lights.</h2>
+                                <p class="g-overlay__text" id="simonOverlayText">Watch the sequence, then repeat it in the same order. Every round adds one more colour. One wrong pad ends the run.</p>
+                                <div class="g-overlay__score" id="simonOverlayStats" hidden>
+                                    <span>Level<strong data-overlay-level>1</strong></span>
+                                    <span>Best<strong data-overlay-best>—</strong></span>
+                                </div>
+                                <div class="g-overlay__actions">
+                                    <button class="g-btn g-btn--primary g-btn--wide" type="button" data-overlay-primary>Start game</button>
+                                    <button class="g-btn g-btn--quiet g-btn--wide" type="button" data-overlay-secondary hidden>Back to arcade</button>
+                                </div>
+                                <p class="g-overlay__hint" id="simonOverlayHint">Press Enter to start</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="g-hud" aria-live="polite">
+                        <div class="g-stat"><span>Level</span><strong data-level>1</strong></div>
+                        <div class="g-stat"><span>Sequence</span><strong data-sequence>1</strong></div>
+                        <div class="g-stat"><span>Best level</span><strong data-best>—</strong></div>
+                        <div class="g-stat"><span>Status</span><strong data-state>Ready</strong></div>
+                    </div>
+
+                    <div class="simon-toolbar">
+                        <button class="g-btn g-btn--primary g-btn--small" type="button" data-start>Start game</button>
+                        <button class="g-btn g-btn--quiet g-btn--small" type="button" data-restart>Restart</button>
+                        <span class="g-chip">Keys 1–4 also work</span>
+                    </div>
+                </section>
+
+                <aside class="g-side">
+                    <section class="g-panel">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.5 5 13h5.2l-1 8.5L19 10h-5.4l-.4-7.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                            How to play
+                        </div>
+                        <h2>Watch, then repeat.</h2>
+                        <ul class="g-rules">
+                            <li>Each pad plays its own tone and flashes in turn.</li>
+                            <li>Repeat the full sequence in the same order.</li>
+                            <li>A correct round adds one more step to the pattern.</li>
+                            <li>One wrong pad ends the run. Your best level is saved.</li>
+                        </ul>
+                    </section>
+
+                    <section class="g-panel">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9.5h.01M9.5 9.5h.01M12.5 9.5h.01M15.5 9.5h.01M18 9.5h.01M8.5 15.8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            Controls
+                        </div>
+                        <div class="g-control-list">
+                            <div class="g-control-row"><span>Pads</span><span>Click / tap</span></div>
+                            <div class="g-control-row"><span>Keyboard</span><span class="g-keys"><span class="g-key">1</span><span class="g-key">2</span><span class="g-key">3</span><span class="g-key">4</span></span></div>
+                            <div class="g-control-row"><span>Restart run</span><span>Restart</span></div>
+                            <div class="g-control-row"><span>Sound</span><span>Pad tones</span></div>
+                        </div>
+                    </section>
+
+                    <section class="g-panel g-panel--best">
+                        <div class="g-panel__head">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a4 4 0 0 0 4 4M17 6h3v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Personal best
+                        </div>
+                        <div class="g-bestline"><span>Highest level</span><strong data-best-side>—</strong></div>
+                        <p>Saved when a run reaches a level higher than before.</p>
+                    </section>
+
+                    <a class="g-panel g-panel--link" href="../../index.html#games">
+                        Back to all games
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="g-foot">
+            <span>Arcade Games Portal · Simon Says</span>
+            <a href="../../index.html#games">All games</a>
+        </footer>
+    </div>
+
+    <script src="../_shared/arcade-game.js" defer></script>
+    <script src="game.js" defer></script>
+</body>
+</html>
