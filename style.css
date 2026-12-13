@@ -543,6 +543,10 @@ p {
     box-shadow: 0 0 0 4px var(--green-soft);
 }
 
+.eyebrow__nowrap {
+    white-space: nowrap;
+}
+
 .live-dot::after {
     content: "";
     position: absolute;
