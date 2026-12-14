@@ -210,13 +210,13 @@
                 : `${playerWon ? 'Player 1' : 'Player 2'} wins.`,
             text: `${resultText} Final score ${state.leftScore}–${state.rightScore}.`,
             primary: 'Rematch',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for a rematch',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
     }

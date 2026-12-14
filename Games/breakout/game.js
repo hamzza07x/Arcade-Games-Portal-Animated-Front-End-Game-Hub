@@ -243,13 +243,13 @@
             title: 'The last ball is gone.',
             text: `You reached level ${state.level} with ${state.score.toLocaleString('en-US')} points.`,
             primary: 'Play again',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for another run',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
     }

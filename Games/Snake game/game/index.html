@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#080d0a">
     <meta name="description" content="Play Snake — a classic arcade game with three difficulty levels, keyboard and touch controls, board themes, and local high scores.">
     <title>Snake — Arcade Games Portal</title>
@@ -12,6 +12,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('arcade-theme');
+                document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body data-board="classic">
@@ -48,10 +58,16 @@
             </span>
             Arcade <span class="topbar__divider" aria-hidden="true">/</span> <span class="topbar__cabinet">Cabinet 01</span>
         </p>
-        <a class="topbar__all" href="../../../index.html">
-            <span>All cabinets</span>
-            <svg aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
-        </a>
+        <div class="topbar__actions">
+            <button class="topbar__theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+                <svg class="topbar__theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="topbar__theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </button>
+            <a class="topbar__all" href="../../../index.html">
+                <span>All cabinets</span>
+                <svg aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
+            </a>
+        </div>
     </header>
 
     <main class="game-shell">
@@ -291,10 +307,12 @@
                 <button class="btn btn--quiet" id="menuFromDialog" type="button">
                     Main menu
                 </button>
+                <a class="btn btn--quiet" href="../index.html">Game overview</a>
             </div>
         </div>
     </dialog>
 
+    <script src="../../_shared/arcade-game.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

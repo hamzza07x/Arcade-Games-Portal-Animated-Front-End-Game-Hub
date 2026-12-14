@@ -282,13 +282,13 @@
             title: state.score > 0 ? `${state.score} points.` : 'No points this time.',
             text: `${state.hits} ${state.hits === 1 ? 'mole' : 'moles'} whacked and ${state.bombs} ${state.bombs === 1 ? 'bomb' : 'bombs'} triggered. ${result.isRecord ? 'A new best is saved.' : 'One more run?'}`,
             primary: 'Play again',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for another run',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
         if (result.isRecord) A.vibrate([12, 40, 12, 40, 24]);

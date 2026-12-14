@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#080d0a">
     <meta name="description" content="Play Snake — a classic arcade game rebuilt for the browser with three difficulty levels, keyboard and touch controls, and local high scores.">
     <title>Snake — Arcade Games Portal</title>
@@ -12,6 +12,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('arcade-theme');
+                document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -53,10 +63,16 @@
                 </span>
                 <span>All cabinets</span>
             </a>
-            <span class="cabinet-status">
-                <span class="cabinet-status__dot" aria-hidden="true"></span>
-                Cabinet 01 · Online
-            </span>
+            <div class="cabinet-tools">
+                <span class="cabinet-status">
+                    <span class="cabinet-status__dot" aria-hidden="true"></span>
+                    Cabinet 01 · Online
+                </span>
+                <button class="cabinet-theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+                    <svg class="cabinet-theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <svg class="cabinet-theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
         </header>
 
         <main class="content-container">
@@ -67,6 +83,11 @@
                 </p>
                 <h1 class="game-title">Snake</h1>
                 <p class="game-subtitle">Eat. Grow. Repeat.</p>
+                <div class="game-tags" role="group" aria-label="Game details">
+                    <span class="game-tag game-tag--accent">Classic Arcade</span>
+                    <span class="game-tag">1 player</span>
+                    <span class="game-tag">3 difficulty levels</span>
+                </div>
                 <p class="game-description">
                     The original time-killer, rebuilt for the modern screen. Three speeds,
                     crisp keyboard and touch controls, and a high score that lives in your
@@ -152,6 +173,50 @@
             </div>
         </main>
 
+        <section class="briefing" aria-labelledby="briefingTitle">
+            <div class="briefing__head">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Before the first bite</p>
+                    <h2 class="briefing__title" id="briefingTitle">How to play Snake</h2>
+                </div>
+                <p class="briefing__note">One fruit at a time. The cabinet remembers your best score at each speed.</p>
+            </div>
+
+            <div class="briefing__grid">
+                <article class="briefing-card">
+                    <h3>Four steps to a better run</h3>
+                    <ol class="briefing-steps">
+                        <li><span>01</span><p>Choose Easy, Medium or Hard from the cabinet before you start.</p></li>
+                        <li><span>02</span><p>Steer with the arrow keys, WASD, the on-screen pad, or a swipe.</p></li>
+                        <li><span>03</span><p>Eat the fruit to grow and score. The snake never gets shorter.</p></li>
+                        <li><span>04</span><p>Pause with Esc or P. Press start to begin a fresh run.</p></li>
+                    </ol>
+                </article>
+
+                <article class="briefing-card">
+                    <h3>Controls</h3>
+                    <dl class="briefing-controls">
+                        <div><dt>Steer</dt><dd><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><kbd>WASD</kbd></dd></div>
+                        <div><dt>Pause</dt><dd><kbd>Esc</kbd><kbd>P</kbd></dd></div>
+                        <div><dt>Touch</dt><dd><kbd>Swipe</kbd><kbd>D-pad</kbd></dd></div>
+                        <div><dt>Start</dt><dd><kbd>Enter</kbd><kbd>Tap</kbd></dd></div>
+                    </dl>
+                    <p class="briefing-controls__note">The on-screen pad appears during play on touch screens.</p>
+                </article>
+
+                <article class="briefing-card briefing-card--objective">
+                    <h3>Objective</h3>
+                    <p class="briefing-objective">Eat as much fruit as possible. Every bite grows the snake and raises the score; the run ends when the head meets a wall or your own body.</p>
+                    <h3>Tips from the arcade</h3>
+                    <ul class="briefing-tips">
+                        <li>Turn early and hug the outside lanes; cutting corners is how runs end.</li>
+                        <li>On faster settings, keep a mental buffer between the head and the walls.</li>
+                        <li>Use the board theme that makes the fruit easiest to spot on your screen.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
         <footer class="features">
             <div class="feature-item">
                 <span class="feature-icon"><svg aria-hidden="true"><use href="#lg-gamepad"></use></svg></span>
@@ -180,6 +245,7 @@
         </div>
     </div>
 
+    <script src="../_shared/arcade-game.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

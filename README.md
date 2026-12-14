@@ -1,6 +1,6 @@
 # Arcade Games Portal
 
-A hand-built browser arcade with **13 complete games**, one visual language, and no accounts, ads, or installs. The landing page is a collection-first hub: filter by category, search by title, save favourites, jump back into recent games, and launch a random title when you cannot decide.
+A hand-built browser arcade with **13 complete games**, one visual language, and no accounts, ads, or installs. The landing page is a collection-first hub: filter by category, search by title, save favourites, jump back into recent games, and launch a random title when you cannot decide. Every cabinet opens on its own overview page with artwork, instructions, controls, tips, and a direct Play button before the game itself starts.
 
 The whole project is vanilla HTML, CSS, and JavaScript. Game code is loaded only when a game is launched.
 
@@ -38,20 +38,48 @@ Every game includes its own instructions, start and restart controls, pause or g
 - Favourites and recently played, both saved locally
 - Personal bests surfaced on each card from the same storage keys the games write to
 - Random launch limited to playable titles
+- A **What's New?** feed with dated, categorised release notes and optional game links
 - Dark and light themes with a warm ivory light palette and layered-glass dark palette
 - Responsive layouts, a mobile menu, accessible focus states, and a reduced-motion mode
 - Animated boot screen and game-launch overlay
 - Lazy game code: the hub loads metadata and artwork, not every game script
 
+### Game landing pages
+
+Every cabinet opens on a dedicated overview before gameplay:
+
+- Bespoke artwork, category and difficulty, a plain-language introduction, how to play, controls, objective, tips, and a prominent Play button
+- Shared landing chrome in `Games/_shared/` with per-game copy in `landing-data.js` and per-game accents and motifs
+- Twelve shared landings that keep their own identity; Snake keeps its original cabinet-style landing, extended with a compact briefing of steps, controls, objective, and tips
+- Gameplay on a separate `game.html` page, so browser Back returns to the overview and a second Back returns to the hub
+- Shared overviews prefetch the play page while idle; gameplay code still loads only when needed
+- A no-JavaScript fallback with direct links to the game and the library
+
 ### Shared game shell
 
 All new games use the same standalone page chrome in `Games/_shared/`:
 
-- Matching branding, theme toggle, category label, and back-to-arcade navigation
+- Matching branding, theme toggle, category label, and back-to-overview navigation
 - A responsive stage, HUD, side panels, controls list, and personal-best panel
 - Theme persistence through the shared `arcade-theme` key
 - Shared helpers for best-score storage, number and time formatting, toasts, and vibration
 - Web Audio tones in Simon Says; no external media requests
+
+### Navigation and themes
+
+The route is always **hub → game overview → gameplay → game overview → hub**. Gameplay headers and end-of-run dialogs return to the matching overview, while footers keep an "All games" link to the hub. Browser Back and Forward follow the same path.
+
+`arcade-theme` is read before first paint on the hub, every overview, and every gameplay page. Toggling the theme anywhere updates that saved value, and the next page opens in the same theme. The light and dark palettes cover instructions, overlays, dialogs, touch controls, and the updates feed.
+
+### What's New?
+
+The hub's **What's New?** feed is driven by `updates.js`:
+
+- `date` — `YYYY-MM-DD`; entries are sorted newest first automatically
+- `title`, `category`, `version`, and `description`
+- `games` — an optional array of game IDs, linked to their overview pages
+
+Categories live in `ARCADE_UPDATE_CATEGORIES`: New Game, Feature, Improvement, Bug Fix, Performance, and Announcement. Add an entry only when the work is actually shipped; the feed shows an empty state when there is nothing to report.
 
 ---
 
@@ -86,31 +114,35 @@ All game pages are ordinary static files, so the collection also works from any 
 
 ```
 index.html                    Collection hub
-style.css                     Hub design system and themes
-script.js                     Hub rendering, search, filters, favourites, recent, launch
+style.css                     Hub design system, themes, and updates feed
+script.js                     Hub rendering, search, filters, favourites, recent, launch, updates
 games.js                      Central game registry (single source of card truth)
+updates.js                    Dated developer updates and category list
 thumbnail-art.js              Bespoke inline SVG artwork for every card
 favicon.svg                   Brand favicon
 Games/
   _shared/
     arcade-game.css            Shared standalone game-page chrome
     arcade-game.js             Theme, best-score, formatting, toast, vibration helpers
+    game-landing.css           Shared overview-page layout and themes
+    game-landing.js            Overview renderer, navigation, and prefetching
+    landing-data.js            Per-game overview copy (single source of truth)
   Snake game/
-    index.html                 Original Snake cabinet landing page (preserved)
+    index.html                 Custom Snake overview (preserved)
     game/
       index.html               Playable Snake game (preserved)
-  tetris/                      index.html + game.js
-  pong/                        index.html + game.js
-  breakout/                    index.html + game.js
-  2048/                        index.html + game.js
-  minesweeper/                 index.html + game.js
-  memory-match/                index.html + game.js
-  tic-tac-toe/                 index.html + game.js
-  connect-four/                index.html + game.js
-  reaction-time/               index.html + game.js
-  simon-says/                  index.html + game.js
-  whack-a-mole/                index.html + game.js
-  rock-paper-scissors/         index.html + game.js
+  tetris/                      index.html overview + game.html + game.js
+  pong/                        index.html overview + game.html + game.js
+  breakout/                    index.html overview + game.html + game.js
+  2048/                        index.html overview + game.html + game.js
+  minesweeper/                 index.html overview + game.html + game.js
+  memory-match/                index.html overview + game.html + game.js
+  tic-tac-toe/                 index.html overview + game.html + game.js
+  connect-four/                index.html overview + game.html + game.js
+  reaction-time/               index.html overview + game.html + game.js
+  simon-says/                  index.html overview + game.html + game.js
+  whack-a-mole/                index.html overview + game.html + game.js
+  rock-paper-scissors/         index.html overview + game.html + game.js
 ```
 
 The Snake folder name contains a space, so its paths are URL-encoded by the browser; it remains at the original location.

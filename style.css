@@ -934,7 +934,7 @@ p {
 }
 
 [data-theme="light"] .theme-toggle__icon--moon {
-    color: var(--ink);
+    color: var(--bg);
 }
 
 .nav-random {
@@ -2308,6 +2308,205 @@ p {
 .recent-empty .btn {
     margin-left: auto;
     flex: none;
+}
+
+/* ==========================================================================
+   Developer updates
+   ========================================================================== */
+
+.updates-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin-top: 1.8rem;
+}
+
+.update-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    min-width: 0;
+    padding: 1.3rem 1.35rem 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background:
+        radial-gradient(ellipse 52% 110% at 100% 0%, color-mix(in srgb, var(--update-accent) 12%, transparent), transparent 72%),
+        var(--card-grad);
+    box-shadow: var(--shadow-1);
+    transition: transform .28s var(--ease-out), border-color .25s var(--ease-soft);
+}
+
+.update-card::before {
+    content: "";
+    position: absolute;
+    top: 1.15rem;
+    left: 0;
+    width: 3px;
+    height: 2.1rem;
+    border-radius: 0 3px 3px 0;
+    background: var(--update-accent);
+}
+
+.update-card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+}
+
+.update-card--latest {
+    grid-column: 1 / -1;
+    padding: 1.55rem 1.6rem 1.45rem;
+}
+
+.update-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .55rem;
+}
+
+.update-card__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 24px;
+    padding: .24rem .58rem;
+    border: 1px solid color-mix(in srgb, var(--update-accent) 32%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--update-accent) 10%, transparent);
+    color: var(--update-accent);
+    font-size: .57rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.update-card__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+[data-theme="light"] .update-card__cat {
+    color: color-mix(in srgb, var(--update-accent) 32%, #101511);
+    border-color: color-mix(in srgb, var(--update-accent) 38%, #788273);
+}
+
+.update-card__latest {
+    padding: .2rem .45rem;
+    border-radius: 5px;
+    background: var(--update-accent);
+    color: #101511;
+    font-size: .52rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.update-card__version {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: .58rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+}
+
+.update-card__date {
+    margin-left: auto;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: .58rem;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+
+.update-card h3 {
+    margin-top: .15rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.12rem, 1.8vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+}
+
+.update-card--latest h3 {
+    max-width: 34ch;
+    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+}
+
+.update-card p {
+    max-width: 78ch;
+    color: var(--ink-2);
+    font-size: .82rem;
+    line-height: 1.7;
+}
+
+.update-card__games {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: auto;
+    padding-top: .55rem;
+}
+
+.update-game {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    min-height: 26px;
+    padding: .2rem .5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface-1);
+    color: var(--ink-2);
+    font-size: .62rem;
+    font-weight: 500;
+    transition: color .2s var(--ease-soft), border-color .2s var(--ease-soft), background-color .2s var(--ease-soft);
+}
+
+.update-game svg {
+    width: 11px;
+    height: 11px;
+    opacity: .6;
+}
+
+.update-game:hover {
+    border-color: color-mix(in srgb, var(--update-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--update-accent) 9%, transparent);
+    color: var(--ink);
+}
+
+.updates-empty {
+    margin-top: 1.4rem;
+    padding: 1.2rem 1.3rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    color: var(--ink-3);
+    font-size: .82rem;
+}
+
+@media (max-width: 860px) {
+    .updates-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .update-card--latest {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .update-card,
+    .update-card--latest {
+        padding: 1.15rem 1.1rem 1.1rem;
+    }
+
+    .update-card__date {
+        flex-basis: 100%;
+        margin-left: 0;
+    }
 }
 
 /* ==========================================================================

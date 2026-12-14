@@ -31,7 +31,6 @@
         overlayWins: document.querySelector('[data-overlay-wins]'),
         overlayBest: document.querySelector('[data-overlay-best]'),
         overlayPrimary: document.querySelector('[data-overlay-primary]'),
-        overlaySecondary: document.querySelector('[data-overlay-secondary]'),
         overlayHint: document.getElementById('rpsOverlayHint')
     };
 
@@ -114,15 +113,11 @@
         });
     };
 
-    const showOverlay = ({ eyebrow, title, text, primary, secondary, hint, stats }) => {
+    const showOverlay = ({ eyebrow, title, text, primary, hint, stats }) => {
         if (els.overlayEyebrow) els.overlayEyebrow.textContent = eyebrow;
         if (els.overlayTitle) els.overlayTitle.textContent = title;
         if (els.overlayText) els.overlayText.textContent = text;
         if (els.overlayPrimary) els.overlayPrimary.textContent = primary;
-        if (els.overlaySecondary) {
-            els.overlaySecondary.hidden = !secondary;
-            if (secondary) els.overlaySecondary.textContent = secondary;
-        }
         if (els.overlayHint) els.overlayHint.textContent = hint;
         if (els.overlayStats) els.overlayStats.hidden = !stats;
         updateHud();
@@ -163,7 +158,6 @@
             title: 'Best of the mind games.',
             text: 'Rock beats scissors. Scissors beat paper. Paper beats rock. Win to build a streak; a draw keeps it alive.',
             primary: 'Start playing',
-            secondary: '',
             hint: 'Press Enter to start',
             stats: false
         });

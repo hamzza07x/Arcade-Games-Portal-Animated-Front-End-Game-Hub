@@ -524,13 +524,13 @@
                 ? 'A new high score is saved to this browser. One more run?'
                 : `You cleared ${lines} ${lines === 1 ? 'line' : 'lines'} and reached level ${level}.`,
             primary: 'Play again',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for another run',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
         draw();

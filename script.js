@@ -18,6 +18,8 @@
     const games = Array.isArray(window.ARCADE_GAMES) ? window.ARCADE_GAMES : [];
     const categories = Array.isArray(window.ARCADE_CATEGORIES) ? window.ARCADE_CATEGORIES : [];
     const art = window.ARCADE_ART || {};
+    const updates = Array.isArray(window.ARCADE_UPDATES) ? window.ARCADE_UPDATES : [];
+    const updateCategories = Array.isArray(window.ARCADE_UPDATE_CATEGORIES) ? window.ARCADE_UPDATE_CATEGORIES : [];
     const gamesById = new Map(games.map((game) => [game.id, game]));
     const availableGames = games.filter((game) => game.available !== false);
 
@@ -46,6 +48,8 @@
         recentRail: document.getElementById('recentRail'),
         recentEmpty: document.getElementById('recentEmpty'),
         clearRecent: document.getElementById('clearRecent'),
+        updatesList: document.getElementById('updatesList'),
+        updatesEmpty: document.getElementById('updatesEmpty'),
         launchOverlay: document.getElementById('launchOverlay'),
         launchCategory: document.getElementById('launchCategory'),
         launchTitle: document.getElementById('launchTitle'),
@@ -375,7 +379,7 @@
 
     /* Active navigation */
     const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-    const navSections = ['top', 'games', 'categories', 'about']
+    const navSections = ['top', 'games', 'categories', 'updates', 'about']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
 
@@ -456,6 +460,15 @@
         Casual: 'bolt',
         Strategy: 'chess',
         Multiplayer: 'users'
+    };
+
+    const updateCategoryAccent = {
+        'New Game': '#8ce0a6',
+        Feature: '#ffb072',
+        Improvement: '#8ad6ff',
+        'Bug Fix': '#ff8a70',
+        Performance: '#d5a6ff',
+        Announcement: '#ffe36e'
     };
 
     const artFor = (game) => {
@@ -574,8 +587,8 @@
         const best = game.stat ? readBest(game.stat) : null;
         const categoriesText = categoriesFor(game).join(' · ');
         const playControl = isAvailable
-            ? `<a class="game-card__play" href="${escapeHtml(game.url)}" data-launch data-game="${escapeHtml(game.id)}" aria-label="Play ${escapeHtml(game.title)}">
-                    <span>Play now</span>
+            ? `<a class="game-card__play" href="${escapeHtml(game.url)}" data-launch data-game="${escapeHtml(game.id)}" aria-label="Open the ${escapeHtml(game.title)} overview">
+                    <span>Enter cabinet</span>
                     <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                </a>`
             : `<span class="game-card__play is-disabled" aria-disabled="true">
@@ -714,7 +727,7 @@
             .filter((entry) => entry.game && entry.game.available !== false);
 
         els.recentRail.innerHTML = entries.map(({ game, at }) => `
-            <a class="recent-card" href="${escapeHtml(game.url)}" data-launch data-game="${escapeHtml(game.id)}" aria-label="Play ${escapeHtml(game.title)} again">
+            <a class="recent-card" href="${escapeHtml(game.url)}" data-launch data-game="${escapeHtml(game.id)}" aria-label="Open the ${escapeHtml(game.title)} overview">
                 <span class="recent-card__art" aria-hidden="true">${artFor(game)}</span>
                 <span class="recent-card__body">
                     <small>${escapeHtml(game.category)}</small>
@@ -728,6 +741,61 @@
         els.recentRail.hidden = !hasEntries;
         if (els.recentEmpty) els.recentEmpty.hidden = hasEntries;
         if (els.clearRecent) els.clearRecent.hidden = !hasEntries;
+    };
+
+    /* ---------------------------------------------------------------------
+       Developer updates
+       --------------------------------------------------------------------- */
+
+    const formatUpdateDate = (value) => {
+        const parsed = new Date(`${value}T12:00:00`);
+        if (Number.isNaN(parsed.getTime())) return value || 'Undated';
+        return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    };
+
+    const updateGameLinks = (entry) => {
+        const ids = Array.isArray(entry.games) ? entry.games : (entry.game ? [entry.game] : []);
+        return ids
+            .map((id) => gamesById.get(id))
+            .filter((game) => game && game.available !== false);
+    };
+
+    const renderUpdates = () => {
+        if (!els.updatesList) return;
+        const sorted = updates
+            .slice()
+            .sort((first, second) => String(second.date || '').localeCompare(String(first.date || '')));
+
+        els.updatesList.innerHTML = sorted.map((entry, index) => {
+            const category = updateCategories.includes(entry.category) ? entry.category : 'Announcement';
+            const accent = updateCategoryAccent[category] || '#ffb072';
+            const linkedGames = updateGameLinks(entry);
+            return `
+                <article class="update-card${index === 0 ? ' update-card--latest' : ''}" style="--update-accent:${accent}">
+                    <div class="update-card__top">
+                        <span class="update-card__cat">
+                            <span class="update-card__dot" aria-hidden="true"></span>
+                            ${escapeHtml(category)}
+                        </span>
+                        ${index === 0 ? '<span class="update-card__latest">Latest</span>' : ''}
+                        <span class="update-card__version">v${escapeHtml(entry.version || '1.0.0')}</span>
+                        <time class="update-card__date" datetime="${escapeHtml(entry.date || '')}">${escapeHtml(formatUpdateDate(entry.date))}</time>
+                    </div>
+                    <h3>${escapeHtml(entry.title || 'Untitled update')}</h3>
+                    <p>${escapeHtml(entry.description || '')}</p>
+                    ${linkedGames.length ? `
+                        <div class="update-card__games">
+                            ${linkedGames.map((game) => `
+                                <a class="update-game" href="${escapeHtml(game.url)}">
+                                    ${escapeHtml(game.title)}
+                                    <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                                </a>`).join('')}
+                        </div>` : ''}
+                </article>`;
+        }).join('');
+
+        els.updatesList.hidden = sorted.length === 0;
+        if (els.updatesEmpty) els.updatesEmpty.hidden = sorted.length > 0;
     };
 
     /* ---------------------------------------------------------------------
@@ -747,7 +815,7 @@
 
         if (els.launchCategory) els.launchCategory.textContent = game.category;
         if (els.launchTitle) els.launchTitle.textContent = game.title;
-        if (els.launchNote) els.launchNote.textContent = `Opening ${game.title} · score saved locally`;
+        if (els.launchNote) els.launchNote.textContent = `Opening ${game.title} · overview & controls`;
 
         if (els.launchOverlay) {
             els.launchOverlay.classList.add('is-active');
@@ -895,5 +963,6 @@
 
     renderCategories();
     renderRecent();
+    renderUpdates();
     applyFilters();
 })();

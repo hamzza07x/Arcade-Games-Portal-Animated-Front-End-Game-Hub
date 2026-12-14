@@ -200,13 +200,13 @@
             title: 'The board is full.',
             text: `You finished with ${score.toLocaleString('en-US')} points and a top tile of ${highestTile()}.`,
             primary: 'New game',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for a fresh board',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
     };
@@ -221,11 +221,15 @@
             title: 'You made the tile.',
             text: 'The board is yours. Keep merging for a higher number, or start over.',
             primary: 'Keep playing',
-            secondary: 'New game',
+            secondary: 'Game overview',
             hint: 'Press Enter to keep playing',
             stats: true
         });
-        if (els.overlaySecondary) els.overlaySecondary.onclick = () => startNewGame();
+        if (els.overlaySecondary) {
+            els.overlaySecondary.onclick = () => {
+                window.location.assign('index.html');
+            };
+        }
     };
 
     const keepPlaying = () => {

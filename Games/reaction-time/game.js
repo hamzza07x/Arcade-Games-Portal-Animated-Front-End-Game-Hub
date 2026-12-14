@@ -163,13 +163,13 @@
             title: `${avg} ms average.`,
             text: `Five rounds, fastest ${ms(Math.min(...state.times))}. ${result.isRecord ? 'A new personal best is saved.' : 'Start another test to chase it down.'}`,
             primary: 'Test again',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for another test',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
         if (result.isRecord) A.vibrate([12, 30, 12, 30, 24]);

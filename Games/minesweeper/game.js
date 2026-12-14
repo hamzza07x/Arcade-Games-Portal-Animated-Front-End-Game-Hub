@@ -301,13 +301,13 @@
             title: 'Every safe square open.',
             text: `${config().label} finished in ${formatClock(seconds)} with ${flagCount()} flags placed.`,
             primary: 'Sweep again',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for a new field',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
         A.vibrate([12, 40, 12, 40, 24]);
@@ -335,13 +335,13 @@
             title: 'That one was a mine.',
             text: `${clearedCells()} squares cleared in ${formatClock(state.elapsed)}. Try the same field size again?`,
             primary: 'New field',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for a new field',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
         A.vibrate([40, 50, 40]);

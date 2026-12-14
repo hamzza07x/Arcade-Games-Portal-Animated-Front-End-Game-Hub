@@ -32,6 +32,34 @@
     --ease-out: cubic-bezier(.22, 1, .36, 1);
     --ease-soft: cubic-bezier(.4, 0, .2, 1);
     --shadow: 0 40px 90px -40px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .07);
+
+    color-scheme: dark;
+}
+
+[data-theme="light"] {
+    --bg: #f4f0e6;
+    --ink: #162018;
+    --ink-2: #4c574c;
+    --ink-3: #596356;
+
+    --line: rgba(26, 37, 28, .11);
+    --line-strong: rgba(26, 37, 28, .2);
+    --surface: rgba(255, 255, 255, .55);
+    --surface-2: rgba(255, 255, 255, .85);
+    --glass: rgba(252, 250, 245, .74);
+    --glass-strong: rgba(252, 250, 245, .94);
+
+    --green: #1c6e46;
+    --green-deep: #228b56;
+    --green-soft: rgba(34, 139, 86, .11);
+    --amber: #a63f0c;
+    --amber-deep: #c94e11;
+    --amber-soft: rgba(201, 78, 17, .1);
+
+    --focus: #a83d0b;
+    --shadow: 0 40px 90px -46px rgba(41, 47, 36, .4), inset 0 1px 0 rgba(255, 255, 255, .9);
+
+    color-scheme: light;
 }
 
 *,
@@ -55,6 +83,7 @@ body {
     font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    transition: background-color .4s var(--ease-soft), color .4s var(--ease-soft);
 }
 
 body.is-loading {
@@ -256,6 +285,51 @@ svg {
     padding: clamp(1.1rem, 2.4vw, 1.8rem) 0;
 }
 
+.cabinet-tools {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+.cabinet-theme {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--glass);
+    color: var(--ink-2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: color .25s, border-color .25s, background-color .25s, transform .25s var(--ease-out);
+}
+
+.cabinet-theme:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+    background: var(--glass-strong);
+    transform: translateY(-1px);
+}
+
+.cabinet-theme svg {
+    width: 16px;
+    height: 16px;
+}
+
+.cabinet-theme__moon {
+    display: none;
+}
+
+[data-theme="light"] .cabinet-theme__sun {
+    display: none;
+}
+
+[data-theme="light"] .cabinet-theme__moon {
+    display: block;
+}
+
 .cabinet-home {
     display: inline-flex;
     align-items: center;
@@ -376,6 +450,35 @@ svg {
     font-weight: 500;
     letter-spacing: .01em;
     color: var(--amber);
+}
+
+.game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: 1rem;
+}
+
+.game-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: .25rem .62rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: .55rem;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.game-tag--accent {
+    border-color: rgba(140, 224, 166, .3);
+    background: var(--green-soft);
+    color: var(--green);
 }
 
 .game-description {
@@ -591,6 +694,178 @@ svg {
     50% { transform: translateY(-6px); }
 }
 
+/* Cabinet briefing -------------------------------------------------------- */
+
+.briefing {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(1.4rem, 3.6vh, 2.4rem) 0 clamp(1.2rem, 3vh, 2rem);
+    border-top: 1px solid var(--line);
+}
+
+.briefing__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.1rem;
+}
+
+.briefing__title {
+    margin-top: .55rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+    font-weight: 600;
+    line-height: .98;
+    letter-spacing: -.045em;
+}
+
+.briefing__note {
+    max-width: 34ch;
+    font-size: .74rem;
+    line-height: 1.55;
+    text-align: right;
+    color: var(--ink-3);
+}
+
+.briefing__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .85fr) minmax(0, 1fr);
+    gap: .85rem;
+}
+
+.briefing-card {
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.briefing-card h3 {
+    margin-bottom: .75rem;
+    font-family: var(--font-mono);
+    font-size: .56rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.briefing-steps {
+    display: grid;
+    gap: .6rem;
+    list-style: none;
+}
+
+.briefing-steps li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .55rem;
+    align-items: start;
+}
+
+.briefing-steps span {
+    padding-top: .16rem;
+    font-family: var(--font-mono);
+    font-size: .54rem;
+    letter-spacing: .04em;
+    color: var(--green);
+}
+
+.briefing-steps p {
+    font-size: .75rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+}
+
+.briefing-controls {
+    display: grid;
+    gap: .5rem;
+}
+
+.briefing-controls > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.briefing-controls > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.briefing-controls dt {
+    font-size: .72rem;
+    color: var(--ink-3);
+}
+
+.briefing-controls dd {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .22rem;
+}
+
+.briefing-card kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    min-height: 22px;
+    padding: .15rem .32rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: .55rem;
+    color: var(--ink-2);
+}
+
+.briefing-controls__note {
+    margin-top: .65rem;
+    font-size: .64rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+
+.briefing-card--objective .briefing-objective {
+    margin-bottom: .95rem;
+    font-size: .76rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.briefing-tips {
+    display: grid;
+    gap: .48rem;
+    list-style: none;
+}
+
+.briefing-tips li {
+    position: relative;
+    padding-left: .85rem;
+    font-size: .7rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+}
+
+.briefing-tips li::before {
+    content: "";
+    position: absolute;
+    top: .46rem;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--amber);
+}
+
 /* Features ---------------------------------------------------------------- */
 
 .features {
@@ -742,6 +1017,42 @@ svg {
     to { transform: translateX(330%); }
 }
 
+/* Light theme refinements ------------------------------------------------- */
+
+[data-theme="light"] body::before {
+    background:
+        radial-gradient(60% 55% at 78% 20%, rgba(201, 78, 17, .1) 0%, transparent 65%),
+        radial-gradient(50% 60% at 12% 78%, rgba(34, 139, 86, .09) 0%, transparent 65%),
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: auto, auto, 72px 72px, 72px 72px;
+    opacity: .6;
+}
+
+[data-theme="light"] .game-title {
+    text-shadow: 0 22px 52px rgba(41, 47, 36, .14);
+}
+
+[data-theme="light"] .art-frame {
+    background: linear-gradient(155deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .52));
+}
+
+[data-theme="light"] .art-board {
+    border-color: rgba(26, 37, 28, .12);
+}
+
+[data-theme="light"] .art-chip {
+    box-shadow: 0 22px 44px -26px rgba(41, 47, 36, .42);
+}
+
+[data-theme="light"] .game-tag--accent {
+    border-color: rgba(28, 110, 70, .3);
+}
+
+[data-theme="light"] .transition-overlay {
+    background: rgba(241, 238, 230, .8);
+}
+
 /* Responsive -------------------------------------------------------------- */
 
 @media (max-width: 980px) {
@@ -772,6 +1083,14 @@ svg {
         left: auto;
         right: -8px;
         bottom: 30px;
+    }
+
+    .briefing__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .briefing-card--objective {
+        grid-column: 1 / -1;
     }
 }
 
@@ -850,6 +1169,25 @@ svg {
 
     .snake-particle {
         display: none;
+    }
+
+    .briefing__head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .6rem;
+    }
+
+    .briefing__note {
+        max-width: 40ch;
+        text-align: left;
+    }
+
+    .briefing__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .briefing-card--objective {
+        grid-column: auto;
     }
 
     .features {

@@ -377,13 +377,13 @@
             title,
             text,
             primary: 'Next round',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for another round',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
     };

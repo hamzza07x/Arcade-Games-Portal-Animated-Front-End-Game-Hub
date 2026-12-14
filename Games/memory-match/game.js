@@ -246,13 +246,13 @@
             title: 'Every pair found.',
             text: `Eight pairs in ${state.moves} moves and ${A.formatClock(state.elapsed)}. ${result.isRecord ? 'That is your new best.' : 'Try to beat it with fewer moves.'}`,
             primary: 'Play again',
-            secondary: 'Back to arcade',
+            secondary: 'Game overview',
             hint: 'Press Enter for a new shuffle',
             stats: true
         });
         if (els.overlaySecondary) {
             els.overlaySecondary.onclick = () => {
-                window.location.assign('../../index.html#games');
+                window.location.assign('index.html');
             };
         }
         A.vibrate([12, 36, 12, 36, 24]);

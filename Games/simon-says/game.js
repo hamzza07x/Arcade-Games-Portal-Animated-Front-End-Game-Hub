@@ -218,13 +218,13 @@
                     state.best > 0 && state.level >= state.best ? 'That ties or sets your best.' : 'The next run starts from one colour.'
                 }`,
                 primary: 'Play again',
-                secondary: 'Back to arcade',
+                secondary: 'Game overview',
                 hint: 'Press Enter for another run',
                 stats: true
             });
             if (els.overlaySecondary) {
                 els.overlaySecondary.onclick = () => {
-                    window.location.assign('../../index.html#games');
+                    window.location.assign('index.html');
                 };
             }
         }, 700);

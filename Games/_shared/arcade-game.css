@@ -361,7 +361,7 @@ p {
 .g-theme__icon--sun { color: var(--g-amber); }
 .g-theme__icon--moon { color: var(--g-ink-3); }
 [data-theme="light"] .g-theme__icon--sun { color: var(--g-ink-3); }
-[data-theme="light"] .g-theme__icon--moon { color: var(--g-ink); }
+[data-theme="light"] .g-theme__icon--moon { color: var(--g-bg); }
 
 .g-back {
     display: inline-flex;
@@ -624,6 +624,7 @@ p {
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
     transition: transform .22s var(--g-ease), background-color .22s var(--g-ease-soft), border-color .22s var(--g-ease-soft), box-shadow .22s var(--g-ease-soft), opacity .2s var(--g-ease-soft);
 }

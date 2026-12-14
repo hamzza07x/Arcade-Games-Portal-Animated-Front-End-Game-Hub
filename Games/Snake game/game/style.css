@@ -48,6 +48,36 @@
     --board-eye: #143522;
     --glow-a: rgba(255, 139, 66, .13);
     --glow-b: rgba(83, 190, 125, .11);
+
+    color-scheme: dark;
+}
+
+[data-theme="light"] {
+    --bg: #f4f0e6;
+    --ink: #162018;
+    --ink-2: #435043;
+    --ink-3: #596356;
+
+    --line: rgba(26, 37, 28, .11);
+    --line-strong: rgba(26, 37, 28, .2);
+    --surface: rgba(255, 255, 255, .52);
+    --surface-2: rgba(255, 255, 255, .86);
+    --glass: rgba(252, 250, 245, .74);
+    --glass-strong: rgba(252, 250, 245, .95);
+
+    --green: #1c6e46;
+    --green-deep: #228b56;
+    --green-soft: rgba(34, 139, 86, .12);
+    --amber: #a63f0c;
+    --amber-deep: #c94e11;
+    --amber-soft: rgba(201, 78, 17, .1);
+    --danger: #b3341f;
+
+    --focus: #a83d0b;
+    --shadow-panel: 0 50px 100px -58px rgba(41, 47, 36, .42), inset 0 1px 0 rgba(255, 255, 255, .9);
+    --shadow-board: 0 40px 80px -52px rgba(41, 47, 36, .36), inset 0 1px 0 rgba(255, 255, 255, .9);
+
+    color-scheme: light;
 }
 
 *,
@@ -234,6 +264,47 @@ kbd {
     width: min(1180px, calc(100% - 2.4rem));
     margin: 0 auto;
     padding: 1.2rem 0;
+}
+
+.topbar__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    flex: none;
+}
+
+.topbar__theme {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    color: var(--ink-2);
+    transition: color .25s, border-color .25s, background-color .25s;
+}
+
+.topbar__theme:hover {
+    color: var(--ink);
+    border-color: var(--line);
+    background: var(--surface);
+}
+
+.topbar__theme svg {
+    width: 15px;
+    height: 15px;
+}
+
+.topbar__theme-moon {
+    display: none;
+}
+
+[data-theme="light"] .topbar__theme-sun {
+    display: none;
+}
+
+[data-theme="light"] .topbar__theme-moon {
+    display: block;
 }
 
 .topbar__back,
@@ -515,6 +586,7 @@ body.is-playing .game-shell {
     padding: .85rem 1rem;
     border-color: rgba(255, 255, 255, .14);
     background-image: var(--btn-grad);
+    color: #fff8ee;
     background-size: 150% 150%;
     background-position: 0 50%;
     box-shadow:
@@ -1182,6 +1254,70 @@ body.is-playing .game-shell {
 .dpad__btn--left { grid-area: left; }
 .dpad__btn--right { grid-area: right; }
 .dpad__btn--down { grid-area: down; }
+
+/* Light theme refinements ------------------------------------------------- */
+
+[data-theme="light"] body::before {
+    background:
+        radial-gradient(52% 46% at 78% 12%, rgba(201, 78, 17, .09) 0%, transparent 68%),
+        radial-gradient(48% 52% at 10% 82%, rgba(34, 139, 86, .08) 0%, transparent 68%),
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: auto, auto, 72px 72px, 72px 72px;
+    opacity: .55;
+}
+
+[data-theme="light"] body::after {
+    background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(255, 255, 255, .6), transparent 70%);
+}
+
+[data-theme="light"] kbd {
+    background: rgba(26, 37, 28, .05);
+}
+
+[data-theme="light"] ::selection {
+    background: rgba(201, 78, 17, .18);
+}
+
+[data-theme="light"] .rail-card {
+    background: rgba(255, 255, 255, .5);
+}
+
+[data-theme="light"] .level-btn.is-active {
+    border-color: rgba(28, 110, 70, .35);
+    background: linear-gradient(90deg, rgba(34, 139, 86, .12), rgba(34, 139, 86, .04));
+    box-shadow: inset 0 0 0 1px rgba(28, 110, 70, .08);
+}
+
+[data-theme="light"] .theme-swatch[aria-pressed="true"] {
+    border-color: rgba(28, 110, 70, .35);
+    background: rgba(34, 139, 86, .09);
+}
+
+[data-theme="light"] .board-frame {
+    background: linear-gradient(158deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .55));
+}
+
+[data-theme="light"] .board-wrap {
+    border-color: rgba(26, 37, 28, .16);
+}
+
+[data-theme="light"] .paused-badge {
+    background: rgba(248, 245, 237, .78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .paused-badge small {
+    color: var(--ink-2);
+}
+
+[data-theme="light"] .result-dialog__inner {
+    background:
+        radial-gradient(90% 70% at 50% 0%, rgba(201, 78, 17, .1), transparent 62%),
+        var(--glass-strong);
+    box-shadow: 0 50px 110px -48px rgba(41, 47, 36, .55), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
 
 /* Footer ------------------------------------------------------------------ */
 
