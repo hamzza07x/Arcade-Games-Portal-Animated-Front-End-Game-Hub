@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Play Neon Rush: pilot a hover-cycle through a neon city, collect energy orbs and dodge plasma barriers across three sectors.">
+    <meta name="theme-color" content="#03040e">
+    <title>Neon Rush — Arcade Games Portal</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('arcade-theme');
+                document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="../_shared/arcade-game.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body class="nr-body">
+    <main class="nr-app" id="neonRush" data-state="boot">
+        <canvas class="nr-canvas" id="neonCanvas" aria-label="Neon Rush: a hover-cycle racing through a neon city at night"></canvas>
+        <div class="nr-grade" aria-hidden="true"></div>
+        <div class="nr-scan" aria-hidden="true"></div>
+
+        <header class="nr-top">
+            <a class="nr-brand" href="../../index.html" aria-label="Arcade Games Portal — home">
+                <span class="nr-brand__mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M5 23 14 9l4 7 3-4 6 11H5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="10" cy="25.5" r="1.4" fill="currentColor"/>
+                        <circle cx="22" cy="25.5" r="1.4" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="nr-brand__text">
+                    <strong>NEON RUSH</strong>
+                    <small>Night circuit</small>
+                </span>
+            </a>
+            <div class="nr-top__actions">
+                <a class="nr-toplink" href="index.html">Overview</a>
+                <button class="nr-iconbtn" type="button" data-mute aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4.5 9.5h3l4.5-3.8v12.6l-4.5-3.8h-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 7a7.4 7.4 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path class="nr-mute__slash" d="m4 4 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="nr-iconbtn" type="button" data-pause aria-label="Pause game" title="Pause game" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="nr-hud" aria-label="Run status">
+            <div class="nr-stat nr-stat--score">
+                <span>Score</span>
+                <strong data-hud-score>0</strong>
+                <span class="nr-hull" data-hull-pips aria-label="Hull: 3 of 3">
+                    <i></i><i></i><i></i>
+                </span>
+            </div>
+            <div class="nr-stat">
+                <span>Time</span>
+                <strong data-hud-time>00:35</strong>
+            </div>
+            <div class="nr-stat">
+                <span>Sector</span>
+                <strong data-hud-level>01</strong>
+            </div>
+            <div class="nr-stat nr-stat--speed">
+                <span>Speed</span>
+                <strong data-hud-speed>000</strong>
+                <small>km/h</small>
+            </div>
+            <div class="nr-stat">
+                <span>Best</span>
+                <strong data-hud-best>—</strong>
+            </div>
+        </section>
+
+        <section class="nr-screen nr-start is-open" id="startScreen" role="dialog" aria-labelledby="startTitle" aria-modal="false">
+            <div class="nr-start__card">
+                <p class="nr-kicker"><span class="nr-live"></span> Cabinet 14 · Night circuit</p>
+                <h1 class="nr-title" id="startTitle"><span>NEON</span><span>RUSH</span></h1>
+                <p class="nr-tagline">Outrun the city lights.</p>
+                <p class="nr-desc">Thread a hover-cycle through a city that never dims. Collect energy orbs, slip through plasma traffic and survive three escalating sectors. Short runs, sharp corners, one more go.</p>
+
+                <div class="nr-sectors" aria-label="Three sectors">
+                    <article>
+                        <span>01</span>
+                        <strong>City Drive</strong>
+                        <small>35s · gentle traffic</small>
+                    </article>
+                    <article>
+                        <span>02</span>
+                        <strong>Neon Velocity</strong>
+                        <small>40s · tighter gaps</small>
+                    </article>
+                    <article>
+                        <span>03</span>
+                        <strong>Cyber Overdrive</strong>
+                        <small>45s · full speed</small>
+                    </article>
+                </div>
+
+                <div class="nr-start__actions">
+                    <button class="nr-button nr-button--primary" type="button" data-start>
+                        Play
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <a class="nr-button nr-button--ghost" href="../../index.html#games">Arcade</a>
+                </div>
+
+                <div class="nr-start__meta">
+                    <div class="nr-record">
+                        <span>Personal best</span>
+                        <strong data-start-best>—</strong>
+                    </div>
+                    <div class="nr-hint nr-hint--keys">
+                        <kbd>←</kbd><kbd>→</kbd> steer
+                        <span></span>
+                        <kbd>↑</kbd> boost
+                        <span></span>
+                        <kbd>↓</kbd> brake
+                    </div>
+                    <div class="nr-hint nr-hint--touch">Hold the on-screen pads to steer, boost and brake.</div>
+                </div>
+                <p class="nr-start__note">Three hull points. Three sectors. Best score saved on this device.</p>
+            </div>
+        </section>
+
+        <div class="nr-banner" id="levelBanner" aria-live="polite" aria-hidden="true">
+            <p class="nr-banner__kicker" data-banner-kicker>Sector 01</p>
+            <h2 class="nr-banner__title" data-banner-title>City Drive</h2>
+            <p class="nr-banner__sub" data-banner-sub>35 seconds · collect energy · stay alive</p>
+        </div>
+
+        <section class="nr-screen nr-modal" id="pauseScreen" role="dialog" aria-labelledby="pauseTitle" aria-modal="true" aria-hidden="true" inert>
+            <div class="nr-modal__card">
+                <p class="nr-kicker">Run paused</p>
+                <h2 id="pauseTitle">Take a breath.</h2>
+                <p class="nr-modal__text">The grid holds while you do. Resume when the line feels right.</p>
+                <div class="nr-modal__actions">
+                    <button class="nr-button nr-button--primary" type="button" data-resume>Resume run</button>
+                    <button class="nr-button nr-button--ghost" type="button" data-restart>Restart</button>
+                    <a class="nr-button nr-button--ghost" href="index.html">Overview</a>
+                </div>
+                <p class="nr-modal__hint"><kbd>P</kbd> or <kbd>Esc</kbd> to resume · <kbd>M</kbd> to mute</p>
+            </div>
+        </section>
+
+        <section class="nr-screen nr-modal nr-end" id="endScreen" role="dialog" aria-labelledby="endTitle" aria-modal="true" aria-hidden="true" inert>
+            <div class="nr-modal__card nr-end__card">
+                <p class="nr-kicker" data-end-kicker>Sector 01 · run ended</p>
+                <h2 id="endTitle" data-end-title>Hull failure.</h2>
+                <p class="nr-end__sub" data-end-sub>The city keeps moving. So do you.</p>
+
+                <div class="nr-end__score">
+                    <span>Final score</span>
+                    <strong data-final-score>0</strong>
+                    <span class="nr-end__record" data-record-tag hidden>New personal best</span>
+                </div>
+
+                <div class="nr-end__stats">
+                    <div><span>Best</span><strong data-final-best>—</strong></div>
+                    <div><span>Sector reached</span><strong data-final-level>01 / 03</strong></div>
+                    <div><span>Orbs</span><strong data-final-orbs>0</strong></div>
+                </div>
+
+                <div class="nr-modal__actions">
+                    <button class="nr-button nr-button--primary" type="button" data-again>
+                        Play Again
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10a8 8 0 1 1 2.2 7M4.5 4v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="nr-button nr-button--ghost" type="button" data-share>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9.2 10.8 5.6-3.5M9.2 13.2l5.6 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                        Share Score
+                    </button>
+                    <a class="nr-button nr-button--ghost" href="../../index.html#games">Back to Arcade</a>
+                </div>
+
+                <div class="nr-share" data-share-fallback hidden>
+                    <label for="shareText">Your score message</label>
+                    <textarea id="shareText" data-share-text readonly rows="3"></textarea>
+                    <p class="nr-share__feedback" data-share-feedback aria-live="polite">Select the message above and copy it.</p>
+                </div>
+
+                <p class="nr-modal__hint">Enter to run again · Your best is saved in this browser</p>
+            </div>
+        </section>
+
+        <div class="nr-touch" id="touchControls" aria-label="Touch controls" aria-hidden="true">
+            <div class="nr-touch__side">
+                <button class="nr-touch__pad" type="button" data-touch="left" aria-label="Steer left">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Left</span>
+                </button>
+                <button class="nr-touch__pad" type="button" data-touch="right" aria-label="Steer right">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Right</span>
+                </button>
+            </div>
+            <div class="nr-touch__side nr-touch__side--power">
+                <button class="nr-touch__pad nr-touch__pad--brake" type="button" data-touch="brake" aria-label="Slow down">
+                    <span>Brake</span>
+                </button>
+                <button class="nr-touch__pad nr-touch__pad--boost" type="button" data-touch="boost" aria-label="Accelerate">
+                    <span>Boost</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="nr-event" data-event role="status" aria-live="polite"></div>
+
+        <div class="nr-boot" id="bootScreen" role="status">
+            <div class="nr-boot__badge">NEON RUSH</div>
+            <p data-boot-status>Calibrating the grid…</p>
+            <a class="nr-boot__back" href="../../index.html#games" data-boot-back hidden>Back to Arcade</a>
+        </div>
+
+        <noscript>
+            <div class="nr-noscript">
+                <h1>Neon Rush</h1>
+                <p>This game needs JavaScript to build the 3D night city.</p>
+                <p><a href="../../index.html#games">Back to the arcade</a></p>
+            </div>
+        </noscript>
+    </main>
+
+    <script src="../_shared/arcade-game.js" defer></script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>

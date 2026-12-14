@@ -1613,3 +1613,46 @@ body[data-game="rock-paper-scissors"] .lp-hero__motif {
         transform: none;
     }
 }
+
+/* --------------------------------------------------------------------------
+   NEON RUSH — after-dark circuit
+   -------------------------------------------------------------------------- */
+
+body[data-game="neon-rush"] {
+    --lp-accent: #38e8ff;
+    --lp-accent-2: #ff45cf;
+}
+
+[data-theme="light"] body[data-game="neon-rush"] {
+    --lp-accent: #087f95;
+    --lp-accent-2: #a81783;
+}
+
+body[data-game="neon-rush"] .lp-hero__motif {
+    opacity: .82;
+    background-image:
+        radial-gradient(ellipse at 76% 24%, color-mix(in srgb, var(--lp-accent) 22%, transparent), transparent 48%),
+        radial-gradient(ellipse at 18% 76%, color-mix(in srgb, var(--lp-accent-2) 16%, transparent), transparent 52%),
+        repeating-linear-gradient(90deg, transparent 0 46px, var(--lp-accent-faint) 46px 47px),
+        repeating-linear-gradient(0deg, transparent 0 38px, var(--lp-accent-faint) 38px 39px);
+    background-size: auto, auto, auto, auto;
+    transform: perspective(720px) rotateX(56deg) translateY(-5%);
+    transform-origin: 50% 62%;
+}
+
+body[data-game="neon-rush"] .lp-art__frame {
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--lp-accent) 22%, transparent),
+        0 0 46px -12px color-mix(in srgb, var(--lp-accent) 36%, transparent),
+        0 32px 80px -48px #000;
+}
+
+body[data-game="neon-rush"] .lp-title {
+    text-shadow: 0 0 42px color-mix(in srgb, var(--lp-accent) 24%, transparent);
+}
+
+[data-theme="light"] body[data-game="neon-rush"] .lp-art__frame {
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--lp-accent) 18%, transparent),
+        0 24px 60px -46px rgba(0, 0, 0, .55);
+}

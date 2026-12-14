@@ -16,6 +16,14 @@ window.ARCADE_UPDATE_CATEGORIES = [
 window.ARCADE_UPDATES = [
     {
         date: '2026-12-14',
+        title: 'Neon Rush joins the arcade',
+        category: 'New Game',
+        version: '2.1.0',
+        description: 'A new 3D cabinet arrives: pilot a hover-cycle through a neon city, collect energy orbs and dodge plasma barriers across three escalating sectors. A dedicated landing page covers the controls and tips; the game runs on desktop or phone with hold-touch steering, boost and brake.',
+        games: ['neon-rush']
+    },
+    {
+        date: '2026-12-14',
         title: 'Every game now has its own landing page',
         category: 'Feature',
         version: '2.0.0',

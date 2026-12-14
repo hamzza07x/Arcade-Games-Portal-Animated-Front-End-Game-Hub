@@ -403,5 +403,37 @@ window.ARCADE_LANDING = {
         floaters: ['Streak mode', '3 gestures'],
         artCaption: 'Table 01',
         artNote: 'Tap or keys 1–3'
+    },
+
+    'neon-rush': {
+        overline: 'After-dark velocity',
+        tagline: 'Outrun the city lights.',
+        intro: 'Pilot a hover-cycle through a neon city at night. Collect energy orbs, dodge plasma barriers, and survive three escalating sectors in a short, sharp 3D run.',
+        about: [
+            'Neon Rush is a night drive with the safety rails removed. The city scrolls under a hover-cycle that answers instantly, energy orbs pull you across the lanes, and plasma barriers demand a clean line through traffic.',
+            'Each sector raises the base speed, tightens the gap between hazards and asks you to hold that line for longer. Three hull points per run mean one bad decision hurts, but it does not end the night outright.'
+        ],
+        objective: 'Survive all three sectors, collect energy orbs and finish with the highest score you can. A full run clears City Drive, Neon Velocity and Cyber Overdrive in one sitting.',
+        steps: [
+            'Steer with the left and right keys, or hold the on-screen steering pads.',
+            'Collect cyan energy orbs. Every orb adds score and builds your chain.',
+            'Dodge the magenta plasma barriers. At least one lane is always open.',
+            'Boost to gain speed and score faster, brake to regain control. Survive each sector timer to advance.'
+        ],
+        tips: [
+            'Look at the open lane, not the barrier in front of you. The ship follows your focus.',
+            'Orb lines are breadcrumbs: they usually trace the safest way through a gap.',
+            'You can lose two hull points and still win. Brake after a hit, let the shield settle, then chase the next orb line.'
+        ],
+        controls: [
+            { label: 'Steer', keys: ['←', '→', 'A', 'D'] },
+            { label: 'Boost', keys: ['↑', 'W'] },
+            { label: 'Slow down', keys: ['↓', 'S'] },
+            { label: 'Pause', keys: ['P', 'Esc'] },
+            { label: 'Touch', keys: ['Hold pads'] }
+        ],
+        floaters: ['3 sectors', '3 hull points'],
+        artCaption: 'Night circuit',
+        artNote: 'Keys or hold-touch pads'
     }
 };

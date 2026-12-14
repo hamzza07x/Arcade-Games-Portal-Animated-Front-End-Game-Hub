@@ -565,6 +565,121 @@
         </g>
     `);
 
+    const neonRush = svg(`
+        <defs>
+            <linearGradient id="nr-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#02030c"/>
+                <stop offset=".58" stop-color="#10082a"/>
+                <stop offset=".82" stop-color="#3b115c"/>
+                <stop offset="1" stop-color="#0a0618"/>
+            </linearGradient>
+            <linearGradient id="nr-road" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#080c1c"/>
+                <stop offset="1" stop-color="#04050c"/>
+            </linearGradient>
+            <linearGradient id="nr-ship" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#173648"/>
+                <stop offset=".55" stop-color="#0a1624"/>
+                <stop offset="1" stop-color="#060b14"/>
+            </linearGradient>
+            <radialGradient id="nr-horizon" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ff3fc8" stop-opacity=".55"/>
+                <stop offset=".45" stop-color="#8f2dff" stop-opacity=".24"/>
+                <stop offset="1" stop-color="#8f2dff" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="nr-orb" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".28" stop-color="#7bfaff"/>
+                <stop offset="1" stop-color="#21d8ff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="nr-glow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <pattern id="nr-grid" width="34" height="20" patternUnits="userSpaceOnUse">
+                <path d="M0 20h34M17 0v20" fill="none" stroke="#39e6ff" stroke-opacity=".12" stroke-width="1"/>
+            </pattern>
+        </defs>
+
+        <rect width="400" height="240" fill="url(#nr-sky)"/>
+        <circle cx="204" cy="120" r="150" fill="url(#nr-horizon)"/>
+
+        <g fill="#cfe9ff" opacity=".55">
+            <circle cx="56" cy="44" r="1.1"/><circle cx="112" cy="28" r=".8"/>
+            <circle cx="168" cy="54" r=".9"/><circle cx="298" cy="35" r="1"/>
+            <circle cx="344" cy="66" r=".8"/><circle cx="264" cy="18" r=".7"/>
+            <circle cx="30" cy="88" r=".7"/><circle cx="378" cy="112" r=".9"/>
+        </g>
+
+        <g opacity=".9">
+            <path d="M0 132h62v-30h22v18h18V92h30v40h22V78h16v54h14V64h30v68h20v-26h20v26h22V84h22v48h34v-22h18v22h18V96h30v-20h20v56h30V36h28v96" fill="#080617"/>
+            <path d="M0 138h400v34H0Z" fill="#05040f"/>
+            <g fill="#35e7ff" opacity=".36">
+                <rect x="20" y="112" width="2" height="3"/><rect x="28" y="112" width="2" height="3"/>
+                <rect x="52" y="118" width="2" height="3"/><rect x="98" y="124" width="2" height="3"/>
+                <rect x="132" y="106" width="2" height="3"/><rect x="194" y="118" width="2" height="3"/>
+                <rect x="222" y="96" width="2" height="3"/><rect x="252" y="114" width="2" height="3"/>
+                <rect x="304" y="124" width="2" height="3"/><rect x="338" y="108" width="2" height="3"/>
+                <rect x="362" y="120" width="2" height="3"/><rect x="376" y="96" width="2" height="3"/>
+            </g>
+            <g fill="#ff57cf" opacity=".3">
+                <rect x="44" y="120" width="2" height="3"/><rect x="78" y="100" width="2" height="3"/>
+                <rect x="154" y="112" width="2" height="3"/><rect x="212" y="108" width="2" height="3"/>
+                <rect x="286" y="118" width="2" height="3"/><rect x="326" y="94" width="2" height="3"/>
+                <rect x="354" y="130" width="2" height="3"/><rect x="384" y="112" width="2" height="3"/>
+            </g>
+        </g>
+
+        <path d="M168 240 196 124h8l28 116Z" fill="url(#nr-road)"/>
+        <path d="M168 240 196 124h8l28 116Z" fill="url(#nr-grid)" opacity=".8"/>
+        <path d="M168 240 196 124M232 240l-4-116" stroke="#34e5ff" stroke-width="2" filter="url(#nr-glow)" opacity=".8"/>
+        <g stroke="#a869ff" stroke-opacity=".75" stroke-width="1.4" fill="none">
+            <path d="M183 240 199 124M217 240l-3-116"/>
+            <path d="M188 224h24M192 204h16M194 188h12M196 172h8M197 156h6M198 140h4"/>
+        </g>
+
+        <g filter="url(#nr-glow)">
+            <circle cx="200" cy="190" r="10" fill="url(#nr-orb)"/>
+            <circle cx="200" cy="166" r="8" fill="url(#nr-orb)"/>
+            <circle cx="200" cy="147" r="6" fill="url(#nr-orb)"/>
+        </g>
+
+        <g opacity=".92">
+            <g transform="translate(134 134)">
+                <rect x="-2" y="0" width="4" height="54" rx="2" fill="#ff45cc" filter="url(#nr-glow)"/>
+                <rect x="-8" y="52" width="16" height="5" rx="2" fill="#170a1b" stroke="#ff7bdc" stroke-opacity=".6"/>
+                <path d="M-8 10h16M-8 22h16M-8 34h16" stroke="#ff8de3" stroke-opacity=".5" stroke-width="1"/>
+            </g>
+            <g transform="translate(266 134)">
+                <rect x="-2" y="0" width="4" height="54" rx="2" fill="#ff45cc" filter="url(#nr-glow)"/>
+                <rect x="-8" y="52" width="16" height="5" rx="2" fill="#170a1b" stroke="#ff7bdc" stroke-opacity=".6"/>
+                <path d="M-8 10h16M-8 22h16M-8 34h16" stroke="#ff8de3" stroke-opacity=".5" stroke-width="1"/>
+            </g>
+        </g>
+
+        <g stroke="#87f7ff" stroke-opacity=".24" stroke-width="1.4" stroke-linecap="round">
+            <path d="M118 212 88 226M282 212l30 14M104 170 74 178M296 170l30 8M92 132 70 136M308 132l22 4"/>
+        </g>
+
+        <g transform="translate(200 207)" filter="url(#nr-glow)">
+            <ellipse cx="0" cy="22" rx="46" ry="9" fill="#23e6ff" opacity=".13"/>
+            <path d="M0-26 12-3l46 17-2 7-44-4-4 9-8 2-8-2-4-9-44 4-2-7 46-17Z" fill="url(#nr-ship)" stroke="#66f7ff" stroke-opacity=".55" stroke-width=".8"/>
+            <path d="M0-20 6-4v12l-6 4-6-4V-4Z" fill="#52f5ff" opacity=".85"/>
+            <path d="M-34 8 0 2l34 6-2 4-32-2-6 3-6-3-32 2Z" fill="#ff3cc8" opacity=".72"/>
+            <path d="M-8 7h-16M8 7h16" stroke="#9cfbff" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="-15" y="12" width="8" height="4" rx="2" fill="#71fbff"/>
+            <rect x="7" y="12" width="8" height="4" rx="2" fill="#71fbff"/>
+            <path d="M-11 16v8M11 16v8" stroke="#35e7ff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        </g>
+
+        <g font-family="ui-monospace, monospace" font-size="6" letter-spacing="1.8" fill="#9defff" opacity=".5">
+            <text x="18" y="24">SECTOR 03</text>
+            <text x="326" y="24">188 KM/H</text>
+            <text x="18" y="228">NEON RUSH</text>
+            <text x="330" y="228">NIGHT CIRCUIT</text>
+        </g>
+    `);
+
     window.ARCADE_ART = {
         snake,
         tetris,
@@ -578,6 +693,7 @@
         'reaction-time': reaction,
         'simon-says': simon,
         'whack-a-mole': whack,
-        'rock-paper-scissors': rockPaperScissors
+        'rock-paper-scissors': rockPaperScissors,
+        'neon-rush': neonRush
     };
 })();

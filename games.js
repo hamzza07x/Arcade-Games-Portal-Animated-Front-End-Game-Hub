@@ -331,5 +331,28 @@ window.ARCADE_GAMES = [
             mode: 'max',
             format: 'streak'
         }
+    },
+    {
+        id: 'neon-rush',
+        title: 'Neon Rush',
+        description: 'Pilot a hover-cycle through a neon city at night. Collect energy orbs, dodge plasma barriers, and survive three escalating sectors in a short 3D endless run.',
+        category: 'Classic Arcade',
+        categories: ['Classic Arcade'],
+        difficulty: 2,
+        difficultyLabel: 'Medium',
+        players: '1 player',
+        controls: 'Keys · touch',
+        thumbnail: 'neon-rush',
+        url: 'Games/neon-rush/index.html',
+        playUrl: 'Games/neon-rush/game.html',
+        available: true,
+        accent: '#31e6ff',
+        tags: ['3d', 'runner', 'neon', 'reflex', 'high score'],
+        stat: {
+            label: 'Best score',
+            keys: ['arcade-best-neon-rush'],
+            mode: 'max',
+            format: 'score'
+        }
     }
 ];
