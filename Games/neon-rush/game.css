@@ -136,7 +136,7 @@ body {
     top: max(.9rem, env(safe-area-inset-top));
     left: clamp(.85rem, 4vw, 2rem);
     right: clamp(.85rem, 4vw, 2rem);
-    z-index: 40;
+    z-index: 55;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1544,16 +1544,18 @@ body {
 }
 
 @media (max-height: 720px) and (min-width: 641px) {
-    .nr-desc {
-        display: none;
-    }
-
     .nr-start__card {
         padding: 1.2rem 1.4rem;
     }
 
     .nr-title {
         font-size: clamp(2.6rem, 5.5vw, 4rem);
+    }
+
+    .nr-desc {
+        margin-top: .45rem;
+        font-size: .76rem;
+        line-height: 1.5;
     }
 
     .nr-sectors {
@@ -1575,7 +1577,6 @@ body {
 }
 
 @media (max-height: 660px) and (max-width: 900px) {
-    .nr-desc,
     .nr-start__note {
         display: none;
     }

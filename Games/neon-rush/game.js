@@ -46,14 +46,17 @@ const LEVELS = [
 const BEST_KEY = 'arcade-best-neon-rush';
 const MUTE_KEY = 'arcade-muted-neon-rush';
 const PLAYER_LIMIT = 4.42;
-const PLAYER_HALF_WIDTH = .5;
+const PLAYER_LIMIT_PORTRAIT = 3.55;
 const PLAYER_HALF_DEPTH = .62;
 const HUD_INTERVAL = .1;
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const rand = (min, max) => min + Math.random() * (max - min);
 const expApproach = (rate, dt) => 1 - Math.exp(-rate * dt);
+const canVibrate = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const playerLimit = () => (window.innerHeight > window.innerWidth ? PLAYER_LIMIT_PORTRAIT : PLAYER_LIMIT);
+const clampPlayerX = (value) => clamp(value, -playerLimit(), playerLimit());
 const courseParams = new URLSearchParams(window.location.search);
 const testMode = courseParams.has('test');
 
@@ -178,6 +181,8 @@ let shareOriginalMarkup = '';
 let qualityReduced = false;
 let perfElapsed = 0;
 let perfFrames = 0;
+let perfWarmup = 3.2;
+let lowFpsSamples = 0;
 
 const input = {
     left: false,
@@ -519,7 +524,7 @@ const beginDeath = () => {
     setState('dying');
     deathTimer = 1.35;
     if (audio) audio.gameOver();
-    if (window.ArcadeGame?.vibrate) window.ArcadeGame.vibrate([40, 35, 80]);
+    if (window.ArcadeGame?.vibrate && canVibrate()) window.ArcadeGame.vibrate([40, 35, 80]);
     if (world) {
         world.addShake(1.2);
         world.hitBurst(playerX, 0);
@@ -633,6 +638,31 @@ const keyMap = {
     KeyS: 'brake'
 };
 
+/* Some keyboards and automation layers populate `key` but not `code`. */
+const keyAliases = {
+    arrowleft: 'left',
+    a: 'left',
+    arrowright: 'right',
+    d: 'right',
+    arrowup: 'boost',
+    w: 'boost',
+    arrowdown: 'brake',
+    s: 'brake'
+};
+
+const actionFor = (event) => {
+    if (!event) return null;
+    if (keyMap[event.code]) return keyMap[event.code];
+    const key = typeof event.key === 'string' ? event.key.toLowerCase() : '';
+    return keyAliases[key] || null;
+};
+
+const isPauseKey = (event) => event.code === 'KeyP' || event.code === 'Escape'
+    || (typeof event.key === 'string' && ['p', 'escape'].includes(event.key.toLowerCase()));
+
+const isMuteKey = (event) => event.code === 'KeyM'
+    || (typeof event.key === 'string' && event.key.toLowerCase() === 'm');
+
 const isTypingTarget = (target) => {
     if (!target) return false;
     const tag = target.tagName ? target.tagName.toLowerCase() : '';
@@ -646,7 +676,7 @@ const isInteractive = (target) => {
 
 const onKeyDown = (event) => {
     if (isTypingTarget(event.target)) return;
-    const action = keyMap[event.code];
+    const action = actionFor(event);
     if (action) {
         if (state === 'playing') {
             event.preventDefault();
@@ -655,12 +685,12 @@ const onKeyDown = (event) => {
         }
         return;
     }
-    if (event.code === 'KeyM') {
+    if (isMuteKey(event)) {
         event.preventDefault();
         toggleMute();
         return;
     }
-    if (event.code === 'KeyP' || event.code === 'Escape') {
+    if (isPauseKey(event)) {
         if (state === 'playing') {
             event.preventDefault();
             pauseGame();
@@ -670,7 +700,9 @@ const onKeyDown = (event) => {
         }
         return;
     }
-    if ((event.code === 'Enter' || event.code === 'Space') && !isInteractive(event.target)) {
+    const confirm = event.code === 'Enter' || event.code === 'Space'
+        || event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar';
+    if (confirm && !isInteractive(event.target)) {
         if (state === 'attract') {
             event.preventDefault();
             launchRun();
@@ -685,7 +717,7 @@ const onKeyDown = (event) => {
 };
 
 const onKeyUp = (event) => {
-    const action = keyMap[event.code];
+    const action = actionFor(event);
     if (action) input[action] = false;
 };
 
@@ -758,11 +790,12 @@ const updateSteering = (dt, active = true) => {
     const target = axis * maxLateral;
     playerVX += (target - playerVX) * expApproach(axis === 0 ? 7 : 11.5, dt);
     playerX += playerVX * dt;
-    if (playerX > PLAYER_LIMIT) {
-        playerX = PLAYER_LIMIT;
+    const limit = playerLimit();
+    if (playerX > limit) {
+        playerX = limit;
         playerVX = Math.min(0, playerVX);
-    } else if (playerX < -PLAYER_LIMIT) {
-        playerX = -PLAYER_LIMIT;
+    } else if (playerX < -limit) {
+        playerX = -limit;
         playerVX = Math.max(0, playerVX);
     }
     steerVisual = clamp(playerVX / 9.5, -1, 1);
@@ -822,7 +855,7 @@ const handleOrb = (orb) => {
         combo += 1;
         score += 15 + Math.min(combo, 10) * 2;
         if (audio) audio.pickup(combo);
-        if (window.ArcadeGame?.vibrate && !reducedMotion) window.ArcadeGame.vibrate(6);
+        if (window.ArcadeGame?.vibrate && canVibrate() && !reducedMotion) window.ArcadeGame.vibrate(6);
         if (world) world.pickupBurst(orb);
         pulseScore();
         if (combo > 0 && combo % 10 === 0) showEvent(`Chain ×${combo}`);
@@ -846,7 +879,7 @@ const checkCollisions = () => {
             speed *= .58;
             if (audio) audio.hit();
             if (world) world.hitBurst(barrier.x, 1.1);
-            if (window.ArcadeGame?.vibrate) window.ArcadeGame.vibrate([35, 30, 60]);
+            if (window.ArcadeGame?.vibrate && canVibrate()) window.ArcadeGame.vibrate([35, 30, 60]);
             flashHit();
             pulseScore();
             updateHullPips();
@@ -924,7 +957,9 @@ const updatePlaying = (dt) => {
 
 const updateAttract = (dt) => {
     speed += (16 - speed) * expApproach(1.4, dt);
-    playerX += (0 - playerX) * expApproach(2.2, dt);
+    /* Park the preview bike toward the right so the start card does not hide it. */
+    const attractX = 3.45 + Math.sin(world.getTime() * .26) * .4;
+    playerX += (attractX - playerX) * expApproach(1.8, dt);
     steerVisual += (0 - steerVisual) * expApproach(3, dt);
     ambientTimer -= dt;
     if (ambientTimer <= 0) {
@@ -950,7 +985,7 @@ const updateTransition = (dt) => {
     transitionTimer -= dt;
     playerVX += (0 - playerVX) * expApproach(4, dt);
     playerX += playerVX * dt;
-    playerX = clamp(playerX, -PLAYER_LIMIT, PLAYER_LIMIT);
+    playerX = clampPlayerX(playerX);
     steerVisual = clamp(playerVX / 9.5, -1, 1);
     speed += (transitionTargetSpeed - speed) * expApproach(1.5, dt);
     if (world) {
@@ -977,7 +1012,7 @@ const updateDying = (dt) => {
     deathTimer -= dt;
     playerVX += (0 - playerVX) * expApproach(4.5, dt);
     playerX += playerVX * dt;
-    playerX = clamp(playerX, -PLAYER_LIMIT, PLAYER_LIMIT);
+    playerX = clampPlayerX(playerX);
     steerVisual = clamp(playerVX / 9.5, -1, 1);
     speed += (17 - speed) * expApproach(1.8, dt);
     invulnerable = Math.max(0, invulnerable - dt);
@@ -998,7 +1033,7 @@ const updateEnded = (dt) => {
     speed += (11 - speed) * expApproach(1.1, dt);
     playerVX += (0 - playerVX) * expApproach(2.5, dt);
     playerX += playerVX * dt;
-    playerX = clamp(playerX, -PLAYER_LIMIT, PLAYER_LIMIT);
+    playerX = clampPlayerX(playerX);
     steerVisual = clamp(playerVX / 9.5, -1, 1);
     if (world) {
         world.advance(dt, {
@@ -1030,15 +1065,25 @@ const stopLoop = () => {
 
 const monitorQuality = (dt) => {
     if (qualityReduced) return;
+    if (perfWarmup > 0) {
+        perfWarmup -= dt;
+        return;
+    }
     perfElapsed += dt;
     perfFrames += 1;
     if (perfElapsed < 3) return;
     const fps = perfFrames / perfElapsed;
     perfElapsed = 0;
     perfFrames = 0;
-    if (fps < 46) {
-        qualityReduced = true;
-        if (world) world.setPixelRatio(1);
+    /* Two slow windows in a row: drop resolution rather than frame rate. */
+    if (fps < 45) {
+        lowFpsSamples += 1;
+        if (lowFpsSamples >= 2) {
+            qualityReduced = true;
+            if (world) world.setPixelRatio(1);
+        }
+    } else {
+        lowFpsSamples = 0;
     }
 };
 
@@ -1202,6 +1247,23 @@ const bindEvents = () => {
                 score += Number(value) || 0;
                 refreshHud();
             },
+            world: () => (world ? {
+                pixelRatio: world.renderer.getPixelRatio(),
+                barriers: world.barriers.filter((entry) => entry.active).map((entry) => ({
+                    x: Number(entry.x.toFixed(2)),
+                    z: Number(entry.z.toFixed(2)),
+                    passed: entry.passed
+                })),
+                orbs: world.orbs.filter((entry) => entry.active).length,
+                calls: world.renderer.info.render.calls,
+                triangles: world.renderer.info.render.triangles
+            } : null),
+            input: (action, down = true) => {
+                if (!(action in input)) return false;
+                input[action] = Boolean(down);
+                return true;
+            },
+            inputs: () => ({ ...input }),
             share: shareScore
         };
     }

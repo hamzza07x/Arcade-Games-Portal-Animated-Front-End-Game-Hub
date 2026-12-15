@@ -4,6 +4,12 @@
    the site theme; the playfield stays dark for contrast in both themes.
    ========================================================================== */
 
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
 :root {
     --g-font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
     --g-font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;

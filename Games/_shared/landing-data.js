@@ -2,7 +2,7 @@
    Arcade Games Portal — game landing page content
    One entry per game. The shared landing renderer reads from this file so
    every cabinet page has its own words, controls and tips without repeating
-   markup across thirteen HTML files.
+   markup across fourteen HTML files.
    ========================================================================== */
 
 window.ARCADE_LANDING = {

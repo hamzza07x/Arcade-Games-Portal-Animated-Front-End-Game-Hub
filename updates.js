@@ -15,7 +15,7 @@ window.ARCADE_UPDATE_CATEGORIES = [
 
 window.ARCADE_UPDATES = [
     {
-        date: '2026-12-14',
+        date: '2026-12-15',
         title: 'Neon Rush joins the arcade',
         category: 'New Game',
         version: '2.1.0',

@@ -81,7 +81,7 @@ function makeWindowTexture() {
     });
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(2, 3);
+    texture.repeat.set(4, 8);
     return texture;
 }
 
@@ -1302,6 +1302,7 @@ export function createWorld(canvas, options = {}) {
 
         /* Camera */
         const attract = state === 'attract' || state === 'ended';
+        const portrait = camera.aspect < .8;
         if (attract) {
             const orbit = time * (state === 'attract' ? .18 : .07);
             desiredCam.set(
@@ -1311,8 +1312,10 @@ export function createWorld(canvas, options = {}) {
             );
             desiredLook.set(Math.sin(orbit * .55) * .7, 1.4, -17);
         } else {
-            desiredCam.set(playerX * .62, 4.72 + speedFactor * .38, 9.75 - speedFactor * .3);
-            desiredLook.set(playerX * .34, 1.16, -17);
+            const camFollow = portrait ? .88 : .62;
+            const lookFollow = portrait ? .82 : .34;
+            desiredCam.set(playerX * camFollow, 4.72 + speedFactor * .38, 9.75 - speedFactor * .3);
+            desiredLook.set(playerX * lookFollow, 1.16, -17);
         }
         const follow = state === 'attract' || state === 'ended' ? 1.8 : 4.2;
         const blend = 1 - Math.exp(-dt * follow);
@@ -1334,7 +1337,7 @@ export function createWorld(canvas, options = {}) {
         );
         camera.rotateZ(-steer * .012 + (reducedMotion ? 0 : Math.sin(time * 1.7) * .003));
 
-        targetFov = 64 + speedFactor * 9 + (state === 'attract' ? -2 : 0);
+        targetFov = 64 + speedFactor * 9 + (state === 'attract' ? -2 : 0) + (portrait ? 5 : 0);
         if (Math.abs(camera.fov - targetFov) > .02) {
             camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 2.2);
             camera.updateProjectionMatrix();

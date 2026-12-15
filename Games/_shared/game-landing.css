@@ -3,8 +3,10 @@
    Shared layout, per-game identity, both themes, mobile first.
    ========================================================================== */
 
-@view-transition {
-    navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
 }
 
 body.lp-body {

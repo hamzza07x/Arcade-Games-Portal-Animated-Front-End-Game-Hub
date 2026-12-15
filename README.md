@@ -1,6 +1,6 @@
 # Arcade Games Portal
 
-A hand-built browser arcade with **13 complete games**, one visual language, and no accounts, ads, or installs. The landing page is a collection-first hub: filter by category, search by title, save favourites, jump back into recent games, and launch a random title when you cannot decide. Every cabinet opens on its own overview page with artwork, instructions, controls, tips, and a direct Play button before the game itself starts.
+A hand-built browser arcade with **14 complete games**, one visual language, and no accounts, ads, or installs. The landing page is a collection-first hub: filter by category, search by title, save favourites, jump back into recent games, and launch a random title when you cannot decide. Every cabinet opens on its own overview page with artwork, instructions, controls, tips, and a direct Play button before the game itself starts.
 
 The whole project is vanilla HTML, CSS, and JavaScript. Game code is loaded only when a game is launched.
 
@@ -23,6 +23,7 @@ The whole project is vanilla HTML, CSS, and JavaScript. Game code is loaded only
 | Simon Says | Casual | 1 | Best level |
 | Whack-a-Mole | Casual | 1 | Best score |
 | Rock Paper Scissors | Casual | 1 | Best streak |
+| Neon Rush | Classic Arcade | 1 | Best score |
 
 Every game includes its own instructions, start and restart controls, pause or game-over flow where it applies, keyboard and touch support, a personal-best hook, and a link back to the arcade.
 
@@ -50,24 +51,37 @@ Every cabinet opens on a dedicated overview before gameplay:
 
 - Bespoke artwork, category and difficulty, a plain-language introduction, how to play, controls, objective, tips, and a prominent Play button
 - Shared landing chrome in `Games/_shared/` with per-game copy in `landing-data.js` and per-game accents and motifs
-- Twelve shared landings that keep their own identity; Snake keeps its original cabinet-style landing, extended with a compact briefing of steps, controls, objective, and tips
+- Thirteen shared landings that keep their own identity; Snake keeps its original cabinet-style landing, extended with a compact briefing of steps, controls, objective, and tips
 - Gameplay on a separate `game.html` page, so browser Back returns to the overview and a second Back returns to the hub
 - Shared overviews prefetch the play page while idle; gameplay code still loads only when needed
 - A no-JavaScript fallback with direct links to the game and the library
 
+### Neon Rush
+
+Neon Rush is the arcade's first 3D cabinet, kept deliberately isolated from the rest of the site:
+
+- Three.js r170 is vendored under `Games/neon-rush/vendor/` and imported only by the game page — the hub and every other cabinet stay plain HTML/CSS/JS
+- A procedural night city with instanced buildings, streetlights and lane markers, pooled plasma barriers and energy orbs, blob shadows and a bounded particle pool
+- Three sectors — City Drive, Neon Velocity and Cyber Overdrive — with increasing speed, tighter hazard gaps and a persistent local best
+- Keyboard steering plus large hold-to-steer, boost and brake pads on touch screens; no page scroll while playing
+- Synthesized Web Audio cues for pickups, hits, sector clears and game over, with a persisted mute toggle
+- Share Score uses the Clipboard API and falls back to a fully selected, selectable message when the browser blocks clipboard writes
+
 ### Shared game shell
 
-All new games use the same standalone page chrome in `Games/_shared/`:
+Most standalone games use the same page chrome in `Games/_shared/`:
 
 - Matching branding, theme toggle, category label, and back-to-overview navigation
 - A responsive stage, HUD, side panels, controls list, and personal-best panel
 - Theme persistence through the shared `arcade-theme` key
 - Shared helpers for best-score storage, number and time formatting, toasts, and vibration
-- Web Audio tones in Simon Says; no external media requests
+- Web Audio tones in Simon Says; Neon Rush synthesizes its own pickup, collision, sector and game-over cues with a mute toggle
+
+Neon Rush uses the same helpers and shared overview data, but its game page runs a full-screen dark cabinet shell instead of the light/dark stage chrome. Its header links back to its overview, while the end screen offers Back to Arcade to return to the hub.
 
 ### Navigation and themes
 
-The route is always **hub → game overview → gameplay → game overview → hub**. Gameplay headers and end-of-run dialogs return to the matching overview, while footers keep an "All games" link to the hub. Browser Back and Forward follow the same path.
+The usual route is **hub → game overview → gameplay → game overview → hub**. Gameplay headers and end-of-run dialogs return to the matching overview, while footers keep an "All games" link to the hub. Browser Back and Forward follow the same path. Neon Rush is the exception at the finish line: its Overview links return to its landing page, but the end screen's Back to Arcade button goes straight to the hub.
 
 `arcade-theme` is read before first paint on the hub, every overview, and every gameplay page. Toggling the theme anywhere updates that saved value, and the next page opens in the same theme. The light and dark palettes cover instructions, overlays, dialogs, touch controls, and the updates feed.
 
@@ -90,9 +104,11 @@ Categories live in `ARCADE_UPDATE_CATEGORIES`: New Game, Feature, Improvement, B
 - **Vanilla JavaScript** — rendering, filtering, game loops, CPU opponents, and persistence
 - **Inline SVG** — icons and bespoke card artwork
 - **Canvas 2D** — Snake, Tetris, Pong, and Breakout
+- **WebGL / Three.js r170** — Neon Rush's procedural night city, loaded only on its game page
+- **Web Audio API** — synthesized cues, with no audio files
 - **Google Fonts** — Bricolage Grotesque + Inter, with system fallbacks
 
-No frameworks, build step, or runtime dependencies.
+No build step and no CDN runtime dependencies. Three.js is vendored locally for the one 3D cabinet.
 
 ---
 
@@ -143,6 +159,9 @@ Games/
   simon-says/                  index.html overview + game.html + game.js
   whack-a-mole/                index.html overview + game.html + game.js
   rock-paper-scissors/         index.html overview + game.html + game.js
+  neon-rush/                   index.html overview + game.html + game.js + world.js + audio.js
+    vendor/
+      three.module.min.js      Vendored Three.js r170, loaded only by Neon Rush
 ```
 
 The Snake folder name contains a space, so its paths are URL-encoded by the browser; it remains at the original location.
@@ -157,6 +176,7 @@ Everything is stored in `localStorage` on the visitor's device:
 - `arcade-favorites` — array of saved game IDs
 - `arcade-recent` — the last six launched games
 - Per-game best keys such as `arcade-best-tetris`, `arcade-best-2048`, and `arcade-wins-pong`
+- `arcade-best-neon-rush` and `arcade-muted-neon-rush` — Neon Rush's best score and sound preference
 - Minesweeper also stores per-difficulty bests: `arcade-best-minesweeper-beginner`, `-intermediate`, and `-expert`
 - Snake keeps its original keys: `snakeHighScoreEasy`, `snakeHighScoreMedium`, `snakeHighScoreHard`, `snakeDifficulty`, and `snakeBoardTheme`
 
