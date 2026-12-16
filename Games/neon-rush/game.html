@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <meta name="description" content="Play Neon Rush: pilot a hover-cycle through a neon city, collect energy orbs and dodge plasma barriers across three sectors.">
     <meta name="theme-color" content="#03040e">
     <title>Neon Rush — Arcade Games Portal</title>
@@ -46,6 +46,15 @@
             </a>
             <div class="nr-top__actions">
                 <a class="nr-toplink" href="index.html">Overview</a>
+                <button class="nr-iconbtn nr-theme" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+                    <svg class="nr-theme__sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="nr-theme__moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                </button>
                 <button class="nr-iconbtn" type="button" data-mute aria-label="Mute sound" aria-pressed="false" title="Mute sound">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4.5 9.5h3l4.5-3.8v12.6l-4.5-3.8h-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
@@ -116,7 +125,7 @@
                         Play
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
-                    <a class="nr-button nr-button--ghost" href="../../index.html#games">Arcade</a>
+                    <a class="nr-button nr-button--ghost" href="../../explore.html">Arcade</a>
                 </div>
 
                 <div class="nr-start__meta">
@@ -184,7 +193,7 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9.2 10.8 5.6-3.5M9.2 13.2l5.6 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                         Share Score
                     </button>
-                    <a class="nr-button nr-button--ghost" href="../../index.html#games">Back to Arcade</a>
+                    <a class="nr-button nr-button--ghost" href="../../explore.html">Back to Arcade</a>
                 </div>
 
                 <div class="nr-share" data-share-fallback hidden>
@@ -223,14 +232,14 @@
         <div class="nr-boot" id="bootScreen" role="status">
             <div class="nr-boot__badge">NEON RUSH</div>
             <p data-boot-status>Calibrating the grid…</p>
-            <a class="nr-boot__back" href="../../index.html#games" data-boot-back hidden>Back to Arcade</a>
+            <a class="nr-boot__back" href="../../explore.html" data-boot-back hidden>Back to Arcade</a>
         </div>
 
         <noscript>
             <div class="nr-noscript">
                 <h1>Neon Rush</h1>
                 <p>This game needs JavaScript to build the 3D night city.</p>
-                <p><a href="../../index.html#games">Back to the arcade</a></p>
+                <p><a href="../../explore.html">Back to the arcade</a></p>
             </div>
         </noscript>
     </main>

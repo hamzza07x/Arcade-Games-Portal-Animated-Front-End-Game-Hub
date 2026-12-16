@@ -1,0 +1,88 @@
+/* ==========================================================================
+   CYBER MAZE — neon labyrinth
+   The WebGL scene paints its own floor and walls; this file handles the
+   page shell, minimap and theme-specific chrome.
+   ========================================================================== */
+
+.cyber-maze-body .gs-app {
+    background:
+        radial-gradient(ellipse 70% 50% at 50% 8%, rgba(92, 242, 182, .1), transparent 70%),
+        #040a0f;
+}
+
+.cyber-maze-body .gs-ambient-glow {
+    position: absolute;
+    inset: auto -20% -30% -20%;
+    height: 62%;
+    background: radial-gradient(ellipse at 50% 100%, rgba(92, 242, 182, .14), transparent 68%);
+    pointer-events: none;
+}
+
+.cyber-maze-body .gs-start {
+    background:
+        linear-gradient(90deg, rgba(4, 10, 14, .96) 0%, rgba(4, 10, 14, .86) 30%, rgba(4, 10, 14, .42) 58%, rgba(4, 10, 14, .05) 86%, transparent 100%);
+}
+
+[data-theme="light"] .cyber-maze-body .gs-app {
+    background:
+        radial-gradient(ellipse 70% 50% at 50% 8%, rgba(47, 154, 120, .14), transparent 70%),
+        #e8f2ec;
+}
+
+[data-theme="light"] .cyber-maze-body .gs-start {
+    background:
+        linear-gradient(90deg, rgba(244, 245, 238, .97) 0%, rgba(244, 245, 238, .9) 30%, rgba(244, 245, 238, .48) 58%, rgba(244, 245, 238, .08) 86%, transparent 100%);
+}
+
+/* Minimap ---------------------------------------------------------------- */
+
+.cm-minimap {
+    position: absolute;
+    top: 7.6rem;
+    right: max(1rem, env(safe-area-inset-right));
+    z-index: 34;
+    width: 132px;
+    height: 132px;
+    padding: 5px;
+    border: 1px solid rgba(120, 255, 210, .24);
+    border-radius: 16px;
+    background: rgba(3, 12, 10, .72);
+    box-shadow: 0 18px 44px -30px #000, inset 0 1px 0 rgba(255, 255, 255, .08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+.cm-minimap.is-hidden {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+[data-theme="light"] .cm-minimap {
+    border-color: rgba(27, 116, 91, .28);
+    background: rgba(250, 249, 242, .82);
+}
+
+@media (max-width: 620px) {
+    .cm-minimap {
+        top: calc(max(.7rem, env(safe-area-inset-top)) + 6.2rem);
+        right: .55rem;
+        width: 92px;
+        height: 92px;
+        padding: 4px;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 620px) {
+    .cyber-maze-body .gs-start {
+        background:
+            linear-gradient(180deg, rgba(4, 10, 14, .05) 0%, rgba(4, 10, 14, .55) 30%, rgba(4, 10, 14, .94) 66%);
+    }
+
+    [data-theme="light"] .cyber-maze-body .gs-start {
+        background:
+            linear-gradient(180deg, rgba(244, 245, 238, .05) 0%, rgba(244, 245, 238, .6) 30%, rgba(244, 245, 238, .97) 66%);
+    }
+}

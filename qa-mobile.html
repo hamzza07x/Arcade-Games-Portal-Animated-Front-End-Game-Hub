@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA · mobile frame</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; background: #101216; }
+        body { display: grid; place-items: center; min-height: 100vh; font-family: system-ui, sans-serif; color: #cbd3da; }
+        .frame { width: 390px; height: 844px; border: 0; display: block; background: #000; }
+        .meta { position: fixed; top: 8px; left: 8px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+    </style>
+</head>
+<body>
+    <p class="meta" id="meta">QA frame</p>
+    <iframe class="frame" id="frame" src="Games/cyber-maze/game.html" title="Mobile QA"></iframe>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const width = Math.min(900, Math.max(280, Number(params.get('w')) || 390));
+        const height = Math.min(1200, Math.max(480, Number(params.get('h')) || 844));
+        const source = params.get('src') || 'Games/cyber-maze/game.html';
+        document.getElementById('meta').textContent = `QA frame · ${width} × ${height}`;
+        const frame = document.getElementById('frame');
+        frame.style.width = width + 'px';
+        frame.style.height = height + 'px';
+        frame.src = source;
+        frame.title = source;
+    </script>
+</body>
+</html>

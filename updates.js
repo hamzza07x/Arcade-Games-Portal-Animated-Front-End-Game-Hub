@@ -1,7 +1,7 @@
 /* ==========================================================================
    Arcade Games Portal — developer updates
-   Add an entry here and it appears under "What's New?" on the hub.
-   Newest first is automatic; dates use YYYY-MM-DD.
+   A single changelog for genuine, completed work. Newest first.
+   Dates use YYYY-MM-DD.
    ========================================================================== */
 
 window.ARCADE_UPDATE_CATEGORIES = [
@@ -16,58 +16,106 @@ window.ARCADE_UPDATE_CATEGORIES = [
 window.ARCADE_UPDATES = [
     {
         date: '2026-12-15',
-        title: 'Neon Rush joins the arcade',
+        title: 'Five worlds. One arcade.',
+        category: 'Announcement',
+        version: '3.0.0',
+        description: 'The portal is now a five-game 3D arcade with its own multi-page home. Neon Rush leads the collection alongside Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. Every cabinet has a landing page, a full gameplay shell and local records.',
+        games: ['neon-rush', 'skybound', 'cyber-maze', 'asteroid-escape', 'gravity-shift']
+    },
+    {
+        date: '2026-12-15',
+        title: 'Gravity Shift bends the rules',
         category: 'New Game',
-        version: '2.1.0',
-        description: 'A new 3D cabinet arrives: pilot a hover-cycle through a neon city, collect energy orbs and dodge plasma barriers across three escalating sectors. A dedicated landing page covers the controls and tips; the game runs on desktop or phone with hold-touch steering, boost and brake.',
+        version: '3.0.0',
+        description: 'The fifth cabinet is a gravity tunnel. Roll an energy ball along four surfaces, switch the pull with Space, cross gaps, time the rotating bars and reach the core. Three levels, checkpoints and a completion time to beat.',
+        games: ['gravity-shift']
+    },
+    {
+        date: '2026-12-15',
+        title: 'Asteroid Escape leaves orbit',
+        category: 'New Game',
+        version: '3.0.0',
+        description: 'A deep-space survival run with a procedurally scattered asteroid field, cosmic energy pickups, three hull plates and three escalating sectors. Near misses pay bonus points; the field never stops coming.',
+        games: ['asteroid-escape']
+    },
+    {
+        date: '2026-12-15',
+        title: 'Cyber Maze unlocks the grid',
+        category: 'New Game',
+        version: '3.0.0',
+        description: 'A neon labyrinth with three hand-tuned maze sizes, energy keys, locked doors, patrolling sentinels and a fog-of-war minimap. Escape before the timer expires and bank the best completion time.',
+        games: ['cyber-maze']
+    },
+    {
+        date: '2026-12-15',
+        title: 'Skybound opens the skyways',
+        category: 'New Game',
+        version: '3.0.0',
+        description: 'The first platformer in the collection: floating islands, a double jump, moving platforms, sky crystals and a finish portal on every level. Falling returns you to the last checkpoint, not the start.',
+        games: ['skybound']
+    },
+    {
+        date: '2026-12-15',
+        title: 'Neon Rush carries the night circuit forward',
+        category: 'Improvement',
+        version: '3.0.0',
+        description: 'The original 3D runner is preserved and polished: share copy now matches the rest of the arcade, the gameplay chrome honours the saved light or dark theme, and every route points at the new multi-page site.',
         games: ['neon-rush']
     },
     {
-        date: '2026-12-14',
-        title: 'Every game now has its own landing page',
+        date: '2026-12-15',
+        title: 'A true multi-page arcade',
         category: 'Feature',
-        version: '2.0.0',
-        description: 'All thirteen cabinets open on a dedicated overview with bespoke artwork, a plain-language introduction, how to play, controls, tips and a direct Play button. Snake keeps its original landing; the other twelve share a consistent cabinet layout while keeping their own colours and motifs.',
-        games: ['snake', 'tetris', 'pong', 'breakout', '2048', 'minesweeper', 'memory', 'tic-tac-toe', 'connect-four', 'reaction-time', 'simon-says', 'whack-a-mole', 'rock-paper-scissors']
-    },
-    {
-        date: '2026-12-14',
-        title: 'A clearer route from arcade to game',
-        category: 'Improvement',
-        version: '2.0.0',
-        description: 'The path is now consistent: hub, game overview, gameplay, then back to the overview or all games. Gameplay headers and end-of-run screens return to the cabinet overview, while the footer still leads to the full library. Browser back and forward follow the same route.',
+        version: '3.0.0',
+        description: 'Home, Explore Games, Categories, My Favorites, Recently Played, Updates and About are now independent pages with their own URLs. Shared navigation, active states, browser history, refresh-safe routes and cross-page transitions keep the site coherent.',
         games: []
     },
     {
-        date: '2026-12-14',
-        title: 'Theme preference follows every screen',
-        category: 'Improvement',
-        version: '2.0.0',
-        description: 'The saved arcade-theme choice now applies to the hub, all thirteen landing pages, every gameplay page, instructions, overlays and the new updates feed. Snake’s landing and gameplay pages gained the same dark and light theme toggle and palette as the rest of the arcade.',
-        games: ['snake']
+        date: '2026-12-15',
+        title: 'Favorites, recents and play counts',
+        category: 'Feature',
+        version: '3.0.0',
+        description: 'Games can be saved from any card, recent launches are recorded automatically, and the popular row is ordered by real local play counts instead of guesswork. All three survive a refresh.',
+        games: []
     },
     {
-        date: '2026-12-14',
-        title: 'Cabinet pages open faster',
+        date: '2026-12-15',
+        title: 'One glass interface, two themes',
+        category: 'Feature',
+        version: '3.0.0',
+        description: 'The new platform uses a shared liquid-glass design language with per-game accents. Dark and light palettes follow the saved preference or the system setting, including gameplay HUDs and overlays.',
+        games: []
+    },
+    {
+        date: '2026-12-15',
+        title: 'Lighter scenes, faster starts',
         category: 'Performance',
-        version: '2.0.0',
-        description: 'Landing pages use the existing inline SVG artwork with no extra image requests. Each shared overview prefetches its game while the page is idle, so pressing Play feels immediate without loading gameplay code before it is needed.',
-        games: []
+        version: '3.0.0',
+        description: 'Every 3D game loads Three.js and its scene only when the gameplay page opens. Scenes use pooled objects, shared geometry, capped pixel ratios and a hard live-object budget; renderers and materials are disposed when a run ends or the page is left.',
+        games: ['neon-rush', 'skybound', 'cyber-maze', 'asteroid-escape', 'gravity-shift']
     },
     {
-        date: '2026-12-14',
-        title: 'Gameplay navigation corrected',
+        date: '2026-12-15',
+        title: 'Touch controls built for phones',
+        category: 'Improvement',
+        version: '3.0.0',
+        description: 'Every cabinet now has a complete touch layout: hold pads for Neon Rush and Asteroid Escape, a virtual stick and jump button for Skybound, a D-pad for Cyber Maze, and a stick plus gravity switch for Gravity Shift. Gameplay pages lock scrolling and respect safe areas.',
+        games: ['neon-rush', 'skybound', 'cyber-maze', 'asteroid-escape', 'gravity-shift']
+    },
+    {
+        date: '2026-12-15',
+        title: 'Routing, theme and share fixes',
         category: 'Bug Fix',
-        version: '2.0.1',
-        description: 'Gameplay pages previously sent players straight back to the hub from the header and end-of-run dialog. Those controls now return to the matching game overview, and the old duplicate footer links were replaced with a clear overview link plus the library link.',
-        games: ['2048', 'breakout', 'connect-four', 'memory', 'minesweeper', 'pong', 'reaction-time', 'rock-paper-scissors', 'simon-says', 'tetris', 'tic-tac-toe', 'whack-a-mole']
+        version: '3.0.1',
+        description: 'Fixed gameplay links that still pointed at the old hub anchors, removed a theme flash on first paint, made share fallbacks pre-filled and selectable, and corrected keyboard pause handling on layouts where the browser reports an empty key code.',
+        games: ['neon-rush', 'skybound', 'cyber-maze', 'asteroid-escape', 'gravity-shift']
     },
     {
-        date: '2026-12-14',
-        title: 'What’s New? lands on the hub',
+        date: '2026-12-15',
+        title: 'The classic cabinets retire',
         category: 'Announcement',
-        version: '2.0.0',
-        description: 'This section is now part of the arcade. Every future addition, improvement and fix gets a dated entry here, with a category, version and optional game links so the history stays easy to scan.',
+        version: '3.0.0',
+        description: 'Snake, Tetris, Pong, Breakout, 2048, Minesweeper, Memory Match, Tic Tac Toe, Connect Four, Reaction Time, Simon Says, Whack-a-Mole and Rock Paper Scissors have left the collection. Their folders, registry entries and landing content were removed; shared utilities and Neon Rush were kept.',
         games: []
     }
 ];

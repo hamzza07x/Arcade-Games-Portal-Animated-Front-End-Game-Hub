@@ -1,0 +1,221 @@
+/* ==========================================================================
+   ASTEROID ESCAPE — deep-field survival
+   The WebGL canvas is transparent; the nebula behind it is CSS so each
+   sector can repaint instantly without rebuilding the scene.
+   ========================================================================== */
+
+.asteroid-body .gs-app {
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 12%, rgba(143, 184, 255, .18), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 82% 62%, rgba(255, 138, 92, .1), transparent 70%),
+        #04060d;
+    transition: background .8s ease;
+}
+
+.asteroid-body .gs-app[data-sector="2"] {
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 12%, rgba(255, 138, 92, .24), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 20% 66%, rgba(255, 196, 120, .08), transparent 70%),
+        #0d0604;
+}
+
+.asteroid-body .gs-app[data-sector="3"] {
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 12%, rgba(255, 92, 122, .24), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 74% 60%, rgba(143, 184, 255, .1), transparent 70%),
+        #0b0308;
+}
+
+.asteroid-body .gs-start {
+    background:
+        linear-gradient(90deg, rgba(4, 6, 13, .96) 0%, rgba(4, 6, 13, .86) 30%, rgba(4, 6, 13, .42) 58%, rgba(4, 6, 13, .05) 86%, transparent 100%);
+}
+
+[data-theme="light"] .asteroid-body .gs-app {
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 12%, rgba(143, 184, 255, .3), transparent 72%),
+        radial-gradient(ellipse 60% 45% at 82% 62%, rgba(255, 138, 92, .14), transparent 70%),
+        #dfe8f4;
+}
+
+[data-theme="light"] .asteroid-body .gs-app[data-sector="2"] {
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 12%, rgba(255, 138, 92, .4), transparent 72%),
+        radial-gradient(ellipse 60% 45% at 20% 66%, rgba(255, 196, 120, .2), transparent 70%),
+        #f6ece4;
+}
+
+[data-theme="light"] .asteroid-body .gs-app[data-sector="3"] {
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 12%, rgba(235, 92, 122, .34), transparent 72%),
+        radial-gradient(ellipse 60% 45% at 74% 60%, rgba(143, 184, 255, .18), transparent 70%),
+        #f4e8ee;
+}
+
+[data-theme="light"] .asteroid-body .gs-start {
+    background:
+        linear-gradient(90deg, rgba(246, 245, 238, .97) 0%, rgba(246, 245, 238, .9) 30%, rgba(246, 245, 238, .48) 58%, rgba(246, 245, 238, .08) 86%, transparent 100%);
+}
+
+@media (max-width: 620px) {
+    .asteroid-body .gs-start {
+        background:
+            linear-gradient(180deg, rgba(4, 6, 13, .05) 0%, rgba(4, 6, 13, .55) 30%, rgba(4, 6, 13, .94) 66%);
+    }
+
+    [data-theme="light"] .asteroid-body .gs-start {
+        background:
+            linear-gradient(180deg, rgba(246, 245, 238, .05) 0%, rgba(246, 245, 238, .6) 30%, rgba(246, 245, 238, .97) 66%);
+    }
+}
+
+/* Energy meter ----------------------------------------------------------- */
+
+.ae-energy {
+    position: absolute;
+    top: 7.4rem;
+    left: 50%;
+    z-index: 34;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    height: 2rem;
+    padding: .3rem .65rem .3rem .7rem;
+    border: 1px solid rgba(255, 173, 138, .22);
+    border-radius: 999px;
+    background: rgba(6, 8, 15, .6);
+    box-shadow: 0 14px 34px -28px #000, inset 0 1px 0 rgba(255, 255, 255, .07);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateX(-50%);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+.ae-energy__label {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: .56rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(255, 214, 196, .74);
+}
+
+.ae-energy__pips {
+    display: flex;
+    gap: .26rem;
+}
+
+.ae-pip {
+    width: 1.25rem;
+    height: .42rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+    transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.ae-pip.is-full {
+    background: linear-gradient(90deg, #ffb27a, #ff7d4f);
+    box-shadow: 0 0 12px rgba(255, 138, 92, .55);
+}
+
+.ae-pip.is-repair {
+    background: linear-gradient(90deg, #8fe6c8, #5cf2b6);
+    box-shadow: 0 0 12px rgba(92, 242, 182, .5);
+}
+
+.gs-app[data-state="boot"] .ae-energy,
+.gs-app[data-state="paused"] .ae-energy,
+.gs-app[data-state="ended"] .ae-energy {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+}
+
+[data-theme="light"] .ae-energy {
+    border-color: rgba(178, 96, 63, .28);
+    background: rgba(252, 250, 243, .84);
+    box-shadow: 0 14px 30px -26px rgba(31, 43, 58, .5), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+[data-theme="light"] .ae-energy__label {
+    color: rgba(104, 51, 28, .9);
+}
+
+[data-theme="light"] .ae-pip {
+    background: rgba(31, 43, 58, .2);
+    box-shadow: inset 0 0 0 1px rgba(31, 43, 58, .18);
+}
+
+@media (max-width: 620px) {
+    .ae-energy {
+        top: calc(max(.7rem, env(safe-area-inset-top)) + 6.2rem);
+        height: 1.7rem;
+        padding: .22rem .52rem;
+        gap: .45rem;
+    }
+
+    .ae-energy__label {
+        font-size: .5rem;
+    }
+
+    .ae-pip {
+        width: 1rem;
+        height: .36rem;
+    }
+}
+
+/* Graze popup ------------------------------------------------------------ */
+
+.ae-graze {
+    position: absolute;
+    top: 62%;
+    left: 50%;
+    z-index: 34;
+    transform: translate(-50%, 0);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: #ffd166;
+    text-shadow: 0 0 18px rgba(255, 209, 102, .55);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ae-graze.is-live {
+    animation: ae-graze .85s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+@keyframes ae-graze {
+    0% { opacity: 0; transform: translate(-50%, 8px) scale(.86); }
+    18% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -26px) scale(1.02); }
+}
+
+[data-theme="light"] .ae-graze {
+    color: #a4620c;
+    text-shadow: none;
+}
+
+/* Impact flash ----------------------------------------------------------- */
+
+.ae-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 33;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(255, 92, 92, .06), rgba(255, 64, 64, .28) 100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ae-flash.is-hit {
+    animation: ae-flash .5s ease-out both;
+}
+
+@keyframes ae-flash {
+    0% { opacity: .9; }
+    100% { opacity: 0; }
+}

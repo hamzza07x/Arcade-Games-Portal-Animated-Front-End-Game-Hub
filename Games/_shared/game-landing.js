@@ -71,7 +71,7 @@
                 <p class="lp-eyebrow">Cabinet not found</p>
                 <h1>That game is not in the arcade.</h1>
                 <p>The link may be out of date. The full collection is one click away.</p>
-                <a class="lp-play" href="../../index.html#games">Back to all games</a>
+                <a class="lp-play" href="../../explore.html">Back to all games</a>
             </main>`;
         body.classList.add('lp-body');
     };
@@ -84,7 +84,7 @@
     const total = games.filter((item) => item.available !== false).length;
     const cabinetNumber = String(games.filter((item) => item.available !== false).findIndex((item) => item.id === game.id) + 1).padStart(2, '0');
     const playHref = `../../${game.playUrl || `Games/${game.id}/game.html`}`;
-    const hubHref = '../../index.html#games';
+    const hubHref = '../../explore.html';
     const gameCategories = categoriesFor(game);
     const stat = game.stat || null;
     const bestValue = stat ? readBest(stat) : null;
@@ -324,8 +324,9 @@
         <footer class="g-foot lp-foot">
             <span>Arcade Games Portal · ${escapeHtml(game.title)}</span>
             <nav aria-label="Cabinet footer">
-                <a href="../../index.html#games">All games</a>
-                <a href="${hubHref}">Recently played</a>
+                <a href="../../explore.html">All games</a>
+                <a href="../../recently-played.html">Recently played</a>
+                <a href="../../updates.html">Updates</a>
                 <a href="#lpTop">Back to top</a>
             </nav>
         </footer>`;
@@ -372,6 +373,16 @@
         }
         recent = [{ id: game.id, at: Date.now() }, ...recent.filter((entry) => entry && entry.id !== game.id)].slice(0, 6);
         storage.set('arcade-recent', JSON.stringify(recent));
+
+        let plays = {};
+        try {
+            const parsed = JSON.parse(storage.get('arcade-play-stats', '{}'));
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) plays = parsed;
+        } catch (error) {
+            plays = {};
+        }
+        plays[game.id] = Math.max(0, Number(plays[game.id]) || 0) + 1;
+        storage.set('arcade-play-stats', JSON.stringify(plays));
     };
 
     document.addEventListener('click', (event) => {

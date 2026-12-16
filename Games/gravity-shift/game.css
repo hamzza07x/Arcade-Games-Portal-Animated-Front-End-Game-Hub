@@ -1,0 +1,200 @@
+/* ==========================================================================
+   GRAVITY SHIFT — four walls, one ball
+   The tunnel is rendered in WebGL; these layers handle the deep background,
+   the charge/core HUD and the impact flash around it.
+   ========================================================================== */
+
+.gravity-body .gs-app {
+    background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 209, 92, .16), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 82% 78%, rgba(110, 240, 208, .08), transparent 70%),
+        #060a10;
+    transition: background .8s ease;
+}
+
+.gravity-body .gs-app[data-level="2"] {
+    background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 138, 92, .18), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 16% 76%, rgba(143, 184, 255, .1), transparent 70%),
+        #0b0807;
+}
+
+.gravity-body .gs-app[data-level="3"] {
+    background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 92, 138, .2), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 80% 70%, rgba(255, 209, 92, .08), transparent 70%),
+        #0c060b;
+}
+
+[data-theme="light"] .gravity-body .gs-app {
+    background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 209, 92, .26), transparent 72%),
+        radial-gradient(ellipse 55% 40% at 82% 78%, rgba(110, 240, 208, .18), transparent 70%),
+        #e7edf4;
+}
+
+[data-theme="light"] .gravity-body .gs-app[data-level="2"] {
+    background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 138, 92, .3), transparent 72%),
+        radial-gradient(ellipse 55% 40% at 16% 76%, rgba(143, 184, 255, .2), transparent 70%),
+        #f4ebe3;
+}
+
+[data-theme="light"] .gravity-body .gs-app[data-level="3"] {
+    background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 92, 138, .24), transparent 72%),
+        radial-gradient(ellipse 55% 40% at 80% 70%, rgba(255, 209, 92, .18), transparent 70%),
+        #f4e7ec;
+}
+
+/* Charge + core progress -------------------------------------------------- */
+
+.gv-meta {
+    position: absolute;
+    top: 7.4rem;
+    left: 50%;
+    z-index: 34;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    height: 2rem;
+    padding: .3rem .8rem;
+    border: 1px solid rgba(255, 209, 92, .22);
+    border-radius: 999px;
+    background: rgba(6, 9, 15, .6);
+    box-shadow: 0 14px 34px -28px #000, inset 0 1px 0 rgba(255, 255, 255, .07);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateX(-50%);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+.gv-meta__label {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: .56rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(255, 231, 172, .74);
+}
+
+.gv-pct {
+    min-width: 2.1em;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: .58rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+    color: rgba(255, 235, 190, .9);
+    text-align: right;
+}
+
+.gv-progress {
+    position: relative;
+    width: 104px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+.gv-progress__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ffb928, #ffd15c 55%, #6ef0d0);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .18s linear;
+}
+
+.gs-app[data-state="boot"] .gv-meta,
+.gs-app[data-state="paused"] .gv-meta,
+.gs-app[data-state="ended"] .gv-meta {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+}
+
+[data-theme="light"] .gv-meta {
+    border-color: rgba(166, 122, 32, .28);
+    background: rgba(252, 250, 243, .84);
+    box-shadow: 0 14px 30px -26px rgba(31, 43, 58, .5), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+[data-theme="light"] .gv-meta__label {
+    color: rgba(96, 68, 14, .9);
+}
+
+[data-theme="light"] .gv-pct {
+    color: rgba(74, 54, 12, .88);
+}
+
+[data-theme="light"] .gv-progress {
+    background: rgba(31, 43, 58, .16);
+    box-shadow: inset 0 0 0 1px rgba(31, 43, 58, .1);
+}
+
+/* Impact flash ------------------------------------------------------------ */
+
+.gv-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 33;
+    background:
+        radial-gradient(ellipse at 50% 60%, rgba(255, 92, 138, .08), rgba(255, 60, 60, .3) 100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gv-flash.is-hit {
+    animation: gv-flash .5s ease-out both;
+}
+
+@keyframes gv-flash {
+    0% { opacity: .9; }
+    100% { opacity: 0; }
+}
+
+/* Shift bloom ------------------------------------------------------------- */
+
+.gv-turn {
+    position: absolute;
+    inset: 0;
+    z-index: 33;
+    background:
+        radial-gradient(circle at 50% 72%, rgba(110, 240, 208, .18), transparent 58%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gv-turn.is-live {
+    animation: gv-turn .42s ease-out both;
+}
+
+@keyframes gv-turn {
+    0% { opacity: .8; }
+    100% { opacity: 0; }
+}
+
+@media (max-width: 620px) {
+    .gv-meta {
+        top: calc(max(.7rem, env(safe-area-inset-top)) + 6.2rem);
+        height: 1.7rem;
+        padding: .22rem .62rem;
+        gap: .5rem;
+    }
+
+    .gv-meta__label {
+        font-size: .5rem;
+    }
+
+    .gv-pct {
+        font-size: .5rem;
+    }
+
+    .gv-progress {
+        width: 78px;
+    }
+}

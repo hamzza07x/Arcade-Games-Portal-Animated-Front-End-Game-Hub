@@ -5,7 +5,7 @@
    imported here and never by the arcade hub.
    ========================================================================== */
 
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from '../_shared/vendor/three.module.min.js';
 
 export const LANES = [-3, 0, 3];
 export const SPAWN_Z = -172;

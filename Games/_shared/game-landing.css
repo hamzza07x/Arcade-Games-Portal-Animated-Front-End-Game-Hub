@@ -22,134 +22,54 @@ body.lp-body {
 
 /* Per-game identity ------------------------------------------------------- */
 
-body[data-game="snake"] {
-    --lp-accent: #74d99a;
-    --lp-accent-2: #ffab6e;
+body[data-game="neon-rush"] {
+    --lp-accent: #31e6ff;
+    --lp-accent-2: #ff45cf;
 }
 
-body[data-game="tetris"] {
-    --lp-accent: #ff9a63;
-    --lp-accent-2: #7fe3d2;
+body[data-game="skybound"] {
+    --lp-accent: #7cd6ff;
+    --lp-accent-2: #ffd166;
 }
 
-body[data-game="pong"] {
-    --lp-accent: #f2d7a0;
-    --lp-accent-2: #ff9a63;
+body[data-game="cyber-maze"] {
+    --lp-accent: #5cf2b6;
+    --lp-accent-2: #ffc857;
 }
 
-body[data-game="breakout"] {
-    --lp-accent: #ff8a70;
-    --lp-accent-2: #ffcf7a;
+body[data-game="asteroid-escape"] {
+    --lp-accent: #ff8a5c;
+    --lp-accent-2: #8fb8ff;
 }
 
-body[data-game="2048"] {
-    --lp-accent: #e8b878;
-    --lp-accent-2: #ff8a70;
+body[data-game="gravity-shift"] {
+    --lp-accent: #ffd15c;
+    --lp-accent-2: #6ef0d0;
 }
 
-body[data-game="minesweeper"] {
-    --lp-accent: #a8d8c4;
-    --lp-accent-2: #ff9a8a;
+[data-theme="light"] body[data-game="neon-rush"] {
+    --lp-accent: #067a99;
+    --lp-accent-2: #9c1678;
 }
 
-body[data-game="memory"] {
-    --lp-accent: #ffc46b;
-    --lp-accent-2: #a8d8c4;
-}
-
-body[data-game="tic-tac-toe"] {
-    --lp-accent: #d8e39a;
-    --lp-accent-2: #8ad6ff;
-}
-
-body[data-game="connect-four"] {
-    --lp-accent: #f08a5d;
-    --lp-accent-2: #ffe36e;
-}
-
-body[data-game="reaction-time"] {
-    --lp-accent: #ffe36e;
-    --lp-accent-2: #8ad6ff;
-}
-
-body[data-game="simon-says"] {
-    --lp-accent: #8ad6ff;
-    --lp-accent-2: #ff8f8f;
-}
-
-body[data-game="whack-a-mole"] {
-    --lp-accent: #8fda9d;
-    --lp-accent-2: #ffc46b;
-}
-
-body[data-game="rock-paper-scissors"] {
-    --lp-accent: #ffab87;
-    --lp-accent-2: #8ad6ff;
-}
-
-[data-theme="light"] body[data-game="snake"] {
-    --lp-accent: #1c6e46;
-    --lp-accent-2: #a94f0e;
-}
-
-[data-theme="light"] body[data-game="tetris"] {
-    --lp-accent: #a84210;
-    --lp-accent-2: #177a6c;
-}
-
-[data-theme="light"] body[data-game="pong"] {
-    --lp-accent: #82601d;
-    --lp-accent-2: #a63f0c;
-}
-
-[data-theme="light"] body[data-game="breakout"] {
-    --lp-accent: #b23a26;
+[data-theme="light"] body[data-game="skybound"] {
+    --lp-accent: #17608a;
     --lp-accent-2: #8a5a00;
 }
 
-[data-theme="light"] body[data-game="2048"] {
-    --lp-accent: #98621b;
-    --lp-accent-2: #b23a26;
+[data-theme="light"] body[data-game="cyber-maze"] {
+    --lp-accent: #0b6e52;
+    --lp-accent-2: #8a5a00;
 }
 
-[data-theme="light"] body[data-game="minesweeper"] {
-    --lp-accent: #2c705b;
-    --lp-accent-2: #b23a26;
-}
-
-[data-theme="light"] body[data-game="memory"] {
-    --lp-accent: #8f5c00;
-    --lp-accent-2: #2c705b;
-}
-
-[data-theme="light"] body[data-game="tic-tac-toe"] {
-    --lp-accent: #5b6b12;
-    --lp-accent-2: #17608a;
-}
-
-[data-theme="light"] body[data-game="connect-four"] {
+[data-theme="light"] body[data-game="asteroid-escape"] {
     --lp-accent: #a63f0c;
-    --lp-accent-2: #7a5c00;
+    --lp-accent-2: #2b5aa8;
 }
 
-[data-theme="light"] body[data-game="reaction-time"] {
+[data-theme="light"] body[data-game="gravity-shift"] {
     --lp-accent: #7a5c00;
-    --lp-accent-2: #17608a;
-}
-
-[data-theme="light"] body[data-game="simon-says"] {
-    --lp-accent: #17608a;
-    --lp-accent-2: #a32626;
-}
-
-[data-theme="light"] body[data-game="whack-a-mole"] {
-    --lp-accent: #1c6e46;
-    --lp-accent-2: #8f5c00;
-}
-
-[data-theme="light"] body[data-game="rock-paper-scissors"] {
-    --lp-accent: #a63f0c;
-    --lp-accent-2: #17608a;
+    --lp-accent-2: #0a6c5b;
 }
 
 /* Shell ------------------------------------------------------------------- */
@@ -1150,103 +1070,47 @@ body[data-game="rock-paper-scissors"] {
 
 /* Per-game hero motifs ---------------------------------------------------- */
 
-body[data-game="snake"] .lp-hero__motif {
+body[data-game="neon-rush"] .lp-hero__motif {
     background-image:
-        radial-gradient(circle at 74% 34%, var(--lp-accent-soft), transparent 42%),
-        radial-gradient(circle at 12% 80%, color-mix(in srgb, var(--lp-accent-2) 12%, transparent), transparent 46%),
-        radial-gradient(circle, var(--lp-accent-faint) 2px, transparent 2.6px);
-    background-size: auto, auto, 34px 34px;
+        linear-gradient(180deg, transparent 62%, var(--lp-accent-faint) 62% 62.5%, transparent 62.5%),
+        repeating-linear-gradient(90deg, transparent 0 58px, var(--lp-accent-faint) 58px 59px),
+        radial-gradient(circle, var(--lp-accent-soft) 1.6px, transparent 2.2px),
+        radial-gradient(circle at 78% 24%, var(--lp-accent-soft), transparent 46%);
+    background-size: auto, auto, 42px 30px, auto;
 }
 
-body[data-game="tetris"] .lp-hero__motif {
+body[data-game="skybound"] .lp-hero__motif {
+    background-image:
+        radial-gradient(ellipse 120px 26px at 22% 72%, var(--lp-accent-faint) 0 98%, transparent 100%),
+        radial-gradient(ellipse 90px 20px at 80% 44%, var(--lp-accent-faint) 0 98%, transparent 100%),
+        radial-gradient(circle at 76% 22%, var(--lp-accent-soft), transparent 46%),
+        radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--lp-accent-2) 10%, transparent), transparent 42%);
+    background-size: auto, auto, auto, auto;
+}
+
+body[data-game="cyber-maze"] .lp-hero__motif {
     background-image:
         linear-gradient(var(--lp-accent-faint) 1px, transparent 1px),
         linear-gradient(90deg, var(--lp-accent-faint) 1px, transparent 1px),
-        radial-gradient(circle at 82% 30%, var(--lp-accent-soft), transparent 46%);
-    background-size: 40px 40px, 40px 40px, auto;
-}
-
-body[data-game="pong"] .lp-hero__motif {
-    background-image:
-        linear-gradient(90deg, transparent calc(50% - 1px), var(--lp-accent-soft) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
-        radial-gradient(circle at 80% 30%, var(--lp-accent-soft), transparent 44%),
-        radial-gradient(circle, var(--lp-accent-faint) 3px, transparent 3.4px);
-    background-size: auto, auto, 52px 52px;
-}
-
-body[data-game="breakout"] .lp-hero__motif {
-    background-image:
-        repeating-linear-gradient(0deg, transparent 0 16px, var(--lp-accent-faint) 16px 34px, transparent 34px 54px),
-        repeating-linear-gradient(90deg, transparent 0 70px, var(--lp-accent-faint) 70px 72px),
-        radial-gradient(circle at 78% 26%, var(--lp-accent-soft), transparent 46%);
-    background-size: auto, auto, auto;
-}
-
-body[data-game="2048"] .lp-hero__motif {
-    background-image:
-        linear-gradient(var(--lp-accent-faint) 1px, transparent 1px),
-        linear-gradient(90deg, var(--lp-accent-faint) 1px, transparent 1px),
-        radial-gradient(circle at 78% 30%, var(--lp-accent-soft), transparent 44%);
-    background-size: 84px 84px, 84px 84px, auto;
-}
-
-body[data-game="minesweeper"] .lp-hero__motif {
-    background-image:
-        linear-gradient(var(--lp-accent-faint) 1px, transparent 1px),
-        linear-gradient(90deg, var(--lp-accent-faint) 1px, transparent 1px),
-        radial-gradient(circle, var(--lp-accent-soft) 2px, transparent 2.6px),
-        radial-gradient(circle at 78% 24%, var(--lp-accent-soft), transparent 42%);
-    background-size: 38px 38px, 38px 38px, 38px 38px, auto;
-}
-
-body[data-game="memory"] .lp-hero__motif {
-    background-image:
-        conic-gradient(from 0deg, var(--lp-accent-faint) 25%, transparent 0 50%, var(--lp-accent-faint) 0 75%, transparent 0),
-        radial-gradient(circle at 80% 28%, var(--lp-accent-soft), transparent 44%);
-    background-size: 118px 118px, auto;
-}
-
-body[data-game="tic-tac-toe"] .lp-hero__motif {
-    background-image:
-        linear-gradient(90deg, transparent calc(33.33% - 1px), var(--lp-accent-faint) calc(33.33% - 1px) calc(33.33% + 1px), transparent calc(33.33% + 1px)),
-        linear-gradient(90deg, transparent calc(66.66% - 1px), var(--lp-accent-faint) calc(66.66% - 1px) calc(66.66% + 1px), transparent calc(66.66% + 1px)),
-        linear-gradient(0deg, transparent calc(33.33% - 1px), var(--lp-accent-faint) calc(33.33% - 1px) calc(33.33% + 1px), transparent calc(33.33% + 1px)),
-        linear-gradient(0deg, transparent calc(66.66% - 1px), var(--lp-accent-faint) calc(66.66% - 1px) calc(66.66% + 1px), transparent calc(66.66% + 1px)),
         radial-gradient(circle at 80% 26%, var(--lp-accent-soft), transparent 46%);
+    background-size: 46px 46px, 46px 46px, auto;
 }
 
-body[data-game="connect-four"] .lp-hero__motif {
+body[data-game="asteroid-escape"] .lp-hero__motif {
     background-image:
-        radial-gradient(circle, var(--lp-accent-soft) 0 7px, transparent 8px),
-        radial-gradient(circle at 80% 26%, var(--lp-accent-soft), transparent 44%);
-    background-size: 54px 54px, auto;
+        radial-gradient(circle, var(--lp-accent-faint) 1.4px, transparent 2px),
+        radial-gradient(circle at 78% 26%, color-mix(in srgb, var(--lp-accent) 14%, transparent), transparent 42%),
+        radial-gradient(circle at 18% 74%, color-mix(in srgb, var(--lp-accent-2) 12%, transparent), transparent 46%);
+    background-size: 58px 54px, auto, auto;
 }
 
-body[data-game="reaction-time"] .lp-hero__motif {
+body[data-game="gravity-shift"] .lp-hero__motif {
     background-image:
-        repeating-conic-gradient(from 0deg at 76% 30%, var(--lp-accent-faint) 0 5deg, transparent 5deg 17deg),
-        radial-gradient(circle at 76% 30%, var(--lp-accent-soft), transparent 46%);
-    background-size: auto, auto;
-}
-
-body[data-game="simon-says"] .lp-hero__motif {
-    background-image:
-        radial-gradient(circle at 74% 28%, color-mix(in srgb, var(--lp-accent) 18%, transparent), transparent 44%),
-        radial-gradient(circle at 16% 72%, color-mix(in srgb, var(--lp-accent-2) 15%, transparent), transparent 42%),
-        radial-gradient(circle at 84% 80%, var(--lp-accent-faint), transparent 40%);
-}
-
-body[data-game="whack-a-mole"] .lp-hero__motif {
-    background-image:
-        radial-gradient(ellipse 22px 10px, transparent 0 12px, var(--lp-accent-soft) 13px 15px, transparent 16px),
-        radial-gradient(circle at 80% 26%, var(--lp-accent-soft), transparent 44%);
-    background-size: 86px 68px, auto;
-}
-
-body[data-game="rock-paper-scissors"] .lp-hero__motif {
-    background-image:
-        repeating-radial-gradient(circle at 76% 30%, transparent 0 46px, var(--lp-accent-faint) 47px 49px, transparent 50px 92px),
-        radial-gradient(circle at 12% 76%, color-mix(in srgb, var(--lp-accent-2) 12%, transparent), transparent 44%);
+        repeating-linear-gradient(0deg, transparent 0 42px, var(--lp-accent-faint) 42px 43px),
+        repeating-linear-gradient(90deg, transparent 0 42px, var(--lp-accent-faint) 42px 43px),
+        radial-gradient(circle at 80% 24%, var(--lp-accent-soft), transparent 42%),
+        radial-gradient(circle at 86% 68%, color-mix(in srgb, var(--lp-accent-2) 14%, transparent), transparent 40%);
+    background-size: auto, auto, auto, auto;
 }
 
 /* Reveals ----------------------------------------------------------------- */

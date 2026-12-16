@@ -548,7 +548,7 @@ const gameLink = () => {
     }
 };
 
-const shareMessage = () => `I scored ${finalScore} in NEON RUSH! Can you beat my score? ${gameLink()}`;
+const shareMessage = () => `I scored ${formatScore(finalScore)} in Neon Rush! Can you beat me? ${gameLink()}`;
 
 const showEnd = (kind) => {
     finalScore = Math.round(score);
