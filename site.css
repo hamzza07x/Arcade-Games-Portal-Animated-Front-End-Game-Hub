@@ -717,7 +717,7 @@ canvas {
 
 .hero__orbit {
     position: absolute;
-    inset: 8% 2%;
+    inset: 8% 6%;
     z-index: -1;
     border: 1px solid color-mix(in srgb, var(--brand) 17%, transparent);
     border-radius: 50%;

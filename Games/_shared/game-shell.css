@@ -1037,11 +1037,6 @@ html:has(.gs-body) {
     -webkit-backdrop-filter: blur(8px);
 }
 
-.gs-touch__shift button:first-child {
-    width: 54px;
-    height: 54px;
-}
-
 .gs-touch__shift button.is-held,
 .gs-touch__shift button:active {
     border-color: color-mix(in srgb, var(--gs-accent) 70%, transparent);

@@ -369,8 +369,8 @@ const barGeometry = new THREE.BoxGeometry(2 * S * .72, .18, .26);
 const barPostGeometry = new THREE.BoxGeometry(.12, .5, .26);
 const BAR_SPAN = 2 * S * .72;
 
-const GAP_POOL = 20;
-const BAR_POOL = 12;
+const GAP_POOL = 18;
+const BAR_POOL = 10;
 
 const gapPool = [];
 for (let index = 0; index < GAP_POOL; index += 1) {
@@ -719,7 +719,7 @@ const buildLevel = (index) => {
         barIndex += 1;
         item.warning.position.set(0, .1, 4.2);
         item.group.visible = true;
-        placeOnSurface(item.group, definition.s, definition.z, .4);
+        placeOnSurface(item.group, definition.s, definition.z, .02);
         item.definition = definition;
         item.leading = definition.z - definition.w / 2;
         return item;
@@ -1193,67 +1193,11 @@ shell.onRun(() => loadRun());
 shell.ready();
 requestAnimationFrame(loop);
 
-/* QA hook (temporary) ----------------------------------------------------- */
-
-window.__gravity = {
-    snapshot: () => ({
-        mode,
-        level: levelIndex + 1,
-        distance: +distance.toFixed(2),
-        surface,
-        angle: +gravityAngle.toFixed(3),
-        charge,
-        score: Math.round(scoreFloat),
-        time: +runTime.toFixed(1),
-        hazards: hazards.length,
-        gates: activeGates.map((gate) => ({ z: gate.z, used: gate.used })),
-        ball: ball.position.toArray().map((value) => +value.toFixed(2)),
-        cameraUp: camera.up.toArray().map((value) => +value.toFixed(2)),
-        ballScreen: (() => {
-            const projected = ball.position.clone().project(camera);
-            return { x: Math.round((projected.x + 1) / 2 * innerWidth), y: Math.round((1 - projected.y) / 2 * innerHeight) };
-        })()
-    }),
-    setDistance: (value) => {
-        distance = Math.max(0, Number(value) || 0);
-        previousDistance = distance;
-    },
-    skip: (value) => {
-        distance = Math.max(0, distance + (Number(value) || 0));
-        previousDistance = distance;
-    },
-    setCharge: (value) => {
-        charge = Math.max(0, Math.min(MAX_CHARGE, Number(value) || 0));
-        updateCharge();
-    },
-    setSurface: (value) => {
-        surface = ((Number(value) || 0) + 4) % 4;
-        gravityAngle = -Math.PI / 2 + surface * Math.PI / 2;
-        renderAngle = gravityAngle;
-        updateCamera(0, true);
-    },
-    shift: (direction = 1) => attemptShift(direction),
-    hit: () => {
-        invulnerable = 0;
-        hit();
-    },
-    tick: (dt = .05) => {
-        const step = Math.min(.05, Math.max(0, Number(dt) || 0));
-        elapsed += step;
-        update(step);
-        renderer.render(scene, camera);
-    },
-    core: () => {
-        distance = level.length - .05;
-        previousDistance = distance;
-        update(.05);
-    }
-};
-
 window.addEventListener('pagehide', () => {
     renderer.dispose();
     [wallGeometry, endWallGeometry, trimGeometry, ribGeometry, gapPlaneGeometry, gapEdgeGeometry,
-        warningGeometry, barGeometry, gateBarHorizontal, gateBarVertical, coreOuter.geometry,
+        gapRailGeometry, warningGeometry, barGeometry, barPostGeometry, gateBarHorizontal,
+        gateBarVertical, coreOuter.geometry,
         coreInner.geometry, coreSpark.geometry, coreHalo.geometry, ballSphere.geometry,
         ballEquator.geometry, ballMeridian.geometry, shield.geometry].forEach((item) => {
         if (item && item.isBufferGeometry) item.dispose();

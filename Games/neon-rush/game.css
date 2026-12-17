@@ -1675,25 +1675,48 @@ body {
     opacity: .35;
 }
 
+[data-theme="light"] .nr-brand {
+    padding: .28rem .72rem .28rem .3rem;
+    border: 1px solid rgba(18, 38, 46, .14);
+    border-radius: 15px;
+    background: rgba(255, 253, 246, .82);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 14px 32px -24px rgba(20, 40, 46, .5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
 [data-theme="light"] .nr-brand__text strong {
     color: #12262e;
     text-shadow: none;
 }
 
+[data-theme="light"] .nr-brand__text small {
+    color: #4e666e;
+}
+
 [data-theme="light"] .nr-brand__mark {
-    border-color: rgba(11, 124, 143, .32);
-    background: rgba(255, 253, 246, .7);
-    color: #0b7c8f;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 8px 24px -14px rgba(11, 124, 143, .5);
+    width: 34px;
+    height: 34px;
+    border-color: rgba(11, 124, 143, .3);
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgba(11, 124, 143, .14), rgba(156, 22, 120, .08));
+    color: #0b6f80;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
 }
 
 [data-theme="light"] .nr-toplink {
-    color: #2d4a54;
+    padding: .55rem .85rem;
+    border: 1px solid rgba(18, 38, 46, .12);
+    background: rgba(255, 253, 246, .82);
+    color: #12262e;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 14px 32px -24px rgba(20, 40, 46, .5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 [data-theme="light"] .nr-toplink:hover {
     color: #12262e;
-    background: rgba(255, 253, 246, .6);
+    background: #fffdf6;
 }
 
 [data-theme="light"] .nr-iconbtn {
@@ -1819,10 +1842,16 @@ body {
     color: #5b7279;
 }
 
-[data-theme="light"] .nr-hint kbd {
-    border-color: rgba(18, 38, 46, .16);
-    background: rgba(255, 253, 246, .8);
+[data-theme="light"] .nr-hint kbd,
+[data-theme="light"] .nr-modal__hint kbd {
+    border-color: rgba(18, 38, 46, .18);
+    background: rgba(255, 253, 246, .86);
+    box-shadow: inset 0 -1px 0 rgba(18, 38, 46, .08);
     color: #2d4a54;
+}
+
+[data-theme="light"] .nr-modal__hint {
+    color: #4e666e;
 }
 
 [data-theme="light"] .nr-modal {
