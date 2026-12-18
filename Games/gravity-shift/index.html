@@ -3,34 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Gravity Shift — roll an energy ball through a gravity tunnel. Shift between four surfaces, dodge bars, cross gaps and reach the core. A free 3D skill game.">
-    <meta name="theme-color" content="#070b10">
+    <meta name="description" content="Gravity Shift — roll an energy ball through a gravity tunnel, shift between floor, walls and ceiling to cross gaps, dodge bars and reach the core across three tunnels. A free 3D physics skill game with keyboard and touch controls.">
+    <meta name="theme-color" content="#070b12">
     <title>Gravity Shift — Play, Controls &amp; Overview | Arcade Games Portal</title>
-
+    <link rel="canonical" href="https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arcade Games Portal">
+    <meta property="og:title" content="Gravity Shift — Play, Controls &amp; Overview | Arcade Games Portal">
+    <meta property="og:description" content="Roll an energy ball through a gravity tunnel, shift between four surfaces to cross gaps, dodge bars and reach the core across three tunnels in this free 3D skill game.">
+    <meta property="og:url" content="https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/">
+    <meta property="og:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/gravity-shift/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gravity Shift gameplay: a glowing golden ball inside a long neon gravity tunnel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gravity Shift — Play, Controls &amp; Overview | Arcade Games Portal">
+    <meta name="twitter:description" content="Roll an energy ball through a gravity tunnel, shift surfaces to cross gaps and dodge bars, and reach the core.">
+    <meta name="twitter:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/gravity-shift/og.jpg">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            try {
-                var theme = localStorage.getItem('arcade-theme');
-                var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', theme === 'light' || theme === 'dark' ? theme : system);
-            } catch (error) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme-init.js"></script>
     <link rel="stylesheet" href="../_shared/arcade-game.css">
     <link rel="stylesheet" href="../_shared/game-landing.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "VideoGame",
+          "@id": "https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/#videogame",
+          "name": "Gravity Shift",
+          "description": "Roll a glowing energy ball through a gravity tunnel. Shift between floor, walls and ceiling to cross gaps, dodge bars and reach the core across three tunnels.",
+          "url": "https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/",
+          "image": "https://arcade-game-hub-coral.vercel.app/assets/games/gravity-shift/og.jpg",
+          "genre": "Physics & Skill",
+          "gamePlatform": ["Web browser", "WebGL"],
+          "playMode": "SinglePlayer",
+          "applicationCategory": "Game",
+          "operatingSystem": "Any modern browser with WebGL",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+          "author": { "@type": "Person", "name": "Muhammad Hamza", "url": "https://hamzza07x-portfollio.vercel.app/" },
+          "isPartOf": { "@type": "WebSite", "name": "Arcade Games Portal", "url": "https://arcade-game-hub-coral.vercel.app/" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://arcade-game-hub-coral.vercel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Explore Games", "item": "https://arcade-game-hub-coral.vercel.app/explore.html" },
+            { "@type": "ListItem", "position": 3, "name": "Gravity Shift", "item": "https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/" }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body data-game="gravity-shift">
     <div id="landingRoot"></div>
     <noscript>
         <div class="lp-noscript">
             <h1>Gravity Shift</h1>
+            <p>Roll an energy ball through a gravity tunnel, shift between four surfaces to cross gaps, dodge bars and reach the core across three tunnels. A free 3D physics skill game with keyboard and touch controls.</p>
             <p>This cabinet overview needs JavaScript. You can still open the game directly or return to the arcade.</p>
             <p><a class="lp-play" href="game.html">Play Gravity Shift</a></p>
             <p><a href="../../explore.html">Back to all games</a></p>
@@ -38,7 +80,6 @@
     </noscript>
 
     <script src="../../games.js" defer></script>
-    <script src="../../thumbnail-art.js" defer></script>
     <script src="../_shared/landing-data.js" defer></script>
     <script src="../_shared/arcade-game.js" defer></script>
     <script src="../_shared/game-landing.js" defer></script>

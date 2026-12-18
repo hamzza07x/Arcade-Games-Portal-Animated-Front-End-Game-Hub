@@ -3,24 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Play Neon Rush: pilot a hover-cycle through a neon city, collect energy orbs and dodge plasma barriers across three sectors.">
-    <meta name="theme-color" content="#03040e">
-    <title>Neon Rush — Arcade Games Portal</title>
+    <meta name="description" content="Play Neon Rush online: pilot a hover-cycle through a neon city at night, collect energy orbs, dodge plasma barriers and survive three escalating sectors. Free 3D endless runner.">
+    <meta name="theme-color" content="#070b12">
+    <title>Play Neon Rush Online — 3D Endless Runner | Arcade Games Portal</title>
+    <link rel="canonical" href="https://arcade-game-hub-coral.vercel.app/Games/neon-rush/game.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arcade Games Portal">
+    <meta property="og:title" content="Play Neon Rush Online — 3D Endless Runner">
+    <meta property="og:description" content="Pilot a hover-cycle through a neon city at night, collect energy orbs, dodge plasma barriers and survive three escalating sectors.">
+    <meta property="og:url" content="https://arcade-game-hub-coral.vercel.app/Games/neon-rush/game.html">
+    <meta property="og:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/neon-rush/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Neon Rush gameplay: a hover-cycle riding a neon-lit highway between dark city towers at night">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Play Neon Rush Online — 3D Endless Runner">
+    <meta name="twitter:description" content="Pilot a hover-cycle through a neon city at night, collect energy orbs, dodge plasma barriers and survive three sectors.">
+    <meta name="twitter:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/neon-rush/og.jpg">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            try {
-                var theme = localStorage.getItem('arcade-theme');
-                document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
-            } catch (error) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme-init.js"></script>
     <link rel="stylesheet" href="../_shared/arcade-game.css">
     <link rel="stylesheet" href="game.css">
 </head>
@@ -32,13 +41,7 @@
 
         <header class="nr-top">
             <a class="nr-brand" href="../../index.html" aria-label="Arcade Games Portal — home">
-                <span class="nr-brand__mark" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none">
-                        <path d="M5 23 14 9l4 7 3-4 6 11H5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                        <circle cx="10" cy="25.5" r="1.4" fill="currentColor"/>
-                        <circle cx="22" cy="25.5" r="1.4" fill="currentColor"/>
-                    </svg>
-                </span>
+                <img class="nr-brand__mark" src="../../assets/brand/logo-mark.svg" alt="" width="40" height="40">
                 <span class="nr-brand__text">
                     <strong>NEON RUSH</strong>
                     <small>Night circuit</small>

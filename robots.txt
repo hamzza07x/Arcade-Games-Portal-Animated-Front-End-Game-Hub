@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arcade-game-hub-coral.vercel.app/sitemap.xml

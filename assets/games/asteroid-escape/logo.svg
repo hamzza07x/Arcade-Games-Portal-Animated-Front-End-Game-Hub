@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 84" role="img" aria-labelledby="aeLogoTitle">
+    <title id="aeLogoTitle">Asteroid Escape</title>
+    <g transform="translate(3 14)">
+        <circle cx="27" cy="25" r="13" fill="#42506B"/>
+        <path d="M14 25a13 13 0 0 0 26 0Z" fill="#2B354A" opacity=".8"/>
+        <ellipse cx="27" cy="25" rx="23" ry="6" fill="none" stroke="#8FB8FF" stroke-width="2" transform="rotate(-16 27 25)" opacity=".7"/>
+        <path d="M18 47l12-4 12 4-12 6Z" fill="#FF8A5C"/>
+        <path d="M30 42v-8l4 8Z" fill="#FFD3BE"/>
+        <circle cx="49" cy="12" r="2" fill="#EAF2FF" opacity=".8"/>
+    </g>
+    <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+        <text x="76" y="45" font-size="23" font-weight="800" letter-spacing="1.5" fill="#FFF3EC">ASTEROID ESCAPE</text>
+        <text x="78" y="65" font-size="9" font-weight="600" letter-spacing="3.4" fill="#FF8A5C">DEEP-FIELD SURVIVAL</text>
+    </g>
+</svg>

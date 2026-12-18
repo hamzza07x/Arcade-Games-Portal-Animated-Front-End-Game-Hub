@@ -3,25 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Play Cyber Maze: navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero.">
-    <meta name="theme-color" content="#050b0e">
-    <title>Cyber Maze — Arcade Games Portal</title>
+    <meta name="description" content="Play Cyber Maze online: navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. Free 3D maze game with a live minimap.">
+    <meta name="theme-color" content="#070b12">
+    <title>Play Cyber Maze Online — 3D Maze Game | Arcade Games Portal</title>
+    <link rel="canonical" href="https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/game.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arcade Games Portal">
+    <meta property="og:title" content="Play Cyber Maze Online — 3D Maze Game">
+    <meta property="og:description" content="Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero.">
+    <meta property="og:url" content="https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/game.html">
+    <meta property="og:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/cyber-maze/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cyber Maze gameplay: a glowing orb on a gridded neon labyrinth floor with a minimap in the corner">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Play Cyber Maze Online — 3D Maze Game">
+    <meta name="twitter:description" content="Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero.">
+    <meta name="twitter:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/cyber-maze/og.jpg">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem('arcade-theme');
-                var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : system);
-            } catch (error) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme-init.js"></script>
     <link rel="stylesheet" href="../_shared/game-shell.css">
     <link rel="stylesheet" href="game.css">
 </head>

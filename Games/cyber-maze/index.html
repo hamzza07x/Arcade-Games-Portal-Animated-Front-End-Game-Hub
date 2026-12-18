@@ -3,34 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Cyber Maze — navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. A free 3D maze game with keyboard and D-pad controls.">
-    <meta name="theme-color" content="#070b10">
+    <meta name="description" content="Cyber Maze — navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. A free 3D maze game with a live minimap, keyboard and D-pad controls.">
+    <meta name="theme-color" content="#070b12">
     <title>Cyber Maze — Play, Controls &amp; Overview | Arcade Games Portal</title>
-
+    <link rel="canonical" href="https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arcade Games Portal">
+    <meta property="og:title" content="Cyber Maze — Play, Controls &amp; Overview | Arcade Games Portal">
+    <meta property="og:description" content="Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero in this free 3D maze game with a live minimap.">
+    <meta property="og:url" content="https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/">
+    <meta property="og:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/cyber-maze/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cyber Maze gameplay: a glowing orb on a gridded neon labyrinth floor with a minimap in the corner">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cyber Maze — Play, Controls &amp; Overview | Arcade Games Portal">
+    <meta name="twitter:description" content="Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero.">
+    <meta name="twitter:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/cyber-maze/og.jpg">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            try {
-                var theme = localStorage.getItem('arcade-theme');
-                var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', theme === 'light' || theme === 'dark' ? theme : system);
-            } catch (error) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme-init.js"></script>
     <link rel="stylesheet" href="../_shared/arcade-game.css">
     <link rel="stylesheet" href="../_shared/game-landing.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "VideoGame",
+          "@id": "https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/#videogame",
+          "name": "Cyber Maze",
+          "description": "Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. A 3D maze game with a live minimap and patrolling sentinels.",
+          "url": "https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/",
+          "image": "https://arcade-game-hub-coral.vercel.app/assets/games/cyber-maze/og.jpg",
+          "genre": "Puzzle & Adventure",
+          "gamePlatform": ["Web browser", "WebGL"],
+          "playMode": "SinglePlayer",
+          "applicationCategory": "Game",
+          "operatingSystem": "Any modern browser with WebGL",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+          "author": { "@type": "Person", "name": "Muhammad Hamza", "url": "https://hamzza07x-portfollio.vercel.app/" },
+          "isPartOf": { "@type": "WebSite", "name": "Arcade Games Portal", "url": "https://arcade-game-hub-coral.vercel.app/" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://arcade-game-hub-coral.vercel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Explore Games", "item": "https://arcade-game-hub-coral.vercel.app/explore.html" },
+            { "@type": "ListItem", "position": 3, "name": "Cyber Maze", "item": "https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/" }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body data-game="cyber-maze">
     <div id="landingRoot"></div>
     <noscript>
         <div class="lp-noscript">
             <h1>Cyber Maze</h1>
+            <p>Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. A free 3D maze game with a live minimap, keyboard and D-pad controls.</p>
             <p>This cabinet overview needs JavaScript. You can still open the game directly or return to the arcade.</p>
             <p><a class="lp-play" href="game.html">Play Cyber Maze</a></p>
             <p><a href="../../explore.html">Back to all games</a></p>
@@ -38,7 +80,6 @@
     </noscript>
 
     <script src="../../games.js" defer></script>
-    <script src="../../thumbnail-art.js" defer></script>
     <script src="../_shared/landing-data.js" defer></script>
     <script src="../_shared/arcade-game.js" defer></script>
     <script src="../_shared/game-landing.js" defer></script>

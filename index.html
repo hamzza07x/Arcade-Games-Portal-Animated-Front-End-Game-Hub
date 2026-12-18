@@ -3,48 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#070b10">
-    <meta name="description" content="Arcade Games Portal — five original 3D browser games: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. Free, instant play, local records.">
-    <title>Arcade Games Portal — Five 3D Worlds</title>
+    <meta name="theme-color" content="#070b12">
+    <title>Arcade Games Portal — Five Free 3D Browser Games</title>
+    <meta name="description" content="Play five original 3D browser games free: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. No downloads, no accounts, records saved on your device.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arcade-game-hub-coral.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arcade Games Portal">
+    <meta property="og:title" content="Arcade Games Portal — Five Free 3D Browser Games">
+    <meta property="og:description" content="Five original 3D browser games built with Three.js. Play Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift free — no downloads, no accounts.">
+    <meta property="og:url" content="https://arcade-game-hub-coral.vercel.app/">
+    <meta property="og:image" content="https://arcade-game-hub-coral.vercel.app/assets/brand/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Arcade Games Portal card showing five original 3D browser games: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arcade Games Portal — Five Free 3D Browser Games">
+    <meta name="twitter:description" content="Five original 3D browser games built with Three.js. Play free — no downloads, no accounts, records saved on your device.">
+    <meta name="twitter:image" content="https://arcade-game-hub-coral.vercel.app/assets/brand/og-image.png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem('arcade-theme');
-                var theme = saved === 'light' || saved === 'dark'
-                    ? saved
-                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-theme', theme);
-            } catch (error) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="theme-init.js"></script>
     <link rel="stylesheet" href="site.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://arcade-game-hub-coral.vercel.app/#website",
+          "name": "Arcade Games Portal",
+          "url": "https://arcade-game-hub-coral.vercel.app/",
+          "description": "A free browser arcade with five original 3D games built with Three.js: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift.",
+          "inLanguage": "en",
+          "author": {
+            "@type": "Person",
+            "name": "Muhammad Hamza",
+            "url": "https://hamzza07x-portfollio.vercel.app/"
+          },
+          "hasPart": [
+            { "@type": "VideoGame", "name": "Neon Rush", "url": "https://arcade-game-hub-coral.vercel.app/Games/neon-rush/" },
+            { "@type": "VideoGame", "name": "Skybound", "url": "https://arcade-game-hub-coral.vercel.app/Games/skybound/" },
+            { "@type": "VideoGame", "name": "Cyber Maze", "url": "https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/" },
+            { "@type": "VideoGame", "name": "Asteroid Escape", "url": "https://arcade-game-hub-coral.vercel.app/Games/asteroid-escape/" },
+            { "@type": "VideoGame", "name": "Gravity Shift", "url": "https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://arcade-game-hub-coral.vercel.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Arcade Games Portal?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Arcade Games Portal is a free browser arcade with five original 3D games built with Three.js: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. It is a static website, so there is nothing to install and no account to create."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are the games free to play?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All five games are free, with no ads, purchases or sign-ups. Open a game overview, press Play and the run starts in your browser."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need an account or a download?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. There are no accounts, logins or downloads. Best scores, best times, theme and sound preferences are stored locally in your browser using localStorage."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which devices and browsers support the games?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The arcade runs in current desktop and mobile browsers with WebGL support, including Chrome, Edge, Firefox and Safari. Every game offers keyboard controls on desktop and on-screen touch controls on phones and tablets."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I control the games?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Each game overview lists its exact keys and touch layout. Neon Rush uses hold pads for steering, boosting and braking; Asteroid Escape adds a stick or drag; Skybound pairs a stick with a jump button; Cyber Maze uses a D-pad; and Gravity Shift uses shift buttons. P or Esc pauses a run and M toggles sound."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my scores saved online?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. There is no server-side scoreboard and no gameplay data is uploaded. Best scores and completion times stay in this browser, so clearing site data or switching device starts with a fresh record."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body data-page="home">
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="siteHeader"></div>
-    <main class="page" id="main">
+    <main class="page" id="main" tabindex="-1">
         <div id="pageContent"></div>
         <noscript>
             <div class="shell empty-state">
-                <h1>The arcade needs JavaScript.</h1>
-                <p>Five Three.js games are assembled in the browser. Enable JavaScript to play, or open a game page directly.</p>
-                <a class="btn btn--primary" href="Games/neon-rush/game.html">Play Neon Rush</a>
+                <h1>Arcade Games Portal</h1>
+                <p>Five original 3D browser games: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. Enable JavaScript to play, or open a game overview directly:</p>
+                <p><a href="Games/neon-rush/">Neon Rush</a> · <a href="Games/skybound/">Skybound</a> · <a href="Games/cyber-maze/">Cyber Maze</a> · <a href="Games/asteroid-escape/">Asteroid Escape</a> · <a href="Games/gravity-shift/">Gravity Shift</a></p>
             </div>
         </noscript>
     </main>
     <div id="siteFooter"></div>
-
-    <script src="games.js"></script>
-    <script src="thumbnail-art.js"></script>
-    <script src="updates.js"></script>
-    <script src="site.js"></script>
-    <script src="pages.js"></script>
+    <script src="games.js" defer></script>
+    <script src="updates.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="pages.js" defer></script>
 </body>
 </html>

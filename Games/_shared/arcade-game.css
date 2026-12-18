@@ -4,6 +4,22 @@
    the site theme; the playfield stays dark for contrast in both themes.
    ========================================================================== */
 
+@font-face {
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-weight: 500 800;
+    font-display: swap;
+    src: url("../../assets/fonts/bricolage-grotesque-latin-var.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../../assets/fonts/inter-latin-var.woff2") format("woff2");
+}
+
 @media (prefers-reduced-motion: no-preference) {
     @view-transition {
         navigation: auto;
@@ -274,6 +290,16 @@ p {
 .g-brand__mark svg {
     width: 22px;
     height: 22px;
+}
+
+.g-brand__mark--img {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    object-fit: contain;
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .75);
+    border-radius: 11px;
 }
 
 .g-brand__text {

@@ -1,0 +1,41 @@
+# Arcade Games Portal
+
+> Arcade Games Portal is a free, static browser arcade with five original 3D games built with Three.js and vanilla JavaScript. No accounts, no downloads, no ads, no analytics. Best scores and preferences stay in the visitor's browser.
+
+Canonical site: https://arcade-game-hub-coral.vercel.app/
+
+## Games
+
+- [Neon Rush](https://arcade-game-hub-coral.vercel.app/Games/neon-rush/): Racing & Running, Medium difficulty. Pilot a hover-cycle through a neon city at night, collect energy orbs, dodge plasma barriers and survive three escalating sectors. Keyboard (arrows/WASD, P/Esc pause, M mute) and hold-pad touch controls. Play: https://arcade-game-hub-coral.vercel.app/Games/neon-rush/game.html
+- [Skybound](https://arcade-game-hub-coral.vercel.app/Games/skybound/): Platformer, Medium difficulty. Leap across floating islands, gather sky crystals and reach the finish portal before the clock runs out. Double jump, checkpoints, three islands. Keyboard (arrows/WASD, Space jump, mouse drag look, P/Esc pause, M mute) and stick + jump touch controls. Play: https://arcade-game-hub-coral.vercel.app/Games/skybound/game.html
+- [Cyber Maze](https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/): Puzzle & Adventure, Hard difficulty. Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. Three grids, live minimap, sentinels. Keyboard (arrows/WASD, P/Esc pause, M mute) and D-pad touch controls. Play: https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/game.html
+- [Asteroid Escape](https://arcade-game-hub-coral.vercel.app/Games/asteroid-escape/): Space Survival, Medium difficulty. Pilot a ship through a growing asteroid field, collect cosmic energy, graze rocks for bonus points and survive three sectors with three hull plates. Keyboard (arrows/WASD, P/Esc pause, M mute) and stick/drag touch controls. Play: https://arcade-game-hub-coral.vercel.app/Games/asteroid-escape/game.html
+- [Gravity Shift](https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/): Physics & Skill, Hard difficulty. Roll an energy ball through a gravity tunnel, shifting between four surfaces to cross gaps, dodge bars and reach the core across three tunnels. Keyboard (A/D or arrows, Space rotate clockwise, P/Esc pause, M mute) and shift-button touch controls. Play: https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/game.html
+
+## Platform
+
+- Five games, fifteen levels/sectors/tunnels in total, single-player only.
+- Runs in current desktop and mobile browsers with WebGL: Chrome, Edge, Firefox and Safari.
+- Plain HTML, CSS and JavaScript. Three.js is loaded only on gameplay pages.
+- Fonts (Bricolage Grotesque and Inter) are self-hosted. No third-party scripts or trackers.
+- Storage is local: `arcade-theme`, `arcade-play-stats`, `arcade-best-*` and `arcade-best-time-*` keys in `localStorage`. There is no server-side scoreboard.
+
+## Pages
+
+- [Home](https://arcade-game-hub-coral.vercel.app/): featured games, platform overview, latest updates and FAQ.
+- [Explore Games](https://arcade-game-hub-coral.vercel.app/explore.html): search and filter all five games by category, difficulty and layout.
+- [Categories](https://arcade-game-hub-coral.vercel.app/categories.html): the five genre shelves.
+- [Recent Development Updates](https://arcade-game-hub-coral.vercel.app/updates.html): completed work only, newest first, five latest entries.
+- [About](https://arcade-game-hub-coral.vercel.app/about.html): the platform, developer Muhammad Hamza, verified skills, experience and selected projects.
+- 404 page: https://arcade-game-hub-coral.vercel.app/404.html
+
+## Developer
+
+Muhammad Hamza is a self-taught full-stack developer and computer science student at FAST NUCES (2023-2027) based in Sargodha, Pakistan. He works as a freelance developer on Fiverr and has interned at Shalimar Group of Companies (2025) and WebEra Solutions PK (2026).
+
+- Portfolio: https://hamzza07x-portfollio.vercel.app/
+- GitHub: https://github.com/hamzza07x
+- LinkedIn: https://www.linkedin.com/in/muhammad-hamza-b254a0292/
+- LeetCode: https://leetcode.com/u/hamzza07x/
+- Fiverr: https://www.fiverr.com/ham_zza
+- Email: hamzza07xpro@gmail.com

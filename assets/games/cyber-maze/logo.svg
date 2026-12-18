@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 84" role="img" aria-labelledby="cmLogoTitle">
+    <title id="cmLogoTitle">Cyber Maze</title>
+    <g transform="translate(6 14)">
+        <rect x="1" y="1" width="50" height="50" rx="9" fill="none" stroke="#5CF2B6" stroke-width="2.4" opacity=".85"/>
+        <path d="M10 40V21h12V10M22 40h8V29h10V10M30 50v-8h14" fill="none" stroke="#5CF2B6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+        <circle cx="40" cy="40" r="4" fill="#FFC857"/>
+        <circle cx="22" cy="29" r="3" fill="#E9FFF7"/>
+    </g>
+    <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+        <text x="76" y="45" font-size="27" font-weight="800" letter-spacing="1.4" fill="#EDFFF8">CYBER MAZE</text>
+        <text x="78" y="65" font-size="9" font-weight="600" letter-spacing="3.4" fill="#5CF2B6">NEON LABYRINTH</text>
+    </g>
+</svg>

@@ -3,37 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#070b10">
-    <meta name="description" content="About the Arcade Games Portal: five original Three.js games, local-first records, shared design language and touch-first controls.">
-    <title>About — Arcade Games Portal</title>
+    <meta name="theme-color" content="#070b12">
+    <title>About Arcade Games Portal &amp; Muhammad Hamza</title>
+    <meta name="description" content="About Arcade Games Portal: how the local-first 3D browser arcade works, plus verified background, technical skills, selected projects and contact links for developer Muhammad Hamza.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arcade-game-hub-coral.vercel.app/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arcade Games Portal">
+    <meta property="og:title" content="About Arcade Games Portal &amp; Muhammad Hamza">
+    <meta property="og:description" content="How the local-first 3D browser arcade works, and the verified background, skills and selected projects of developer Muhammad Hamza.">
+    <meta property="og:url" content="https://arcade-game-hub-coral.vercel.app/about.html">
+    <meta property="og:image" content="https://arcade-game-hub-coral.vercel.app/assets/brand/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Arcade Games Portal card showing five original 3D browser games">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Arcade Games Portal &amp; Muhammad Hamza">
+    <meta name="twitter:description" content="The platform, the developer, verified skills, experience and selected projects.">
+    <meta name="twitter:image" content="https://arcade-game-hub-coral.vercel.app/assets/brand/og-image.png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem('arcade-theme');
-                var theme = saved === 'light' || saved === 'dark' ? saved : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-theme', theme);
-            } catch (error) { document.documentElement.setAttribute('data-theme', 'dark'); }
-        })();
-    </script>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="theme-init.js"></script>
     <link rel="stylesheet" href="site.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "@id": "https://arcade-game-hub-coral.vercel.app/about.html#webpage",
+          "url": "https://arcade-game-hub-coral.vercel.app/about.html",
+          "name": "About Arcade Games Portal & Muhammad Hamza",
+          "description": "How the local-first 3D browser arcade works, and the verified background, skills and selected projects of developer Muhammad Hamza.",
+          "inLanguage": "en",
+          "isPartOf": { "@type": "WebSite", "name": "Arcade Games Portal", "url": "https://arcade-game-hub-coral.vercel.app/" },
+          "breadcrumb": { "@id": "https://arcade-game-hub-coral.vercel.app/about.html#breadcrumb" },
+          "mainEntity": { "@id": "https://arcade-game-hub-coral.vercel.app/about.html#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://arcade-game-hub-coral.vercel.app/about.html#person",
+          "name": "Muhammad Hamza",
+          "jobTitle": "Full-Stack Developer",
+          "description": "Self-taught full-stack developer and computer science student at FAST NUCES (2023–2027) based in Sargodha, Pakistan. Builds Python automation, data-cleaning pipelines, AI-integrated web applications and browser games.",
+          "url": "https://hamzza07x-portfollio.vercel.app/",
+          "email": "mailto:hamzza07xpro@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Sargodha",
+            "addressCountry": "PK"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "FAST NUCES"
+          },
+          "knowsAbout": [
+            "Python", "JavaScript", "C", "C++", "C#", "PHP", "SQL",
+            "HTML5", "CSS3", "React", "Next.js", "Bootstrap", "jQuery", "Three.js",
+            "Flask", "REST APIs", "LLM APIs", "pandas", "NumPy", "Selenium", "Tkinter",
+            "PyTorch", "TensorFlow", "Keras", "scikit-learn", "Git", "GitHub", "Vercel"
+          ],
+          "sameAs": [
+            "https://hamzza07x-portfollio.vercel.app/",
+            "https://github.com/hamzza07x",
+            "https://www.linkedin.com/in/muhammad-hamza-b254a0292/",
+            "https://leetcode.com/u/hamzza07x/",
+            "https://www.fiverr.com/ham_zza",
+            "https://www.instagram.com/hamzza07x",
+            "https://www.facebook.com/share/1H1hHQmW4A/"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://arcade-game-hub-coral.vercel.app/about.html#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://arcade-game-hub-coral.vercel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "About", "item": "https://arcade-game-hub-coral.vercel.app/about.html" }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body data-page="about">
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="siteHeader"></div>
-    <main class="page" id="main">
+    <main class="page" id="main" tabindex="-1">
         <div id="pageContent"></div>
-        <noscript><div class="shell empty-state"><h1>About</h1><p>Enable JavaScript to read about the arcade.</p></div></noscript>
+        <noscript>
+            <div class="shell empty-state">
+                <h1>About Arcade Games Portal</h1>
+                <p>Arcade Games Portal is a free browser arcade with five original 3D games built with Three.js by Muhammad Hamza, a self-taught full-stack developer and computer science student at FAST NUCES. No accounts, no ads, no installs; records stay in your browser.</p>
+                <p>Enable JavaScript for the full developer profile, skills and project gallery, or visit <a href="https://hamzza07x-portfollio.vercel.app/">Muhammad Hamza&rsquo;s portfolio</a> and <a href="https://github.com/hamzza07x">GitHub</a>.</p>
+            </div>
+        </noscript>
     </main>
     <div id="siteFooter"></div>
-    <script src="games.js"></script>
-    <script src="thumbnail-art.js"></script>
-    <script src="updates.js"></script>
-    <script src="site.js"></script>
-    <script src="pages.js"></script>
+    <script src="games.js" defer></script>
+    <script src="updates.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="pages.js" defer></script>
 </body>
 </html>

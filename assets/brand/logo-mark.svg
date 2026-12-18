@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="agpMarkTitle">
+    <title id="agpMarkTitle">Arcade Games Portal mark</title>
+    <defs>
+        <linearGradient id="agpTile" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0A1220"/>
+            <stop offset="1" stop-color="#162844"/>
+        </linearGradient>
+        <linearGradient id="agpMint" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#45DFAD"/>
+            <stop offset="1" stop-color="#93FFDC"/>
+        </linearGradient>
+        <linearGradient id="agpAmber" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFE0A0"/>
+            <stop offset="1" stop-color="#FF9E45"/>
+        </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="17" fill="url(#agpTile)"/>
+    <rect x=".75" y=".75" width="62.5" height="62.5" rx="16.25" fill="none" stroke="#93FFDC" stroke-opacity=".2"/>
+    <circle cx="32" cy="32" r="23" fill="none" stroke="#93FFDC" stroke-opacity=".08"/>
+    <path d="M15.5 48.5 32 20l16.5 28.5" fill="none" stroke="url(#agpMint)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24.2 39.2h15.6" fill="none" stroke="#F5FBFF" stroke-width="4" stroke-linecap="round" opacity=".94"/>
+    <circle cx="32" cy="14.6" r="5.3" fill="url(#agpAmber)"/>
+    <circle cx="30.2" cy="12.8" r="1.4" fill="#FFF7E8" opacity=".9"/>
+</svg>

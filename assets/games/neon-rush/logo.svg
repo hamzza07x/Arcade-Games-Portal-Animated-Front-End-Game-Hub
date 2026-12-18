@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 84" role="img" aria-labelledby="nrLogoTitle">
+    <title id="nrLogoTitle">Neon Rush</title>
+    <g transform="translate(4 14)">
+        <path d="M2 40 22 12" stroke="#31E6FF" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+        <path d="M14 44 34 16" stroke="#31E6FF" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+        <path d="M27 47 47 19" stroke="#31E6FF" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="47" cy="13" r="5.5" fill="#FF45CF"/>
+        <circle cx="45.6" cy="11.4" r="1.7" fill="#FFE3FA"/>
+    </g>
+    <g font-family="'Segoe UI', Arial, Helvetica, sans-serif" transform="skewX(-6)">
+        <text x="76" y="45" font-size="28" font-weight="800" letter-spacing="1.6" fill="#F2FDFF">NEON RUSH</text>
+        <text x="78" y="65" font-size="9" font-weight="600" letter-spacing="3.4" fill="#31E6FF">NIGHT CIRCUIT</text>
+    </g>
+</svg>

@@ -14,7 +14,6 @@
     const games = Array.isArray(window.ARCADE_GAMES) ? window.ARCADE_GAMES : [];
     const categoryIndex = Array.isArray(window.ARCADE_CATEGORIES) ? window.ARCADE_CATEGORIES : [];
     const landingData = window.ARCADE_LANDING || {};
-    const art = window.ARCADE_ART || {};
     const gameId = body.getAttribute('data-game');
     const game = games.find((item) => item.id === gameId);
     const data = landingData[gameId];
@@ -35,12 +34,11 @@
         return item.category ? [item.category] : [];
     };
 
-    const artFor = (item) => art[item?.thumbnail || item?.id] || `
-        <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="#0d1711"/>
-            <circle cx="200" cy="120" r="62" fill="none" stroke="#ffb072" stroke-opacity=".35" stroke-width="2"/>
-            <path d="M174 94v52l44-26Z" fill="#ffb072" opacity=".75"/>
-        </svg>`;
+    const thumbAlt = (item) => item.thumbAlt || `${item.title} gameplay preview`;
+    const MAX_PLAYS = 999999;
+
+    const thumbFor = (item, { eager = false, width = 800, height = 500 } = {}) => `
+        <img src="../../${escapeHtml(item.thumb)}" alt="${escapeHtml(thumbAlt(item))}" width="${width}" height="${height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
     const readBest = (stat) => {
         if (!stat || !Array.isArray(stat.keys) || !storage) return null;
@@ -102,20 +100,15 @@
         <button class="g-theme" type="button" data-theme-toggle aria-label="${themeToggleLabel}" title="${themeToggleLabel}">
             <span class="g-theme__track" aria-hidden="true">
                 <span class="g-theme__thumb"></span>
-                <svg class="g-theme__icon g-theme__icon--sun" width="12" height="12"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                <svg class="g-theme__icon g-theme__icon--moon" width="12" height="12"><path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <svg class="g-theme__icon g-theme__icon--sun" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg class="g-theme__icon g-theme__icon--moon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
             </span>
         </button>`;
 
     const header = `
         <header class="g-nav lp-nav">
-            <a class="g-brand" href="../../index.html" aria-label="Arcade Games Portal — home">
-                <span class="g-brand__mark" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none">
-                        <path d="M7 22.5h7.5a4 4 0 0 0 4-4v-3a4 4 0 0 1 4-4H25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="25" cy="11.5" r="2" fill="currentColor"/>
-                    </svg>
-                </span>
+            <a class="g-brand g-brand--lp" href="../../index.html" aria-label="Arcade Games Portal — home">
+                <img class="g-brand__mark g-brand__mark--img" src="../../assets/brand/logo-mark.svg" alt="" width="38" height="38">
                 <span class="g-brand__text">
                     <span class="g-brand__name">Arcade</span>
                     <span class="g-brand__sub">Games Portal</span>
@@ -147,6 +140,9 @@
                         <span class="lp-badge">${escapeHtml(game.category)}</span>
                         <span class="lp-cabinet">Cabinet ${cabinetNumber} / ${String(total).padStart(2, '0')}</span>
                     </p>
+                    <span class="lp-wordmark">
+                        <img src="../../${escapeHtml(game.logo || `assets/games/${game.id}/logo.svg`)}" alt="" width="170" height="42">
+                    </span>
                     <p class="lp-overline">${escapeHtml(data.overline)}</p>
                     <h1 class="lp-title" id="lpTitle">${escapeHtml(game.title)}</h1>
                     <p class="lp-tagline">${escapeHtml(data.tagline)}</p>
@@ -191,7 +187,7 @@
                             <span class="lp-live"><i aria-hidden="true"></i> Cabinet online</span>
                             <span>${escapeHtml(data.artCaption || 'Preview 01')}</span>
                         </div>
-                        <div class="lp-art__screen">${artFor(game)}</div>
+                        <div class="lp-art__screen">${thumbFor(game, { eager: true })}</div>
                         <div class="lp-art__foot">
                             <span>${escapeHtml(data.artNote || game.controls || '')}</span>
                             <span>${escapeHtml(game.category)}</span>
@@ -309,7 +305,7 @@
             <div class="lp-more__grid">
                 ${relatedGames.map((item) => `
                     <a class="lp-mini lp-reveal" href="../../${escapeHtml(item.url)}">
-                        <span class="lp-mini__art" aria-hidden="true">${artFor(item)}</span>
+                        <span class="lp-mini__art" aria-hidden="true">${thumbFor(item, { width: 320, height: 200 })}</span>
                         <span class="lp-mini__body">
                             <small>${escapeHtml(item.category)}</small>
                             <strong>${escapeHtml(item.title)}</strong>
@@ -324,9 +320,10 @@
         <footer class="g-foot lp-foot">
             <span>Arcade Games Portal · ${escapeHtml(game.title)}</span>
             <nav aria-label="Cabinet footer">
-                <a href="../../explore.html">All games</a>
-                <a href="../../recently-played.html">Recently played</a>
+                <a href="../../index.html">Home</a>
+                <a href="../../explore.html">Explore Games</a>
                 <a href="../../updates.html">Updates</a>
+                <a href="../../about.html">About</a>
                 <a href="#lpTop">Back to top</a>
             </nav>
         </footer>`;
@@ -359,30 +356,26 @@
         ${mobileBar}`;
 
     /* ---------------------------------------------------------------------
-       Local recent history
+       Local play count — only known game ids, whole numbers, clamped.
        --------------------------------------------------------------------- */
 
     const recordPlay = () => {
         if (!storage) return;
-        let recent = [];
-        try {
-            const parsed = JSON.parse(storage.get('arcade-recent', '[]'));
-            if (Array.isArray(parsed)) recent = parsed;
-        } catch (error) {
-            recent = [];
-        }
-        recent = [{ id: game.id, at: Date.now() }, ...recent.filter((entry) => entry && entry.id !== game.id)].slice(0, 6);
-        storage.set('arcade-recent', JSON.stringify(recent));
-
-        let plays = {};
+        const clean = {};
         try {
             const parsed = JSON.parse(storage.get('arcade-play-stats', '{}'));
-            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) plays = parsed;
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                games.forEach((item) => {
+                    if (!Object.prototype.hasOwnProperty.call(parsed, item.id)) return;
+                    const value = Math.floor(Number(parsed[item.id]));
+                    if (Number.isFinite(value) && value > 0) clean[item.id] = Math.min(MAX_PLAYS, value);
+                });
+            }
         } catch (error) {
-            plays = {};
+            /* Start from a clean tally if the stored value is unreadable. */
         }
-        plays[game.id] = Math.max(0, Number(plays[game.id]) || 0) + 1;
-        storage.set('arcade-play-stats', JSON.stringify(plays));
+        clean[game.id] = Math.min(MAX_PLAYS, (clean[game.id] || 0) + 1);
+        storage.set('arcade-play-stats', JSON.stringify(clean));
     };
 
     document.addEventListener('click', (event) => {

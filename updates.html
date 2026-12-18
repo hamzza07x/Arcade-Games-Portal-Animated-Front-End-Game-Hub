@@ -3,37 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#070b10">
-    <meta name="description" content="The Arcade Games Portal changelog: new games, features, fixes and performance work. Only completed changes, newest first.">
-    <title>Updates — Arcade Games Portal</title>
+    <meta name="theme-color" content="#070b12">
+    <title>Recent Development Updates | Arcade Games Portal</title>
+    <meta name="description" content="Genuine, completed development updates for Arcade Games Portal, newest first: security, UI, games, performance and feature changes, tagged by category.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arcade-game-hub-coral.vercel.app/updates.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arcade Games Portal">
+    <meta property="og:title" content="Recent Development Updates | Arcade Games Portal">
+    <meta property="og:description" content="Only completed work, newest first: security hardening, the rebuilt interface, new game artwork, faster loads and new features.">
+    <meta property="og:url" content="https://arcade-game-hub-coral.vercel.app/updates.html">
+    <meta property="og:image" content="https://arcade-game-hub-coral.vercel.app/assets/brand/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Arcade Games Portal card showing five original 3D browser games">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Recent Development Updates | Arcade Games Portal">
+    <meta name="twitter:description" content="Completed work only, newest first — tagged UI, Performance, Security, Games or Features.">
+    <meta name="twitter:image" content="https://arcade-game-hub-coral.vercel.app/assets/brand/og-image.png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem('arcade-theme');
-                var theme = saved === 'light' || saved === 'dark' ? saved : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-theme', theme);
-            } catch (error) { document.documentElement.setAttribute('data-theme', 'dark'); }
-        })();
-    </script>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="theme-init.js"></script>
     <link rel="stylesheet" href="site.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://arcade-game-hub-coral.vercel.app/updates.html#webpage",
+          "url": "https://arcade-game-hub-coral.vercel.app/updates.html",
+          "name": "Recent Development Updates",
+          "description": "Genuine, completed development updates for Arcade Games Portal, newest first, tagged UI, Performance, Security, Games or Features.",
+          "inLanguage": "en",
+          "isPartOf": { "@type": "WebSite", "name": "Arcade Games Portal", "url": "https://arcade-game-hub-coral.vercel.app/" },
+          "breadcrumb": { "@id": "https://arcade-game-hub-coral.vercel.app/updates.html#breadcrumb" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://arcade-game-hub-coral.vercel.app/updates.html#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://arcade-game-hub-coral.vercel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Recent Development Updates", "item": "https://arcade-game-hub-coral.vercel.app/updates.html" }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body data-page="updates">
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="siteHeader"></div>
-    <main class="page" id="main">
+    <main class="page" id="main" tabindex="-1">
         <div id="pageContent"></div>
-        <noscript><div class="shell empty-state"><h1>Updates</h1><p>Enable JavaScript to read the changelog.</p></div></noscript>
+        <noscript>
+            <div class="shell empty-state">
+                <h1>Recent Development Updates</h1>
+                <p>Enable JavaScript to read the latest completed updates, or go straight to the games:</p>
+                <p><a href="Games/neon-rush/">Neon Rush</a> · <a href="Games/skybound/">Skybound</a> · <a href="Games/cyber-maze/">Cyber Maze</a> · <a href="Games/asteroid-escape/">Asteroid Escape</a> · <a href="Games/gravity-shift/">Gravity Shift</a></p>
+            </div>
+        </noscript>
     </main>
     <div id="siteFooter"></div>
-    <script src="games.js"></script>
-    <script src="thumbnail-art.js"></script>
-    <script src="updates.js"></script>
-    <script src="site.js"></script>
-    <script src="pages.js"></script>
+    <script src="games.js" defer></script>
+    <script src="updates.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="pages.js" defer></script>
 </body>
 </html>

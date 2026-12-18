@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 84" role="img" aria-labelledby="sbLogoTitle">
+    <title id="sbLogoTitle">Skybound</title>
+    <g transform="translate(4 12)">
+        <ellipse cx="30" cy="20" rx="15" ry="4.4" fill="#EAF7FF" opacity=".35"/>
+        <path d="M6 36c8-4 32-4 40 0l-7 7H13Z" fill="#8FE3C0"/>
+        <path d="M13 43h28l-6 21-8 9-9-9Z" fill="#33465C"/>
+        <path d="M42 15l6 12-6 15-6-15Z" fill="#7CD6FF"/>
+        <path d="M42 20l2.6 6-2.6 6-2.6-6Z" fill="#EAFBFF"/>
+        <circle cx="49" cy="35" r="2" fill="#FFD166"/>
+    </g>
+    <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+        <text x="76" y="45" font-size="28" font-weight="800" letter-spacing=".8" fill="#F2FAFF">SKYBOUND</text>
+        <text x="78" y="65" font-size="9" font-weight="600" letter-spacing="3.4" fill="#7CD6FF">FLOATING ISLES</text>
+    </g>
+</svg>

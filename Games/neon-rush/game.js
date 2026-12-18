@@ -57,8 +57,6 @@ const canVibrate = () => !navigator.userActivation || navigator.userActivation.h
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const playerLimit = () => (window.innerHeight > window.innerWidth ? PLAYER_LIMIT_PORTRAIT : PLAYER_LIMIT);
 const clampPlayerX = (value) => clamp(value, -playerLimit(), playerLimit());
-const courseParams = new URLSearchParams(window.location.search);
-const testMode = courseParams.has('test');
 
 const storage = {
     get(key, fallback = null) {
@@ -371,17 +369,24 @@ const tickHud = (dt, force = false) => {
    Record
    ------------------------------------------------------------------------- */
 
-const recordRecent = () => {
+/* Local play count — only known cabinet ids, whole numbers, clamped. */
+const MAX_PLAYS = 999999;
+const KNOWN_IDS = ['neon-rush', 'skybound', 'cyber-maze', 'asteroid-escape', 'gravity-shift'];
+
+const recordPlay = () => {
     try {
-        const parsed = JSON.parse(storage.get('arcade-recent', '[]') || '[]');
-        const recent = Array.isArray(parsed) ? parsed : [];
-        const next = [
-            { id: 'neon-rush', at: Date.now() },
-            ...recent.filter((entry) => entry && entry.id !== 'neon-rush')
-        ].slice(0, 6);
-        storage.set('arcade-recent', JSON.stringify(next));
+        const parsed = JSON.parse(storage.get('arcade-play-stats', '{}') || '{}');
+        const plays = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        const clean = {};
+        KNOWN_IDS.forEach((id) => {
+            if (!Object.prototype.hasOwnProperty.call(plays, id)) return;
+            const value = Math.floor(Number(plays[id]));
+            if (Number.isFinite(value) && value > 0) clean[id] = Math.min(MAX_PLAYS, value);
+        });
+        clean['neon-rush'] = Math.min(MAX_PLAYS, (clean['neon-rush'] || 0) + 1);
+        storage.set('arcade-play-stats', JSON.stringify(clean));
     } catch (error) {
-        /* Recent history is optional. */
+        /* Play counts are optional. */
     }
 };
 
@@ -473,7 +478,7 @@ const launchRun = () => {
     resetRun();
     setState('playing');
     beginLevel(0, { showIntroBanner: true });
-    recordRecent();
+    recordPlay();
     startLoop();
 };
 
@@ -1210,63 +1215,6 @@ const bindEvents = () => {
         }
     });
 
-    if (testMode) {
-        window.__NEON_RUSH_TEST__ = {
-            snapshot: () => ({
-                state,
-                score: Math.round(score),
-                best,
-                level: currentLevel,
-                levelElapsed,
-                levelActive,
-                hull,
-                speed,
-                playerX,
-                orbsCollected,
-                finalScore,
-                recordVisible: !dom.recordTag.hidden
-            }),
-            start: launchRun,
-            pause: pauseGame,
-            resume: resumeGame,
-            finishLevel: () => {
-                if (state === 'playing') completeLevel();
-            },
-            endRun: (victory = false) => {
-                score = Math.max(score, 1234);
-                runWasVictory = Boolean(victory);
-                currentLevel = victory ? 2 : Math.max(currentLevel, 1);
-                showEnd(victory ? 'victory' : 'defeat');
-            },
-            setHull: (value) => {
-                hull = clamp(Number(value) || 0, 0, 3);
-                updateHullPips();
-                refreshHud();
-            },
-            addScore: (value) => {
-                score += Number(value) || 0;
-                refreshHud();
-            },
-            world: () => (world ? {
-                pixelRatio: world.renderer.getPixelRatio(),
-                barriers: world.barriers.filter((entry) => entry.active).map((entry) => ({
-                    x: Number(entry.x.toFixed(2)),
-                    z: Number(entry.z.toFixed(2)),
-                    passed: entry.passed
-                })),
-                orbs: world.orbs.filter((entry) => entry.active).length,
-                calls: world.renderer.info.render.calls,
-                triangles: world.renderer.info.render.triangles
-            } : null),
-            input: (action, down = true) => {
-                if (!(action in input)) return false;
-                input[action] = Boolean(down);
-                return true;
-            },
-            inputs: () => ({ ...input }),
-            share: shareScore
-        };
-    }
 };
 
 bindEvents();

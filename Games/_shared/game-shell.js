@@ -12,7 +12,6 @@
     if (!game || !root) return;
 
     const icons = {
-        mark: '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6.5 23.5 13 8.5l4.4 8.1 2.8-4.3 5.3 11.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="26" r="1.6" fill="currentColor"/><circle cx="23" cy="26" r="1.6" fill="currentColor"/></svg>',
         sun: '<svg class="gs-theme__sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.5 5.5 7 7M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
         moon: '<svg class="gs-theme__moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
         mute: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 9.5h3l4.5-3.8v12.6l-4.5-3.8h-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 7a7.4 7.4 0 0 1 0 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="gs-mute__slash" d="m4 4 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -24,7 +23,6 @@
     };
 
     const storage = game.storage;
-    const MAX_RECENT = 6;
 
     const escapeHtml = (value) => String(value ?? '')
         .replaceAll('&', '&amp;')
@@ -39,27 +37,26 @@
         ? 'No record yet'
         : game.formatBest(value, format);
 
-    const readPlays = () => {
-        try {
-            const parsed = JSON.parse(storage.get('arcade-play-stats', '{}'));
-            return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-        } catch (error) {
-            return {};
-        }
-    };
+    /* Local play count — only known cabinet ids, whole numbers, clamped. */
+    const MAX_PLAYS = 999999;
+    const KNOWN_IDS = ['neon-rush', 'skybound', 'cyber-maze', 'asteroid-escape', 'gravity-shift'];
 
     const recordPlay = (id) => {
-        let recent = [];
+        if (!KNOWN_IDS.includes(id)) return;
+        const plays = {};
         try {
-            const parsed = JSON.parse(storage.get('arcade-recent', '[]'));
-            if (Array.isArray(parsed)) recent = parsed.filter((entry) => entry && typeof entry.id === 'string');
+            const parsed = JSON.parse(storage.get('arcade-play-stats', '{}'));
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                KNOWN_IDS.forEach((known) => {
+                    if (!Object.prototype.hasOwnProperty.call(parsed, known)) return;
+                    const value = Math.floor(Number(parsed[known]));
+                    if (Number.isFinite(value) && value > 0) plays[known] = Math.min(MAX_PLAYS, value);
+                });
+            }
         } catch (error) {
-            recent = [];
+            /* Start from a clean tally if the stored value is unreadable. */
         }
-        recent = [{ id, at: Date.now() }, ...recent.filter((entry) => entry.id !== id)].slice(0, MAX_RECENT);
-        storage.set('arcade-recent', JSON.stringify(recent));
-        const plays = readPlays();
-        plays[id] = Math.max(0, Number(plays[id]) || 0) + 1;
+        plays[id] = Math.min(MAX_PLAYS, (plays[id] || 0) + 1);
         storage.set('arcade-play-stats', JSON.stringify(plays));
     };
 
@@ -113,7 +110,7 @@
 
                 <header class="gs-top">
                     <a class="gs-brand" href="../../index.html" aria-label="Arcade Games Portal — home">
-                        <span class="gs-brand__mark">${icons.mark}</span>
+                        <img class="gs-brand__mark" src="../../assets/brand/logo-mark.svg" alt="" width="38" height="38">
                         <span class="gs-brand__text">
                             <strong>${escapeHtml(settings.title)}</strong>
                             <small>${escapeHtml(settings.kicker)}</small>
