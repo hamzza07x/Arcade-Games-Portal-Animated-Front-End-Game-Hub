@@ -35,7 +35,6 @@
     };
 
     const thumbAlt = (item) => item.thumbAlt || `${item.title} gameplay preview`;
-    const MAX_PLAYS = 999999;
 
     const thumbFor = (item, { eager = false, width = 800, height = 500 } = {}) => `
         <img src="../../${escapeHtml(item.thumb)}" alt="${escapeHtml(thumbAlt(item))}" width="${width}" height="${height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
@@ -149,7 +148,7 @@
                     <p class="lp-intro">${escapeHtml(data.intro)}</p>
 
                     <div class="lp-actions">
-                        <a class="lp-play" href="${playHref}" data-lp-play>
+                        <a class="lp-play" href="${playHref}">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.7-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z" fill="currentColor"/></svg>
                             Play ${escapeHtml(game.title)}
                             <span aria-hidden="true">→</span>
@@ -290,7 +289,7 @@
                 <strong data-lp-best-band>${escapeHtml(bestText)}</strong>
                 <small>Stored locally</small>
             </div>
-            <a class="lp-play" href="${playHref}" data-lp-play>
+            <a class="lp-play" href="${playHref}">
                 Play ${escapeHtml(game.title)}
                 <span aria-hidden="true">→</span>
             </a>
@@ -330,7 +329,7 @@
 
     const mobileBar = `
         <div class="lp-mobilebar" aria-label="Quick game actions">
-            <a class="lp-mobilebar__play" href="${playHref}" data-lp-play>
+            <a class="lp-mobilebar__play" href="${playHref}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.7-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z" fill="currentColor"/></svg>
                 Play now
             </a>
@@ -354,33 +353,6 @@
             ${footer}
         </div>
         ${mobileBar}`;
-
-    /* ---------------------------------------------------------------------
-       Local play count — only known game ids, whole numbers, clamped.
-       --------------------------------------------------------------------- */
-
-    const recordPlay = () => {
-        if (!storage) return;
-        const clean = {};
-        try {
-            const parsed = JSON.parse(storage.get('arcade-play-stats', '{}'));
-            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                games.forEach((item) => {
-                    if (!Object.prototype.hasOwnProperty.call(parsed, item.id)) return;
-                    const value = Math.floor(Number(parsed[item.id]));
-                    if (Number.isFinite(value) && value > 0) clean[item.id] = Math.min(MAX_PLAYS, value);
-                });
-            }
-        } catch (error) {
-            /* Start from a clean tally if the stored value is unreadable. */
-        }
-        clean[game.id] = Math.min(MAX_PLAYS, (clean[game.id] || 0) + 1);
-        storage.set('arcade-play-stats', JSON.stringify(clean));
-    };
-
-    document.addEventListener('click', (event) => {
-        if (event.target.closest('[data-lp-play]')) recordPlay();
-    });
 
     /* ---------------------------------------------------------------------
        Artwork tilt, reveals and prefetching

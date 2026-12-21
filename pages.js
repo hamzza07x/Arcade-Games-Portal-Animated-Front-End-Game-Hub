@@ -71,7 +71,7 @@
             ${action}
         </div>`;
 
-    const playButton = (game, label, extra = '') => `<a class="btn btn--small ${extra}" href="${esc(game.playUrl)}" data-play="${esc(game.id)}" aria-label="Play ${esc(game.title)}">${esc(label)} ${icons.play}</a>`;
+    const playButton = (game, label, extra = '') => `<a class="btn btn--small ${extra}" href="${esc(game.playUrl)}" aria-label="Play ${esc(game.title)}">${esc(label)} ${icons.play}</a>`;
 
     const categoryTagClass = (category) => `tag tag--${String(category || '').toLowerCase().replace(/[^a-z]+/g, '-')}`;
 
@@ -108,7 +108,7 @@
         const game = site.gameById(id);
         if (!game) return '';
         return `
-            <a class="hero-card hero-card--${variant}" href="${esc(game.url)}" style="--accent:${esc(game.accent)};--accent-2:${esc(game.accent2 || game.accent)}" aria-label="Open the ${esc(game.title)} overview">
+            <a class="hero-card hero-card--${variant}" href="${esc(game.url)}" style="--accent:${esc(game.accent)};--accent-2:${esc(game.accent2 || game.accent)}" aria-label="Open the ${esc(game.title)} overview: ${esc(game.category)}">
                 <img src="${esc(game.thumb)}" alt="${esc(game.thumbAlt)}" width="800" height="500" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
                 <span class="hero-card__label"><strong>${esc(game.title)}</strong><small>${esc(game.category)}</small></span>
             </a>`;
@@ -138,7 +138,7 @@
                 <p class="hero__lead">Arcade Games Portal is a free browser arcade with five original Three.js games: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. Play instantly with a keyboard or touch screen — no downloads, no accounts, and every record stays on your device.</p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="explore.html">Explore Games ${icons.arrow}</a>
-                    <a class="btn btn--ghost" href="Games/neon-rush/game.html" data-play="neon-rush" aria-label="Play Neon Rush now">Play Neon Rush ${icons.play}</a>
+                    <a class="btn btn--ghost" href="Games/neon-rush/game.html" aria-label="Play Neon Rush now">Play Neon Rush ${icons.play}</a>
                 </div>
                 <p class="hero__random">New here? <button class="link-button" type="button" data-random>Try a random game</button></p>
                 <ul class="hero__points">
@@ -175,7 +175,7 @@
                 <section class="section" aria-labelledby="popularTitle">
                     ${sectionHead('Popular on this device', 'popularTitle', 'What gets played here.')}
                     <div class="row-list">${popular.map(site.row).join('')}</div>
-                    <p class="home-note">Ranked by launches recorded in this browser. Start a game to update the order.</p>
+                    <p class="home-note">Ranked by runs started in this browser. Start a game to update the order.</p>
                 </section>
             </div>
 
@@ -371,7 +371,7 @@
                 action: '<button class="btn btn--small" type="button" data-clear-filters>Clear filters</button>'
             });
         } else {
-            container.innerHTML = `<div class="game-grid${state.view === 'list' ? ' is-list' : ''}">${list.map((game) => site.card(game)).join('')}</div>`;
+            container.innerHTML = `<div class="game-grid${state.view === 'list' ? ' is-list' : ''}">${list.map((game) => site.card(game, { level: 2 })).join('')}</div>`;
         }
         syncExploreControls();
     };
@@ -557,7 +557,7 @@
         {
             title: 'Arcade Games Portal',
             image: 'assets/projects/arcade.webp',
-            alt: 'Arcade Games Portal home page showing the Neon Rush hero card and game collection',
+            alt: 'Arcade Games Portal home page with the Neon Rush hero artwork, intro and arcade stats',
             desc: 'A five-game 3D browser arcade built with Three.js and vanilla JavaScript. Static-hosted, responsive and backed by local records instead of accounts.',
             tags: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
             links: [
@@ -832,7 +832,6 @@
             event.preventDefault();
             const game = site.randomGame();
             if (!game) return;
-            site.recordPlay(game.id);
             window.location.href = game.playUrl;
             return;
         }
@@ -927,9 +926,9 @@
     /* Boot ---------------------------------------------------------------- */
 
     readUrlState();
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', render, { once: true });
-    } else {
+    if (document.readyState === 'complete') {
         render();
+    } else {
+        document.addEventListener('DOMContentLoaded', render, { once: true });
     }
 })();

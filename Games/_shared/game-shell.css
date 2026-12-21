@@ -294,9 +294,9 @@ html:has(.gs-body) {
     overflow: hidden;
     color: var(--gs-ink-3);
     font-family: var(--gs-mono);
-    font-size: .45rem;
+    font-size: .625rem;
     font-weight: 600;
-    letter-spacing: .15em;
+    letter-spacing: .12em;
     text-overflow: ellipsis;
     text-transform: uppercase;
     white-space: nowrap;
@@ -333,13 +333,14 @@ html:has(.gs-body) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity .35s var(--gs-ease), visibility .35s;
+    transition: opacity .35s var(--gs-ease), visibility 0s linear .35s;
 }
 
 .gs-screen.is-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transition: opacity .35s var(--gs-ease), visibility 0s;
 }
 
 .gs-start {
@@ -1130,11 +1131,11 @@ html:has(.gs-body) {
     }
 
     .gs-brand__text strong {
-        font-size: .72rem;
+        font-size: .75rem;
     }
 
     .gs-brand__text small {
-        font-size: .4rem;
+        display: none;
     }
 
     .gs-toplink {
@@ -1241,12 +1242,12 @@ html:has(.gs-body) {
 
     .gs-stat > span:first-child,
     .gs-stat__label {
-        font-size: .4rem;
-        letter-spacing: .1em;
+        font-size: .6rem;
+        letter-spacing: .06em;
     }
 
     .gs-stat strong {
-        font-size: .7rem;
+        font-size: .75rem;
     }
 
     .gs-stat--score strong {
@@ -1291,11 +1292,15 @@ html:has(.gs-body) {
         font-size: .82rem;
     }
 
+    .gs-kicker {
+        font-size: .75rem;
+    }
+
     .gs-desc {
         display: -webkit-box;
         overflow: hidden;
         margin-top: .45rem;
-        font-size: .74rem;
+        font-size: .75rem;
         line-height: 1.5;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
@@ -1311,7 +1316,11 @@ html:has(.gs-body) {
     }
 
     .gs-levels article strong {
-        font-size: .6rem;
+        font-size: .75rem;
+    }
+
+    .gs-levels article span {
+        font-size: .75rem;
     }
 
     .gs-start__actions {
@@ -1324,10 +1333,12 @@ html:has(.gs-body) {
         padding-top: .55rem;
     }
 
+    .gs-record span {
+        font-size: .75rem;
+    }
+
     .gs-hint--touch {
-        max-width: 34ch;
-        font-size: .44rem;
-        line-height: 1.55;
+        display: none;
     }
 
     .gs-record strong {
@@ -1561,6 +1572,7 @@ html:has(.gs-body) {
     .gs-body *::before,
     .gs-body *::after {
         transition-duration: .01ms !important;
+        transition-delay: 0s !important;
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
     }

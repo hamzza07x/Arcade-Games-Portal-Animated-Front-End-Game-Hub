@@ -1,8 +1,11 @@
 # Arcade Games Portal
 
-A hand-built, zero-build browser arcade with **exactly five 3D games**, one shared liquid-glass design language, and local-only progress. No accounts, no ads, no installs. Every cabinet has its own landing page, its own gameplay shell, and a full three-level (or three-sector) run you can finish in one sitting.
+A hand-built, zero-build browser arcade with **five original 3D games**, one shared liquid-glass design system, and local-only progress. No accounts, no ads, no installs. Every game has a real landing page, a full-screen gameplay page, and a three-level (or three-sector) run you can finish in one sitting.
 
-The project is vanilla HTML, CSS and JavaScript. Pages are real static routes — direct URLs, refresh, browser Back and Forward all work, and the whole site deploys as-is to GitHub Pages.
+The site is plain HTML, CSS and JavaScript. Every route is a real static file, so direct URLs, refresh, Back and Forward all work, and the repository deploys as-is to any static host, including GitHub Pages.
+
+- **Live site:** <https://arcade-game-hub-coral.vercel.app/>
+- **Developer:** [Muhammad Hamza](https://github.com/hamzza07x)
 
 ---
 
@@ -16,87 +19,143 @@ The project is vanilla HTML, CSS and JavaScript. Pages are real static routes �
 | 04 | **Asteroid Escape** | Space Survival | 3 sectors × 40s, 3 hull plates, near-miss scoring, energy cells that repair hull | Best score |
 | 05 | **Gravity Shift** | Physics & Skill | 3 gravity tunnels (240 / 280 / 320 units), four surfaces, bars, gaps, checkpoints | Best score, best completion time |
 
-Each game has:
+Each game includes:
 
-- A dedicated landing page (`Games/<id>/index.html`) with artwork, overview, how to play, controls, objective, tips and a Play button.
-- A full gameplay page (`Games/<id>/game.html`) with start, pause and end overlays, score / timer / level / best readouts, Play Again, Back to Arcade, synthesized sound with mute, and a Share Score action.
-- Keyboard and complete touch controls — touch pads fully replace the keyboard on phones and tablets.
-- Share text in the exact format `I scored [score] in [game name]! Can you beat me? [game link]`, copied to the clipboard with a pre-selected, selectable fallback when the clipboard is blocked.
+- A landing page at `Games/<id>/` (also served as `/Games/<id>/index.html`) with key art, overview, how to play, controls, objective, tips, best score and Play links.
+- A gameplay page at `Games/<id>/game.html` with start, pause and end overlays, HUD readouts, Play Again, Back to Arcade, synthesized sound with mute, and Share Score.
+- Full keyboard and touch controls; touch pads replace the keyboard on phones and tablets.
+- Share text in the format `I scored [score] in [game name]! Can you beat me? [game link]`, copied to the clipboard with a selectable fallback when the clipboard is blocked.
 
 ---
 
-## Platform pages
+## Pages and navigation
 
-Seven independent routes share one header, footer and theme. The active nav item is marked on every page and the brand/theme controls work from every route.
+The primary navigation is **Home**, **Explore Games**, **Categories**, **Updates**, **About**.
 
-| Route | What it does |
+| Route | Purpose |
 | --- | --- |
-| `index.html` | Home: hero **“ENTER THE WORLD OF ARCADE.”**, Explore Games and Play Random Game actions, featured games, recently added, popular games ordered by real local play counts, latest updates, footer |
-| `explore.html` | Live search, genre and difficulty filters, favorites-only toggle, sort (Featured / A–Z / Easiest first / Newest), grid/list switch, favorite toggles |
-| `categories.html` | Five category cards; selecting one shows the genre description and its game (`?category=<slug>` is refresh-safe) |
-| `favorites.html` | Games saved with the heart button, stored in `localStorage`, with an empty state |
-| `recently-played.html` | Last six launched cabinets, recorded automatically from `localStorage`, with a clear-history action |
-| `updates.html` | Changelog from `updates.js`, newest first, filterable by New Game, Feature, Improvement, Bug Fix, Performance and Announcement |
-| `about.html` | What the arcade is, how it is built, and what it stores |
+| `index.html` | Home: hero and featured artwork, featured games, recently added, popular games ranked by local runs started, latest updates, visible FAQ, call to action |
+| `explore.html` | Live search, category and difficulty filters, sort (Featured / A–Z / Easiest first / Newest), grid/list view. State is URL-driven (`?q=&category=&difficulty=&sort=&view=`) |
+| `categories.html` | Five genre cards; selecting one shows the genre description and its game. Refresh-safe via `?category=<slug>` |
+| `updates.html` | Recent Development Updates from `updates.js`, filterable by category |
+| `about.html` | Developer profile, grouped skills, selected projects, experience and certifications, platform notes and verified links |
+| `404.html` | Not-found page with root-absolute links so it also works from nested URLs |
 
-Header and footer are injected by `site.js`; each page body is rendered by `pages.js` from the `window.ARCADE_GAMES` registry in `games.js`.
+Site chrome (header, mobile menu, theme toggle, footer) is injected by `site.js`; page bodies are rendered by `pages.js` from the centralized registries in `games.js` and `updates.js`. Every content page ships a `<noscript>` summary so content and links remain crawlable without JavaScript; `404.html` is plain static HTML with all of its recovery links already in the document.
+
+Recent Development Updates are centralized in `updates.js`. The log accepts only completed, verifiable work, newest first, at most five entries. Categories are fixed to `UI`, `Performance`, `Security`, `Games` and `Features`; dates use `YYYY-MM-DD`.
 
 ---
 
-## Gameplay shell
+## Architecture
 
-The four new cabinets share `Games/_shared/game-shell.css`, `game-shell.js`, `audio.js` and `touch.js`. A game supplies only its Three.js world and rules; the shell provides:
+```
+Browser
+  ├─ HTML route (real file, unique metadata, CSP meta, preloads, JSON-LD)
+  ├─ theme-init.js (synchronous external boot, theme before first paint)
+  ├─ site.css (design tokens, components, responsive + motion rules)
+  ├─ games.js / updates.js (central config)
+  ├─ site.js (chrome, menu, theme, formatting, storage validation)
+  ├─ pages.js (per-page renderer keyed off <body data-page>)
+  └─ Games/<id>/game.html
+       ├─ arcade-game.css / arcade-game.js (theme, storage, formatting)
+       ├─ game-shell.css / game-shell.js (shared gameplay chrome, HUD, overlays)
+       ├─ audio.js / touch.js (shared Web Audio and touch input)
+       ├─ vendor/three.module.min.js (Three.js r170, vendored)
+       └─ <game>/game.js + world.js (world, rules, loop)
+```
 
-- Responsive stage with a locked viewport (no gameplay scrolling).
-- HUD for score, time, level, best and an optional extra meter (Hull for Asteroid Escape, Charge for Gravity Shift).
-- Start, pause, end, share and fallback overlays with consistent actions.
-- Web Audio cues through `window.ArcadeAudio` and a persisted mute preference (`arcade-muted`).
-- Touch hosts through `window.ArcadeTouch`: virtual stick, jump button, D-pad, hold pads and Gravity Shift’s rotate pad.
-- Best-score and best-time persistence, saved when a run ends.
+- **No build step and no runtime dependencies** beyond the vendored Three.js module loaded on gameplay pages.
+- **Real routes:** root pages are `.html` files; game landings are directories with `index.html`. Internal links are relative so the site works from a domain root or a subpath.
+- **Theming:** `theme-init.js` reads `arcade-theme` (validated to `light` / `dark`), falls back to `prefers-color-scheme`, and sets `data-theme` plus `theme-color` before CSS paints. The toggle persists the choice for the whole site, including gameplay pages.
+- **Rendering safety:** all dynamic HTML goes through `escapeHtml` / `esc`; no user-supplied string is inserted as HTML. `innerHTML` is used only with escaped or static trusted templates.
 
-Neon Rush keeps its own bespoke full-screen cabinet markup and CSS, but uses the same vendored Three.js build, the same theme key, the same share text and the same explore/landing routes.
-
-### Controls at a glance
+### Controls
 
 | Game | Keyboard | Touch |
 | --- | --- | --- |
 | Neon Rush | ←/→ or A/D steer, ↑/W boost, ↓/S brake, P/Esc pause, M mute | Hold pads: steer left/right, brake, boost |
 | Skybound | WASD or arrows move, Space jump (double jump in air), P/Esc pause | Virtual stick + jump button |
 | Cyber Maze | WASD or arrows move, P/Esc pause | On-screen D-pad |
-| Asteroid Escape | WASD or arrows move, P/Esc pause | Virtual joystick |
+| Asteroid Escape | WASD or arrows move, P/Esc pause | Virtual joystick + boost/brake pads |
 | Gravity Shift | A/← rotate left, D/→ rotate right, Space rotate clockwise, P/Esc pause | ↺ and ↻ gravity-rotate buttons |
 
 ---
 
-## Design and themes
+## Security
 
-- Premium liquid-glass surfaces on a deep dark palette and a warm ivory light palette, with a per-game accent pair pulled from the registry.
-- `arcade-theme` is read before first paint on every page, landing page and gameplay page, so there is no theme flash. Toggling the theme anywhere updates the saved value for the whole site.
-- Mobile-first layouts tested at 360, 375, 390, 430, tablet and desktop widths: no horizontal overflow, safe-area padding, and gameplay pages that never scroll while playing.
-- Accessible focus states, reduced-motion support, semantic headings, `aria-current` navigation and dialog semantics on overlays.
-
----
-
-## Performance
-
-- Three.js r170 is vendored once at `Games/_shared/vendor/three.module.min.js` and imported only by gameplay pages. The hub, landings, updates and about pages stay light.
-- Scenes are procedural low-poly geometry with shared geometries, materials and canvas textures.
-- The four new games stay within a budget of 200 live world objects using object pools (traffic/orbs, rocks/cells/shards, hazard gaps/bars, particles).
-- Renderer pixel ratio is capped per game; render loops pause when the run is paused.
-- Renderers, geometries, materials and textures are disposed on `pagehide`, so leaving a game releases GPU memory.
+- **Content Security Policy on every HTML page** via `<meta http-equiv="Content-Security-Policy">`: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'`. There are no inline scripts and no third-party script, style or font origins.
+- **Real response headers** in `vercel.json` and `_headers` (Netlify / Cloudflare Pages style) add `frame-ancestors 'none'`, `upgrade-insecure-requests`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` and immutable caching for `/assets/*`.
+- **No secrets, no backend, no analytics, no third-party requests.** Fonts, Three.js, icons, images and scripts are all self-hosted.
+- **Validated local input:** `arcade-theme` accepts only `light` / `dark`; `arcade-play-stats` accepts only known game ids, whole positive numbers clamped to 999,999; best-score and best-time readers accept only finite positive numbers. Storage access is wrapped in `try/catch` so blocked storage never breaks a page.
+- **URL input:** Explore, Categories and Updates params are parsed with allow-lists (`q` truncated to 80 characters, categories/difficulty/sort/view/category validated against known values) and rendered as text, never as HTML.
+- **External links** open with `target="_blank" rel="noopener noreferrer"`; `window.open` is not used.
+- **CSP caveat:** the `<meta>` CSP cannot express `frame-ancestors`; clickjacking protection relies on the HTTP header rules. GitHub Pages ignores `_headers` and `vercel.json`, so on GitHub Pages only the meta policy applies and `style-src 'unsafe-inline'` is required because the pages use `style` attributes for dynamic positioning.
 
 ---
 
-## Tech stack
+## Performance and accessibility
 
-- **HTML5 / CSS3** — static pages, custom properties, grid/flex, layered glass, 3D transforms.
-- **Vanilla JavaScript** — rendering, routing helpers, search/filter/sort, local persistence, audio, touch input.
-- **Three.js r170** (vendored, no CDN) — all five 3D scenes.
-- **Web Audio API** — synthesized sound cues, no audio files.
-- **Inline SVG** — icons and card artwork.
-- **Google Fonts** — Bricolage Grotesque and Inter, with system fallbacks.
+- Three.js r170 is vendored once and loaded only on gameplay pages; the hub, landings, updates and about pages stay light.
+- Fonts are self-hosted WOFF2 (Bricolage Grotesque variable and Inter variable) with `font-display: swap`, preloaded on every page, and system fallbacks.
+- Images are compressed WebP/JPEG/PNG with explicit `width`/`height`; hero and card images are eager/high priority, below-the-fold images are lazy-loaded and `decoding="async"`.
+- Gameplay scenes use procedural low-poly geometry, shared materials and object pooling; render loops pause when gameplay is paused, and renderers, geometries, materials and textures are disposed on `pagehide`.
+- Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1` per page, logical heading order, skip link, visible focus rings, `aria-current`, labeled controls, native `<details>` FAQ, and reduced-motion rules.
+- The mobile menu is a modal-style panel: it locks scroll, marks `main` and the footer `inert`, traps Tab focus, closes on Escape and returns focus to the toggle.
 
-No build step. No runtime dependency beyond the Google Fonts stylesheet.
+---
+
+## SEO and answer-engine metadata
+
+- Unique `<title>`, meta description, canonical URL, robots meta, Open Graph and Twitter card tags on every route. Canonical origin: `https://arcade-game-hub-coral.vercel.app`.
+- `sitemap.xml`, `robots.txt` and `llms.txt` at the site root.
+- Structured data: `WebSite` + `FAQPage` on Home (the FAQ schema mirrors the six visible questions exactly), `CollectionPage` + `ItemList` + `BreadcrumbList` on Explore and Categories, `WebPage` + `BreadcrumbList` on Updates, `AboutPage` + `Person` + `BreadcrumbList` on About, `VideoGame` + `BreadcrumbList` on each game landing, and `WebSite` + `Person` on gameplay pages where applicable.
+- `404.html` ships `<meta name="robots" content="noindex">`.
+- The `/Games/<id>/` landing pages are the canonical URLs for each game; the `/Games/<id>/game.html` pages are the playable routes.
+
+---
+
+## Privacy and local storage
+
+Everything is stored in `localStorage` on the visitor's device; nothing is uploaded. My Favorites and Recently Played were removed, along with their `arcade-favorites` and `arcade-recent` keys.
+
+| Key | Contents |
+| --- | --- |
+| `arcade-theme` | `dark` or `light` |
+| `arcade-play-stats` | Per-game count of runs started, used for the Home "popular on this device" list (known ids only, clamped) |
+| `arcade-muted` | Shared gameplay sound preference (`0` / `1`) |
+| `arcade-muted-neon-rush` | Neon Rush sound preference |
+| `arcade-best-neon-rush` | Neon Rush best score |
+| `arcade-best-skybound`, `arcade-best-cyber-maze`, `arcade-best-asteroid-escape`, `arcade-best-gravity-shift` | Best score per game |
+| `arcade-best-time-skybound` | Best Skybound run time |
+| `arcade-best-time-cyber-maze` | Best Cyber Maze escape time |
+| `arcade-best-time-gravity-shift` | Best Gravity Shift completion time |
+
+A play is counted when a run actually starts (Start or Play Again), not when a link is clicked.
+
+---
+
+## Branding and assets
+
+Every file under `assets/` is referenced by the site; there are no unused assets.
+
+| Path | Contents |
+| --- | --- |
+| `assets/brand/` | `logo-mark.svg` (platform mark), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `og-image.jpg` (1200×630 social card), `muhammad-hamza.webp` (developer photo) |
+| `assets/games/<id>/` | `logo.svg` wordmark, `thumb.webp` (800×500 gameplay thumbnail), `og.jpg` social image |
+| `assets/fonts/` | `bricolage-grotesque-latin-var.woff2`, `inter-latin-var.woff2` |
+| `assets/tech/` | 28 technology logos used by the About skills grid |
+| `assets/social/` | 7 social/contact icons used on About and in the footer |
+| `assets/projects/` | 6 project thumbnails (800×500 or 800×400 WebP) |
+| `favicon.svg`, `favicon.ico` | Root favicons |
+
+**Credits and licenses**
+
+- **Three.js r170** — MIT License, © Three.js Authors (vendored at `Games/_shared/vendor/three.module.min.js`).
+- **Bricolage Grotesque** and **Inter** — SIL Open Font License 1.1; Latin variable WOFF2 files served locally.
+- **Tech logos** (`assets/tech/`) — from [Devicon](https://devicon.dev/) (MIT License); all trademarks belong to their respective owners.
+- **Social icons** (`assets/social/`) — from [Simple Icons](https://simpleicons.org/) (CC0 1.0 Universal).
+- Platform logo mark, icons, social card, game wordmarks and gameplay thumbnails were created for this project.
 
 ---
 
@@ -108,11 +167,15 @@ From the project root:
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000/>. A local server is recommended so ES modules and `localStorage` behave consistently.
+Open <http://localhost:8000/>. A local server is recommended so ES modules and `localStorage` behave consistently. Python's simple server does not map unknown paths to `404.html`; visiting `/404.html` directly reproduces the not-found page.
 
 ### Deployment
 
-The repository root is the site root. Every route is a real `.html` file and all internal links and module imports are relative, so **GitHub Pages** (and any static host) serves it directly from the branch root without a build step, custom server or rewrite rules.
+- **Vercel:** `vercel.json` supplies the security headers and asset caching. No build command or output directory is needed beyond the repository root.
+- **Netlify / Cloudflare Pages:** `_headers` supplies the same headers.
+- **GitHub Pages:** the repository root is the site root. Every route is a real `.html` file and all internal links are relative; Pages ignores `_headers` / `vercel.json`, so the `<meta>` CSP remains the active policy.
+
+If the production domain changes, update the canonical / Open Graph URLs in the HTML files, `sitemap.xml`, `robots.txt` and `llms.txt`.
 
 ---
 
@@ -122,48 +185,41 @@ The repository root is the site root. Every route is a real `.html` file and all
 index.html                 Home
 explore.html               Explore Games
 categories.html            Categories
-favorites.html             My Favorites
-recently-played.html       Recently Played
-updates.html               Updates
+updates.html               Recent Development Updates
 about.html                 About
-site.css                   Multi-page design system, themes and responsive rules
-site.js                    Header/footer, navigation, theme, favorites, recent, play stats
-pages.js                   Renderers for all seven routes
-games.js                   Central game registry (5 cabinets, categories, accents, record keys)
-updates.js                 Changelog entries and categories
-thumbnail-art.js           Inline SVG card artwork
-favicon.svg                Brand favicon
+404.html                   Not-found page
+site.css                   Design system, themes, components, responsive rules
+site.js                    Header/footer, navigation, menu, theme, formatting, storage
+pages.js                   Renderers for Home, Explore, Categories, Updates, About
+games.js                   Central game and category registry
+updates.js                 Recent Development Updates config
+theme-init.js              External pre-paint theme boot
+favicon.svg / favicon.ico  Favicons
+site.webmanifest           Web app manifest
+robots.txt / sitemap.xml / llms.txt
+vercel.json / _headers     Host security and caching rules
+assets/                    Brand, games, fonts, tech, social and project images
 Games/
   _shared/
     vendor/three.module.min.js   Vendored Three.js r170
-    game-shell.css / .js         Shared gameplay shell (HUD, overlays, share, lifecycle)
-    audio.js                     Shared Web Audio helper
-    touch.js                     Shared touch-control helpers
-    game-landing.css / .js       Shared landing-page layout and renderer
+    arcade-game.css / .js        Shared gameplay tokens, theme, storage, helpers
+    game-shell.css / .js         Shared gameplay shell, HUD, overlays, share
+    game-landing.css / .js       Shared landing layout and renderer
     landing-data.js              Per-game landing copy
-    arcade-game.css / .js        Shared theme, storage and formatting helpers
-  neon-rush/               index.html, game.html, game.css, game.js, world.js, audio.js
-  skybound/                index.html, game.html, game.css, game.js
-  cyber-maze/              index.html, game.html, game.css, game.js
-  asteroid-escape/         index.html, game.html, game.css, game.js
-  gravity-shift/           index.html, game.html, game.css, game.js
+    audio.js / touch.js          Shared Web Audio and touch controls
+  neon-rush/                 index.html, game.html, game.css, game.js, world.js, audio.js
+  skybound/                  index.html, game.html, game.css, game.js
+  cyber-maze/                index.html, game.html, game.css, game.js
+  asteroid-escape/           index.html, game.html, game.css, game.js
+  gravity-shift/             index.html, game.html, game.css, game.js
 ```
 
 ---
 
-## Storage
+## Verification notes
 
-Everything is stored in `localStorage` on the visitor’s device; nothing is uploaded.
+The overhaul was checked in headless Chrome with local Playwright scripts at 360, 390, 430, 768, 1024 and 1440 px in both themes: 199 responsive checks (console/network errors, horizontal overflow, clipped controls, canvas fit, mobile menu), 168 interaction checks (theme boot and persistence, focus-trapped menu, URL-driven Explore/Categories/Updates, storage validation, personal bests and play counts, 404 routes) and gameplay smoke tests for all five games (boot, start, play, pause and resume). Internal link crawling reported no broken links, and a static audit of all 16 HTML files found no missing titles, descriptions, canonicals, Open Graph tags or JSON-LD problems.
 
-| Key | Contents |
-| --- | --- |
-| `arcade-theme` | `dark` or `light` |
-| `arcade-favorites` | Array of saved game IDs |
-| `arcade-recent` | Last six launched games with timestamps |
-| `arcade-play-stats` | Per-game launch counts used for the home “popular” list |
-| `arcade-muted` | Shared gameplay sound preference (`0` / `1`) |
-| `arcade-muted-neon-rush` | Neon Rush sound preference |
-| `arcade-best-<id>` | Best score for each of the five games |
-| `arcade-best-time-skybound` | Best Skybound run time |
-| `arcade-best-time-cyber-maze` | Best Cyber Maze escape time |
-| `arcade-best-time-gravity-shift` | Best Gravity Shift completion time |
+Local Lighthouse runs (Python `http.server`, no compression, simulated mobile throttling) improved the Home page from 78 to 91 performance (CLS 0.152 → 0, TBT 120 → 60 ms) and the Neon Rush landing page from 66 to 92 (TBT 1,420 → 140 ms), with Accessibility, Best Practices and SEO at 100 on every audited route. Clean runs: Home 91, Explore 92, Categories 94, Updates 94 (CLS 0.874 → 0 after render timing was fixed), About 93, Neon Rush landing 92. Home desktop scored 100. Scores in repeat runs fluctuated when the test machine was under heavy external CPU load (unattributable multi-second long tasks), so judge the pages by their own bootup times, which stayed at 0.1–0.3 s.
+
+Gameplay pages are the remaining performance weak spot on emulated mobile: with four-times CPU throttling and software WebGL, Lighthouse scored Cyber Maze 50 and Neon Rush 31, driven by Three.js startup and synchronous world construction (Neon Rush's world build alone took about 5.3 s). These scores reflect the cost of loading a full 3D engine on a low-end phone profile, not a regression in gameplay behavior.

@@ -315,9 +315,9 @@ body {
     overflow: hidden;
     color: var(--nr-ink-3);
     font-family: var(--nr-mono);
-    font-size: .49rem;
+    font-size: .625rem;
     font-weight: 600;
-    letter-spacing: .17em;
+    letter-spacing: .1em;
     text-overflow: ellipsis;
     text-transform: uppercase;
     white-space: nowrap;
@@ -345,7 +345,7 @@ body {
 .nr-stat--speed small {
     color: var(--nr-ink-3);
     font-family: var(--nr-mono);
-    font-size: .44rem;
+    font-size: .6rem;
     letter-spacing: .08em;
     line-height: 1;
     text-transform: uppercase;
@@ -1300,9 +1300,10 @@ body {
     text-align: center;
 }
 
-.nr-noscript h1 {
+.nr-noscript h2 {
     margin: 0;
     font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    font-size: 1.9rem;
 }
 
 .nr-noscript p {
@@ -1361,11 +1362,15 @@ body {
     }
 
     .nr-brand__text small {
-        font-size: .42rem;
+        display: none;
     }
 
     .nr-toplink {
         display: none;
+    }
+
+    .nr-button {
+        font-size: .8rem;
     }
 
     .nr-iconbtn {
@@ -1384,8 +1389,8 @@ body {
     }
 
     .nr-stat > span:first-child {
-        font-size: .4rem;
-        letter-spacing: .11em;
+        font-size: .6rem;
+        letter-spacing: .04em;
     }
 
     .nr-stat strong {
@@ -1397,7 +1402,7 @@ body {
     }
 
     .nr-stat--speed small {
-        font-size: .38rem;
+        font-size: .6rem;
     }
 
     .nr-hull {
@@ -1412,6 +1417,10 @@ body {
     .nr-title {
         font-size: clamp(2.9rem, 13vw, 4.2rem);
         gap: .02em .16em;
+    }
+
+    .nr-kicker {
+        font-size: .75rem;
     }
 
     .nr-desc {
@@ -1431,8 +1440,13 @@ body {
         padding: .55rem .45rem;
     }
 
+    .nr-sectors span {
+        font-size: .75rem;
+        letter-spacing: .06em;
+    }
+
     .nr-sectors strong {
-        font-size: .63rem;
+        font-size: .75rem;
     }
 
     .nr-sectors small {
@@ -1444,9 +1458,17 @@ body {
         gap: .6rem;
     }
 
+    .nr-record span {
+        font-size: .75rem;
+        letter-spacing: .1em;
+    }
+
     .nr-hint--touch {
-        max-width: 17ch;
-        font-size: .55rem;
+        display: none;
+    }
+
+    .nr-start__note {
+        display: none;
     }
 
     .nr-modal {
@@ -1459,12 +1481,43 @@ body {
         border-radius: 18px;
     }
 
+    .nr-modal__hint {
+        font-size: .75rem;
+    }
+
+    .nr-end__score > span:first-child {
+        font-size: .75rem;
+        letter-spacing: .1em;
+    }
+
+    .nr-end__record {
+        font-size: .75rem;
+        letter-spacing: .06em;
+    }
+
     .nr-end__stats {
         gap: .35rem;
     }
 
     .nr-end__stats div {
         padding: .5rem .45rem;
+    }
+
+    .nr-end__stats span {
+        font-size: .75rem;
+        letter-spacing: .08em;
+    }
+
+    .nr-share label {
+        font-size: .75rem;
+    }
+
+    .nr-share textarea {
+        font-size: .8rem;
+    }
+
+    .nr-share__feedback {
+        font-size: .75rem;
     }
 
     .nr-modal__actions {
@@ -1474,11 +1527,22 @@ body {
     .nr-modal__actions .nr-button--ghost {
         flex: 1 1 30%;
         padding-inline: .5rem;
-        font-size: .62rem;
+        font-size: .75rem;
     }
 
     .nr-touch__pad {
         border-radius: 17px;
+        font-size: .75rem;
+        letter-spacing: .04em;
+    }
+
+    .nr-touch__side--power .nr-touch__pad--brake {
+        font-size: .75rem;
+    }
+
+    .nr-touch__pad--boost {
+        font-size: .75rem;
+        letter-spacing: .04em;
     }
 
     .nr-banner {
@@ -1505,7 +1569,7 @@ body {
     }
 
     .nr-stat strong {
-        font-size: .7rem;
+        font-size: .75rem;
     }
 
     .nr-stat--score strong {
@@ -1513,7 +1577,7 @@ body {
     }
 
     .nr-sectors strong {
-        font-size: .58rem;
+        font-size: .75rem;
     }
 
     .nr-touch__pad {

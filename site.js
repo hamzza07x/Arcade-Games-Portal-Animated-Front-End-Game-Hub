@@ -110,14 +110,6 @@
         return Number(readPlays()[id]) || 0;
     };
 
-    const recordPlay = (id) => {
-        if (!gameByIdMap.has(id)) return;
-        const plays = readPlays();
-        plays[id] = Math.min(MAX_PLAYS, (Number(plays[id]) || 0) + 1);
-        storage.set(PLAYS_KEY, JSON.stringify(plays));
-        document.dispatchEvent(new CustomEvent('arcade:plays', { detail: { id } }));
-    };
-
     /* Theme --------------------------------------------------------------- */
 
     const currentTheme = () => (root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
@@ -216,8 +208,8 @@
         const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
         return `
             <article class="game-card" data-game-card="${escapeHtml(game.id)}" style="${accentStyle(game)}">
-                <a class="game-card__art" href="${escapeHtml(game.url)}" aria-label="Open the ${escapeHtml(game.title)} overview" tabindex="-1">
-                    <img src="${escapeHtml(game.thumb)}" alt="${escapeHtml(game.thumbAlt)}" width="800" height="500" ${loading} decoding="async">
+                <a class="game-card__art" href="${escapeHtml(game.url)}" aria-hidden="true" tabindex="-1">
+                    <img src="${escapeHtml(game.thumb)}" alt="" width="800" height="500" ${loading} decoding="async">
                     <span class="game-card__badges">
                         <span class="game-card__badge game-card__badge--accent">3D</span>
                         <span class="game-card__badge">${escapeHtml(game.category)}</span>
@@ -232,7 +224,7 @@
                     <p class="game-card__desc">${escapeHtml(game.description)}</p>
                     <div class="game-card__foot">
                         <span class="game-card__best">${escapeHtml(game.stat?.label || 'Best')} <strong>${escapeHtml(bestText(game))}</strong></span>
-                        <a class="game-card__play" href="${escapeHtml(game.url)}" aria-label="Open the ${escapeHtml(game.title)} overview">View game ${icons.arrow}</a>
+                        <a class="game-card__play" href="${escapeHtml(game.url)}" aria-label="View game: ${escapeHtml(game.title)}">View game ${icons.arrow}</a>
                     </div>
                 </div>
             </article>`;
@@ -251,7 +243,7 @@
             </div>
             <div class="game-row__action">
                 <a class="btn btn--small btn--ghost" href="${escapeHtml(game.url)}" aria-label="Open the ${escapeHtml(game.title)} overview">Overview</a>
-                <a class="btn btn--small btn--primary" href="${escapeHtml(game.playUrl)}" data-play="${escapeHtml(game.id)}" aria-label="Play ${escapeHtml(game.title)}">Play ${icons.play}</a>
+                <a class="btn btn--small btn--primary" href="${escapeHtml(game.playUrl)}" aria-label="Play ${escapeHtml(game.title)}">Play ${icons.play}</a>
             </div>
         </article>`;
 
@@ -404,12 +396,6 @@
 
         if (menu() && !menu().hidden && !target.closest('#mobileMenu') && !target.closest('.site-header__inner')) {
             closeMenu();
-            return;
-        }
-
-        const playLink = target.closest('[data-play]');
-        if (playLink) {
-            recordPlay(playLink.getAttribute('data-play'));
         }
     });
 
@@ -456,7 +442,6 @@
         gameById: (id) => gameByIdMap.get(id) || null,
         categoryByName: (name) => categoryByName.get(name) || null,
         categorySlug,
-        recordPlay,
         playCount,
         readPlays,
         bestValue,
@@ -489,9 +474,9 @@
         document.dispatchEvent(new CustomEvent('arcade:ready'));
     };
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init, { once: true });
-    } else {
+    if (document.readyState === 'complete') {
         init();
+    } else {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
     }
 })();

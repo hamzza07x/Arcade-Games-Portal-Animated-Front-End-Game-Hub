@@ -23,7 +23,7 @@ Canonical site: https://arcade-game-hub-coral.vercel.app/
 ## Pages
 
 - [Home](https://arcade-game-hub-coral.vercel.app/): featured games, platform overview, latest updates and FAQ.
-- [Explore Games](https://arcade-game-hub-coral.vercel.app/explore.html): search and filter all five games by category, difficulty and layout.
+- [Explore Games](https://arcade-game-hub-coral.vercel.app/explore.html): search and filter all five games by category and difficulty, with sorting and grid or list views.
 - [Categories](https://arcade-game-hub-coral.vercel.app/categories.html): the five genre shelves.
 - [Recent Development Updates](https://arcade-game-hub-coral.vercel.app/updates.html): completed work only, newest first, five latest entries.
 - [About](https://arcade-game-hub-coral.vercel.app/about.html): the platform, developer Muhammad Hamza, verified skills, experience and selected projects.

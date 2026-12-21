@@ -109,7 +109,7 @@
                 <div class="gs-atmosphere" aria-hidden="true"></div>
 
                 <header class="gs-top">
-                    <a class="gs-brand" href="../../index.html" aria-label="Arcade Games Portal — home">
+                    <a class="gs-brand" href="../../index.html" aria-label="${escapeHtml(settings.title)} — ${escapeHtml(settings.kicker)}. Back to Arcade Games Portal home">
                         <img class="gs-brand__mark" src="../../assets/brand/logo-mark.svg" alt="" width="38" height="38">
                         <span class="gs-brand__text">
                             <strong>${escapeHtml(settings.title)}</strong>
@@ -350,6 +350,7 @@
         };
 
         const restart = () => {
+            recorded = false;
             begin(true);
         };
 

@@ -122,6 +122,15 @@ body.is-locked {
     overflow: hidden;
 }
 
+body.is-locked::before {
+    content: "";
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    z-index: 90;
+    background: color-mix(in srgb, var(--bg-deep) 58%, transparent);
+    pointer-events: none;
+}
+
 h1, h2, h3, h4, p, figure, dl, dd, dt, ul, ol {
     margin: 0;
 }
@@ -314,6 +323,7 @@ h2 em {
 }
 
 .link-button {
+    position: relative;
     color: var(--brand);
     font-weight: 600;
     text-decoration: underline;
@@ -321,6 +331,13 @@ h2 em {
     text-underline-offset: 3px;
     padding: .2rem .1rem;
     border-radius: 4px;
+}
+
+/* Expand the touch target to about 44px without changing the text layout. */
+.link-button::after {
+    content: "";
+    position: absolute;
+    inset: -8px -8px;
 }
 
 .link-button:hover {
@@ -606,9 +623,23 @@ h2 em {
     right: 0;
     max-height: calc(100dvh - var(--header-h));
     overflow-y: auto;
-    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    overscroll-behavior: contain;
+    background: var(--bg);
     border-bottom: 1px solid var(--line-strong);
     box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mobile-menu {
+        animation: menu-drop var(--fast) both;
+    }
+}
+
+@keyframes menu-drop {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
 }
 
 .mobile-menu__inner {
@@ -1258,6 +1289,12 @@ h2 em {
 .game-row__text h3 {
     margin-top: .25rem;
     font-size: 1.12rem;
+}
+
+.game-row__text h3 a {
+    display: inline-block;
+    padding-block: 4px;
+    margin-block: -4px;
 }
 
 .game-row__text h3 a:hover {
