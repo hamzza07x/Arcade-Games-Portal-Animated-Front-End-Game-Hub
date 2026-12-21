@@ -152,18 +152,20 @@ function makeHorizonTexture() {
     });
 }
 
-function disposeMaterial(material, textures) {
+function trackMaterialResources(material, materialSet, textures) {
     if (!material) return;
+    materialSet.add(material);
     ['map', 'emissiveMap', 'alphaMap', 'bumpMap', 'normalMap'].forEach((key) => {
-        if (material[key] && material[key].isTexture) textures.add(material[key]);
+        if (material[key]?.isTexture) textures.add(material[key]);
     });
-    material.dispose();
 }
 
-export function createWorld(canvas, options = {}) {
+export async function createWorld(canvas, options = {}) {
     const reducedMotion = Boolean(options.reducedMotion);
     const isMobile = Boolean(options.mobile);
-    const clockStart = performance.now();
+    const signal = options.signal;
+    const onProgress = options.onProgress;
+    let clockStart = performance.now();
     const textures = new Set();
     const geometrySet = new Set();
     const materialSet = new Set();
@@ -189,6 +191,37 @@ export function createWorld(canvas, options = {}) {
     renderer.toneMappingExposure = 1.14;
     renderer.shadowMap.enabled = false;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.45 : 2));
+
+    let disposed = false;
+    const disposeResources = () => {
+        if (disposed) return;
+        disposed = true;
+        scene.traverse((object) => {
+            if (object.geometry) geometrySet.add(object.geometry);
+            if (Array.isArray(object.material)) {
+                object.material.forEach((material) => trackMaterialResources(material, materialSet, textures));
+            } else if (object.material) {
+                trackMaterialResources(object.material, materialSet, textures);
+            }
+        });
+        geometrySet.forEach((geometry) => geometry.dispose());
+        textures.forEach((texture) => texture.dispose());
+        materialSet.forEach((material) => material.dispose());
+        renderer.dispose();
+    };
+    const yieldBuild = async (status) => {
+        if (typeof onProgress === 'function') onProgress(status);
+        await new Promise((resolve) => window.setTimeout(resolve, 0));
+        if (signal?.aborted) {
+            disposeResources();
+            const error = new Error('World setup was cancelled.');
+            error.name = 'AbortError';
+            throw error;
+        }
+    };
+
+    try {
+        await yieldBuild('Opening the night circuit…');
 
     const glowTexture = makeGlowTexture();
     const shadowTexture = makeShadowTexture();
@@ -308,6 +341,8 @@ export function createWorld(canvas, options = {}) {
     horizon.scale.set(360, 160, 1);
     scene.add(horizon);
 
+    await yieldBuild('Painting the horizon…');
+
     /* ---------------------------------------------------------------------
        Lights
        --------------------------------------------------------------------- */
@@ -394,6 +429,8 @@ export function createWorld(canvas, options = {}) {
             });
         }
     }
+
+    await yieldBuild('Marking the road…');
 
     /* ---------------------------------------------------------------------
        City
@@ -533,6 +570,8 @@ export function createWorld(canvas, options = {}) {
     });
     if (rocks.instanceColor) rocks.instanceColor.needsUpdate = true;
 
+    await yieldBuild('Raising the city…');
+
     /* ---------------------------------------------------------------------
        Streetlights
        --------------------------------------------------------------------- */
@@ -582,6 +621,8 @@ export function createWorld(canvas, options = {}) {
         };
     });
 
+    await yieldBuild('Switching on the streetlights…');
+
     /* ---------------------------------------------------------------------
        Neon signs
        --------------------------------------------------------------------- */
@@ -614,6 +655,8 @@ export function createWorld(canvas, options = {}) {
         scene.add(group);
         return group;
     });
+
+    await yieldBuild('Finishing the neon signs…');
 
     /* ---------------------------------------------------------------------
        Hover-bike
@@ -756,6 +799,8 @@ export function createWorld(canvas, options = {}) {
 
     const flames = ship.children.filter((child) => child.userData.baseZ !== undefined);
 
+    await yieldBuild('Preparing the hover-cycle…');
+
     /* ---------------------------------------------------------------------
        Particles
        --------------------------------------------------------------------- */
@@ -818,6 +863,8 @@ export function createWorld(canvas, options = {}) {
         z: rand(-210, 20),
         length: rand(3, 12)
     }));
+
+    await yieldBuild('Loading the race effects…');
 
     /* ---------------------------------------------------------------------
        Barrier pool
@@ -883,6 +930,8 @@ export function createWorld(canvas, options = {}) {
         });
     }
 
+    await yieldBuild('Building the traffic barriers…');
+
     /* ---------------------------------------------------------------------
        Orb pool
        --------------------------------------------------------------------- */
@@ -932,6 +981,8 @@ export function createWorld(canvas, options = {}) {
         if (orbCore.setColorAt) orbCore.setColorAt(index, tempColor);
     }
     if (orbCore.instanceColor) orbCore.instanceColor.needsUpdate = true;
+
+    await yieldBuild('Placing the energy orbs…');
 
     /* ---------------------------------------------------------------------
        Runtime state
@@ -1351,6 +1402,8 @@ export function createWorld(canvas, options = {}) {
         horizonMaterial.opacity = .28 + Math.sin(time * .4) * .05;
     };
 
+    const prepare = () => renderer.compileAsync(scene, camera);
+
     const render = () => {
         renderer.render(scene, camera);
     };
@@ -1368,34 +1421,20 @@ export function createWorld(canvas, options = {}) {
         resize();
     };
 
-    const dispose = () => {
-        scene.traverse((object) => {
-            if (object.geometry) geometrySet.add(object.geometry);
-            if (object.material) {
-                if (Array.isArray(object.material)) {
-                    object.material.forEach((material) => disposeMaterial(material, textures));
-                } else {
-                    disposeMaterial(object.material, textures);
-                }
-            }
-        });
-        geometrySet.forEach((geometry) => geometry.dispose());
-        textures.forEach((texture) => texture.dispose());
-        materialSet.forEach((material) => material.dispose());
-        renderer.dispose();
-    };
-
+    await yieldBuild('Starting the engine…');
     resize();
+    clockStart = performance.now();
 
     return {
         scene,
         camera,
         renderer,
         advance,
+        prepare,
         render,
         resize,
         setPixelRatio,
-        dispose,
+        dispose: disposeResources,
         addShake,
         pickupBurst,
         hitBurst,
@@ -1412,4 +1451,8 @@ export function createWorld(canvas, options = {}) {
         spawnZ: SPAWN_Z,
         getTime: () => (performance.now() - clockStart) / 1000
     };
+    } catch (error) {
+        disposeResources();
+        throw error;
+    }
 }

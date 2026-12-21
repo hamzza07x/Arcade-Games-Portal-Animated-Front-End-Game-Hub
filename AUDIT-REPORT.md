@@ -12,7 +12,7 @@
 
 The current product preserves all five games and has a substantially improved platform shell: real page routes, distinct game artwork and color accents, dark/light themes, keyboard/touch UI, local bests, explicit security headers, self-hosted fonts, responsive layouts, and crawlable fallback summaries. The old Favorites/Recently Played features and their routes were removed while run counts and personal bests remain.
 
-The transformation is not a full WCAG certification or a proof of security. Lab audits show strong accessibility/best-practice/SEO category scores and zero layout shift on the measured routes, but **mobile gameplay initialization remains the primary engineering concern**. On the live Vercel site, a mobile Lighthouse run of Neon Rush gameplay measured 2.41 s TBT despite 2.0 s LCP. Home measured 2.6 s LCP, just above the 2.5 s “good” threshold. Core site content is still mostly rendered by JavaScript, and not every requested game state, device orientation, zoom level, or screen-reader flow received end-to-end testing.
+The transformation is not a full WCAG certification or a proof of security. Lab audits show strong accessibility/best-practice/SEO category scores and near-zero layout shift on the measured routes, but **mobile gameplay initialization remains the primary engineering concern**. Neon Rush world construction now yields between visible loading stages and supports cancellation/disposal. A constrained local mobile Lighthouse retest measured 1.60 s TBT and 6.4 s LCP (baseline: 5.97 s and 9.6 s); a 1.2 s long task remains, so this is a measured improvement, not a resolution or a physical-device result. The earlier live Vercel run measured 2.41 s TBT and 2.0 s LCP. Home measured 2.6 s LCP, just above the 2.5 s “good” threshold. Core site content is still mostly rendered by JavaScript, and not every requested game state, device orientation, zoom level, or screen-reader flow received end-to-end testing.
 
 **Final verdict: PASS WITH LIMITATIONS.** No release-blocking defect was found in the executed checks; documented performance, accessibility-verification, and client-rendering gaps remain.
 
@@ -69,11 +69,11 @@ Each item includes severity, evidence, impact, correction and verification, as r
    - **Fix:** For stronger progressive enhancement, author key headings, descriptions and primary links in initial HTML, then hydrate interactive portions; alternatively add a no-build prerender step only if architecture constraints change.
    - **Verification:** Source inspection confirms noscript routes/links and Playwright confirms JS-rendered content. No crawler without JS was independently tested.
 
-5. **[High — remaining] Synchronous 3D world construction blocks the main thread under constrained mobile CPU.**
-   - **Evidence:** Live Lighthouse mobile run of `/Games/neon-rush/game.html`: Performance 66, LCP 2.0 s, TBT 2,410 ms, CLS 0; local 4× CPU/software-WebGL run measured a ~5.3 s `world.js` task. Local Cyber Maze gameplay scored 50 with TBT 470 ms under the same test profile.
-   - **Impact:** Slow first interaction and delayed play readiness on slower phones, even though the canvas and game flow work after initialization.
-   - **Fix:** Profile startup, split world construction into bounded/yielding chunks or a staged loading sequence, and consider a lower-cost startup scene on constrained devices without changing game mechanics.
-   - **Verification:** Live/local Lighthouse values above; basic gameplay smoke passes. No representative physical-phone frame-rate or thermal test was run.
+5. **[High — partially addressed] Mobile 3D world construction still blocks the main thread.**
+   - **Evidence:** The earlier live Lighthouse mobile run of `/Games/neon-rush/game.html` measured Performance 66, LCP 2.0 s and TBT 2,410 ms; the local baseline measured Performance 30, LCP 9.6 s and TBT 5,970 ms. After staged initialization, the constrained local retest measured Performance 40, LCP 6.4 s and TBT 1,600 ms, with a recorded 1,199 ms long task. Cyber Maze’s local follow-up measured Performance 48 and TBT 560 ms; its baseline was 40 and 1,060 ms. These are throttled lab measurements, not physical-device results.
+   - **Impact:** Neon Rush startup is materially less blocking in this test but remains slow; a long main-thread task and delayed play readiness remain. Cyber Maze remains a separate startup concern.
+   - **Fix:** Neon Rush world construction now reports staged progress, yields between major sections, observes an `AbortSignal`, and disposes allocated resources on cancellation or setup failure. Further reduce the remaining boot/compile long tasks; profile and address Cyber Maze separately without changing game mechanics.
+   - **Verification:** Final constrained local Lighthouse retest values above; five-game start/play/pause/resume smoke passes with zero console errors. A Playwright navigation-away check during Neon Rush setup passed with no uncaught page errors. No representative physical-phone frame-rate or thermal test was run.
 
 6. **[Medium — remaining] Home LCP is marginally over the Core Web Vitals good threshold in the live lab run.**
    - **Evidence:** Live Lighthouse mobile Home: LCP 2.6 s, FCP 1.6 s, TBT 110 ms, CLS 0; Home performance score 93.
@@ -145,9 +145,12 @@ All local Lighthouse numbers use a local Python `http.server` with no compressio
 | Neon Rush landing — local baseline | 66 | 100 / 100 / 100 | 1.6 s | 3.3 s | 1,420 ms | 0.019 | — |
 | Neon Rush landing — local mobile after | 92 | 100 / 100 / 100 | 1.4 s | 3.1 s | 140 ms | 0.008 | 343 KiB local total |
 | Neon Rush landing — local desktop | 87 (87–93 across runs) | 100 / 100 / 100 | 0.3 s | 0.7 s | 310 ms in first run | 0.007 | 351 KiB local total |
-| Cyber Maze gameplay — local mobile | 50 | 100 / 100 / 100 | 5.8 s | 6.7 s | 470 ms | 0 | 956 KiB local total |
-| Neon Rush gameplay — local mobile | 31 | 100 / 100 / 100 | 3.6 s | 9.1 s | 5,350 ms | 0 | 1,017 KiB local total |
-| Neon Rush gameplay — live Vercel mobile | 66 | 100 / 100 / 100 | 1.2 s | 2.0 s | 2,410 ms | 0 | 367 KiB |
+| Cyber Maze gameplay — local mobile earlier run | 50 | 100 / 100 / 100 | 5.8 s | 6.7 s | 470 ms | 0 | 956 KiB local total |
+| Cyber Maze gameplay — local mobile follow-up | 48 | — | 5.9 s | 6.8 s | 560 ms | 0 | 956 KiB local total |
+| Neon Rush gameplay — local mobile earlier baseline | 31 | 100 / 100 / 100 | 3.6 s | 9.1 s | 5,350 ms | 0 | 1,017 KiB local total |
+| Neon Rush gameplay — local mobile constrained baseline retest | 30 | — | — | 9.6 s | 5,970 ms | — | — |
+| Neon Rush gameplay — local mobile after staged initialization | 40 | — | 3.6 s | 6.4 s | 1,600 ms | 0.001 | 1,020 KiB local total |
+| Neon Rush gameplay — live Vercel mobile (earlier run) | 66 | 100 / 100 / 100 | 1.2 s | 2.0 s | 2,410 ms | 0 | 367 KiB |
 
 A retry during unrelated high host CPU load produced 62 for Categories and 59 for Home with multi-second “Unattributable” tasks; clean retry values are shown above. Desktop Neon Rush landing also varied between runs. Lab LCP and TBT are not INP or CrUX field measurements. INP and gameplay frame rate were not measured.
 
@@ -157,11 +160,12 @@ A retry during unrelated high host CPU load produced 62 for Categories and 59 fo
 - Removed `thumbnail-art.js` and replaced inline card illustration with optimized WebP gameplay images. Social image is progressive JPEG (~105 KiB) instead of the prior ~515 KiB PNG.
 - Script execution is deferred except the pre-paint theme init. Site/page renderer timing now waits for DOMContentLoaded; this reduced observed Updates CLS from 0.874 to 0.
 - Three.js is only referenced from gameplay pages. Per-game renderers cap pixel ratio, pause/resume is present, and `pagehide` handlers dispose renderer/geometry/material/texture resources. Neon Rush handles document visibility in `game.js` and disposal in `world.js`.
+- Neon Rush setup yields between major world sections, updates the loading status, accepts an abort signal on page exit, and disposes resources if construction throws or is cancelled. Shader preparation and initial scene work still produce long tasks in the constrained lab trace.
 - Game geometry/material pooling/reuse is present in shared/per-game world code. This audit reviewed lifecycle/disposal call sites; it did not profile GPU draw calls or memory after long sessions.
 
 ### Remaining performance work
 
-- Chunk or stage synchronous world construction, prioritizing Neon Rush and Cyber Maze on constrained mobile CPUs.
+- Further reduce Neon Rush’s remaining main-thread startup/shader tasks and profile Cyber Maze separately on constrained mobile CPUs; staged Neon Rush setup lowered the measured local TBT but did not remove long tasks.
 - Measure actual INP, FPS, GPU memory and repeat sessions on representative physical devices.
 - Consider responsive image variants for large game art if repeat production traces show meaningful transfer savings; current thumbnails are already compact WebP.
 - Local Python server results lack gzip/Brotli and production caching; use Vercel runs for transfer assessment.
@@ -178,7 +182,7 @@ A retry during unrelated high host CPU load produced 62 for Categories and 59 fo
 
 ### Remaining limitations
 
-- A score of 100 is not WCAG certification. Contrast ratios were not comprehensively measured against every light/dark state, and no screen reader was used.
+- A score of 100 is not WCAG certification. A focused token spot-check found and corrected the light-theme `--faint` text color from `#6b7b8c` to `#556575` (5.18:1 against `#f3eee4`); contrast was not comprehensively measured against every surface/state, and no screen reader was used.
 - 360 px HUD metadata remains intentionally compact (roughly 9.6–10 px in shared game HUD labels) to fit multiple stats. This is a legibility concern, not itself a WCAG minimum-font violation; larger text would need a responsive layout decision rather than just a blanket font-size change.
 - Keyboard gameplay was smoke-tested at a basic level, but each game’s complete control mapping, focus behavior during end states, touch-control gestures and screen-reader discoverability were not tested exhaustively.
 - Automated responsive coverage did not include every width, browser zoom factor or orientation listed in the request.
@@ -272,11 +276,19 @@ A directory-listing screenshot showed that folder-style overview URLs could expo
 
 **Follow-up verification:** all five overview and five gameplay documents returned HTTP 200 on a local static server; all 19 JavaScript files passed `node --check`; all ten registry overview/Play paths resolve to files. The browser-based crawl checked 21 pages, 54 unique internal URLs and 10 sitemap routes: 0 broken internal links, 0 page errors, and all 10 sitemap routes returned HTTP 200 locally. No commit or push has been made.
 
+### Neon Rush startup follow-up (Dec 21, 2026)
+
+`Games/neon-rush/world.js` now yields to the browser between major world-building sections and reports progress text. Construction listens for an `AbortSignal` and disposes allocated geometry, materials, textures and the renderer when cancelled or when setup throws. `Games/neon-rush/game.js` aborts setup on `pagehide`, prepares the start scene and shows errors through the existing boot UI. Game mechanics and routes were not changed.
+
+**Measured local follow-up:** under the same constrained mobile Lighthouse setup, the baseline retest measured Performance 30, LCP 9.6 s and TBT 5,970 ms. After the change, one final run measured Performance 40, LCP 6.4 s, TBT 1,600 ms and CLS 0.001. The retest still recorded a 1,199 ms Neon Rush JavaScript long task; these local results are not production-field or physical-device measurements. Cyber Maze’s separate local follow-up measured Performance 48, LCP 6.8 s and TBT 560 ms, but its results should not be attributed to the Neon Rush source change.
+
+**Regression checks:** all 18 non-vendor project JavaScript files passed `node --check`; static audit reported 0 problems across 16 HTML documents; the five-game start/play/pause/resume smoke passed with zero console errors. A Playwright navigation-away check during Neon Rush setup passed with no uncaught page errors. The work remains uncommitted and unpushed.
+
 ## 12. Remaining issues and final verdict
 
 ### Prioritized follow-up
 
-1. **High:** Reduce mobile 3D initialization long tasks; profile and stage Neon Rush/Cyber Maze world creation, then remeasure live mobile TBT and user interaction latency.
+1. **High:** Further reduce Neon Rush’s remaining mobile startup long tasks and profile Cyber Maze separately; then remeasure on live mobile and representative physical devices.
 2. **Medium:** Bring live Home LCP below 2.5 s reliably using repeat production traces/field data, not one Lighthouse run.
 3. **Medium:** Put primary route headings, summaries and links in initial HTML so the no-JavaScript/crawler experience contains more than a synopsis.
 4. **Medium:** Complete manual WCAG 2.2 AA contrast, keyboard, screen-reader, zoom and orientation review; do not infer conformance from Lighthouse 100.
@@ -288,4 +300,4 @@ A directory-listing screenshot showed that folder-style overview URLs could expo
 
 **Evidence:** 168/168 interaction tests, 199/199 responsive checks, five gameplay smoke tests, 16-page static audit with zero reported problems, 18 project JS syntax checks, 54 internal URLs with zero broken links, all 10 sitemap URLs returning HTTP 200, production 404 behavior, production security headers, and Lighthouse accessibility/best-practices/SEO scores of 100 on the audited routes.
 
-**Why not PASS:** gameplay startup still exceeds a reasonable mobile blocking budget; live Home LCP is 2.6 s in the measured lab run; complete mobile-game state coverage, physical-device performance, manual assistive-technology testing and strict WCAG AA contrast verification remain outstanding. Automated results are evidence of tested behaviors, not a guarantee of security, accessibility conformance, field performance or search ranking.
+**Why not PASS:** the Neon Rush follow-up still measured 1.60 s mobile TBT and a 1.2 s long task; live Home LCP is 2.6 s in the measured lab run. Complete mobile-game state coverage, physical-device performance, manual assistive-technology testing and strict WCAG AA contrast verification also remain outstanding. Automated results are evidence of tested behaviors, not a guarantee of security, accessibility conformance, field performance or search ranking.

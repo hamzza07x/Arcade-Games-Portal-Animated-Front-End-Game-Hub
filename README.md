@@ -1,6 +1,6 @@
 # Arcade Games Portal
 
-A hand-built, zero-build browser arcade with **five original 3D games**, one shared liquid-glass design system, and local-only progress. No accounts, no ads, no installs. Every game has a real landing page, a full-screen gameplay page, and a three-level (or three-sector) run you can finish in one sitting.
+A hand-built, zero-build browser arcade with **five original 3D games**, game-specific worlds and artwork, and local-only progress. No accounts, no ads, no installs. Every game has a real landing page, a full-screen gameplay page, and a three-level (or three-sector) run you can finish in one sitting.
 
 The site is plain HTML, CSS and JavaScript. Every route is a real static file, so direct URLs, refresh, Back and Forward all work, and the repository deploys as-is to any static host, including GitHub Pages.
 

@@ -171,6 +171,7 @@ let hudNeedsUpdate = true;
 let lastFrame = 0;
 let loopRunning = false;
 let frameRequest = 0;
+let worldBuildController = null;
 let bannerTimer = 0;
 let eventTimer = 0;
 let hitFlashTimer = 0;
@@ -1114,13 +1115,17 @@ const loop = (now) => {
 
 const showBootError = (error) => {
     console.error('Neon Rush could not start.', error);
+    if (world) {
+        world.dispose();
+        world = null;
+    }
     setState('error');
     if (dom.bootStatus) dom.bootStatus.textContent = '3D could not start in this browser';
     if (dom.bootBack) dom.bootBack.hidden = false;
     if (dom.startScreen) closeScreen(dom.startScreen);
 };
 
-const init = () => {
+const init = async () => {
     updateMuteUi();
     refreshHud();
     dom.shareFallback.hidden = true;
@@ -1128,11 +1133,22 @@ const init = () => {
     closeScreen(dom.pauseScreen);
     closeScreen(dom.endScreen);
 
+    let buildController = null;
+
     try {
+        const mobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
+        buildController = new AbortController();
+        worldBuildController = buildController;
         audio = createAudio();
         audio.setMuted(muted);
-        const mobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
-        world = createWorld(dom.canvas, { reducedMotion, mobile });
+        world = await createWorld(dom.canvas, {
+            reducedMotion,
+            mobile,
+            signal: buildController.signal,
+            onProgress: (status) => {
+                if (dom.bootStatus) dom.bootStatus.textContent = status;
+            }
+        });
         world.resize();
         world.advance(.016, {
             state: 'attract',
@@ -1142,6 +1158,20 @@ const init = () => {
             throttle: 0,
             invulnerable: false
         });
+        if (dom.bootStatus) dom.bootStatus.textContent = 'Compiling the night circuit…';
+        await new Promise((resolve) => window.setTimeout(resolve, 0));
+        if (buildController.signal.aborted) {
+            world?.dispose();
+            world = null;
+            return;
+        }
+        await world.prepare();
+        if (buildController.signal.aborted) {
+            world?.dispose();
+            world = null;
+            return;
+        }
+        worldBuildController = null;
         world.render();
         setState('attract');
         window.setTimeout(() => {
@@ -1152,7 +1182,8 @@ const init = () => {
         }, 260);
         startLoop();
     } catch (error) {
-        showBootError(error);
+        if (worldBuildController === buildController) worldBuildController = null;
+        if (!buildController?.signal.aborted && error?.name !== 'AbortError') showBootError(error);
     }
 };
 
@@ -1200,7 +1231,10 @@ const bindEvents = () => {
     });
     window.addEventListener('pagehide', (event) => {
         stopLoop();
-        if (!event.persisted && world) {
+        if (event.persisted) return;
+        worldBuildController?.abort();
+        worldBuildController = null;
+        if (world) {
             world.dispose();
             world = null;
         }

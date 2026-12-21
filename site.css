@@ -1,6 +1,6 @@
 /* ==========================================================================
    Arcade Games Portal — platform design system
-   Liquid-glass surfaces, restrained gradients, dark and light palettes.
+   Game-first surfaces, restrained gradients, dark and light palettes.
    Self-hosted fonts. Shared by Home, Explore Games, Categories, Updates,
    About and the 404 page.
    ========================================================================== */
@@ -75,7 +75,7 @@
     --text: #142230;
     --text-soft: #34485c;
     --muted: #536579;
-    --faint: #6b7b8c;
+    --faint: #556575;
     --line: rgba(20, 34, 48, .11);
     --line-strong: rgba(20, 34, 48, .2);
     --brand: #0b7a5c;

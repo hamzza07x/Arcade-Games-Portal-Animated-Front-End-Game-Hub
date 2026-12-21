@@ -9,6 +9,13 @@ window.ARCADE_UPDATE_CATEGORIES = ['UI', 'Performance', 'Security', 'Games', 'Fe
 
 window.ARCADE_UPDATES = [
     {
+        date: '2026-12-21',
+        title: 'Neon Rush starts with staged world loading',
+        category: 'Performance',
+        description: 'Neon Rush now builds its scene in yielding stages with visible progress, cancels cleanly on page exit and disposes resources on setup failure. In a constrained local Lighthouse retest, TBT measured 1,600 ms versus 5,970 ms before; startup is still a performance limitation, and no physical-device claim is made.',
+        games: ['neon-rush']
+    },
+    {
         date: '2026-12-18',
         title: 'Platform-wide security hardening',
         category: 'Security',
@@ -17,9 +24,9 @@ window.ARCADE_UPDATES = [
     },
     {
         date: '2026-12-18',
-        title: 'New navigation and a rebuilt liquid-glass interface',
+        title: 'Clearer navigation and a game-first visual system',
         category: 'UI',
-        description: 'Home, Explore Games, Categories, Updates and About now share a simplified five-link navigation with an accessible mobile menu and a proper 404 page. The redesign adds a dark and light liquid-glass system that follows the system theme on first visit, remembers your choice and keeps contrast consistent across pages, game overviews and gameplay.',
+        description: 'Home, Explore Games, Categories, Updates and About now share a five-link navigation with an accessible mobile menu and a proper 404 page. The dark and light themes follow the system preference on first visit, remember the visitor’s choice, and stay consistent across platform pages, game overviews and gameplay.',
         games: []
     },
     {
@@ -36,11 +43,4 @@ window.ARCADE_UPDATES = [
         description: 'Replaced the inline SVG card art with compressed WebP gameplay thumbnails that declare their dimensions and lazy-load below the fold. Bricolage Grotesque and Inter are now self-hosted, page scripts are deferred, expensive blur and shadow effects were trimmed, and Three.js still loads only on gameplay pages.',
         games: []
     },
-    {
-        date: '2026-12-18',
-        title: 'FAQ, a fuller About page and richer search metadata',
-        category: 'Features',
-        description: 'Home now answers common questions about the arcade, About documents the developer\u2019s verified background, skills and selected projects, and Explore and Categories are URL-driven. Added sitemap.xml, robots.txt, llms.txt, a web app manifest and structured data for the website, games, breadcrumbs, FAQ and person.',
-        games: []
-    }
 ];
