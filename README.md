@@ -218,6 +218,8 @@ Games/
 
 ## Verification notes
 
+See [`AUDIT-REPORT.md`](AUDIT-REPORT.md) for the detailed security, performance, accessibility, SEO/AEO, responsive, visual and gameplay audit, measured Lighthouse results, test evidence and remaining limitations.
+
 The overhaul was checked in headless Chrome with local Playwright scripts at 360, 390, 430, 768, 1024 and 1440 px in both themes: 199 responsive checks (console/network errors, horizontal overflow, clipped controls, canvas fit, mobile menu), 168 interaction checks (theme boot and persistence, focus-trapped menu, URL-driven Explore/Categories/Updates, storage validation, personal bests and play counts, 404 routes) and gameplay smoke tests for all five games (boot, start, play, pause and resume). Internal link crawling reported no broken links, and a static audit of all 16 HTML files found no missing titles, descriptions, canonicals, Open Graph tags or JSON-LD problems.
 
 Local Lighthouse runs (Python `http.server`, no compression, simulated mobile throttling) improved the Home page from 78 to 91 performance (CLS 0.152 → 0, TBT 120 → 60 ms) and the Neon Rush landing page from 66 to 92 (TBT 1,420 → 140 ms), with Accessibility, Best Practices and SEO at 100 on every audited route. Clean runs: Home 91, Explore 92, Categories 94, Updates 94 (CLS 0.874 → 0 after render timing was fixed), About 93, Neon Rush landing 92. Home desktop scored 100. Scores in repeat runs fluctuated when the test machine was under heavy external CPU load (unattributable multi-second long tasks), so judge the pages by their own bootup times, which stayed at 0.1–0.3 s.
