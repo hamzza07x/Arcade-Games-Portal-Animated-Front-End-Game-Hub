@@ -1,0 +1,122 @@
+[
+  {
+    "name": "after-home-mobile",
+    "form": "mobile",
+    "path": "/",
+    "scores": {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "fcp": "1.8 s",
+    "lcp": "3.3 s",
+    "tbt": "30 ms",
+    "cls": "0",
+    "si": "1.8 s",
+    "bytes": "Total size was 395 KiB",
+    "lcpElement": "<p class=\"hero__lead\">",
+    "failed": [],
+    "seconds": 21
+  },
+  {
+    "name": "after-home-desktop",
+    "form": "desktop",
+    "path": "/",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "fcp": "0.4 s",
+    "lcp": "0.7 s",
+    "tbt": "110 ms",
+    "cls": "0",
+    "si": "0.8 s",
+    "bytes": "Total size was 395 KiB",
+    "lcpElement": "<img src=\"assets/games/neon-rush/thumb.webp\" alt=\"Neon Rush gameplay: a hover-cycle riding a neon-lit highway between dark c…\" width=\"800\" height=\"500\" fetchpriority=\"high\" decoding=\"async\">",
+    "failed": [],
+    "seconds": 19
+  },
+  {
+    "name": "after-explore-mobile",
+    "form": "mobile",
+    "path": "/explore.html",
+    "scores": {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "fcp": "1.9 s",
+    "lcp": "3.2 s",
+    "tbt": "70 ms",
+    "cls": "0",
+    "si": "1.9 s",
+    "bytes": "Total size was 391 KiB",
+    "lcpElement": "<p class=\"page-head__lead\">",
+    "failed": [],
+    "seconds": 17
+  },
+  {
+    "name": "after-neon-landing-mobile",
+    "form": "mobile",
+    "path": "/Games/neon-rush/",
+    "scores": {
+      "performance": 64,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "fcp": "1.2 s",
+    "lcp": "3.2 s",
+    "tbt": "2,710 ms",
+    "cls": "0.008",
+    "si": "2.3 s",
+    "bytes": "Total size was 356 KiB",
+    "lcpElement": "<h1 class=\"lp-title\" id=\"lpTitle\">",
+    "failed": [],
+    "seconds": 18
+  },
+  {
+    "name": "after-cyber-game-mobile",
+    "form": "mobile",
+    "path": "/Games/cyber-maze/game.html",
+    "scores": {
+      "performance": 39,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "fcp": "6.6 s",
+    "lcp": "7.4 s",
+    "tbt": "930 ms",
+    "cls": "0",
+    "si": "6.6 s",
+    "bytes": "Total size was 962 KiB",
+    "lcpElement": "<h1 class=\"gs-title\" id=\"gsStartTitle\">",
+    "failed": [],
+    "seconds": 23
+  },
+  {
+    "name": "after-neon-game-mobile",
+    "form": "mobile",
+    "path": "/Games/neon-rush/game.html",
+    "scores": {
+      "performance": 35,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "fcp": "3.6 s",
+    "lcp": "6.5 s",
+    "tbt": "4,620 ms",
+    "cls": "0.002",
+    "si": "6.0 s",
+    "bytes": "Total size was 1,021 KiB",
+    "lcpElement": "<span>",
+    "failed": [],
+    "seconds": 25
+  }
+]

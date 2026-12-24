@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#070b12">
     <title>Explore Games — All Five 3D Browser Games | Arcade Games Portal</title>
@@ -70,16 +70,29 @@
 </head>
 <body data-page="explore">
     <a class="skip-link" href="#main">Skip to content</a>
-    <div id="siteHeader"></div>
+    <div id="siteHeader">
+        <nav class="static-primary-nav" aria-label="Primary">
+            <a href="index.html">Home</a><a href="explore.html" aria-current="page">Explore Games</a><a href="categories.html">Categories</a><a href="updates.html">Updates</a><a href="about.html">About</a>
+        </nav>
+    </div>
     <main class="page" id="main" tabindex="-1">
-        <div id="pageContent"></div>
-        <noscript>
-            <div class="shell empty-state">
-                <h1>Explore Games</h1>
-                <p>Enable JavaScript to search and filter the collection, or open a game overview directly:</p>
-                <p><a href="Games/neon-rush/index.html">Neon Rush</a> · <a href="Games/skybound/index.html">Skybound</a> · <a href="Games/cyber-maze/index.html">Cyber Maze</a> · <a href="Games/asteroid-escape/index.html">Asteroid Escape</a> · <a href="Games/gravity-shift/index.html">Gravity Shift</a></p>
-            </div>
-        </noscript>
+        <div id="pageContent">
+            <section class="page-head shell" aria-labelledby="pageTitle">
+                <div class="page-head__copy">
+                    <p class="eyebrow">Explore Games</p>
+                    <h1 id="pageTitle">Find your next <em>world.</em></h1>
+                    <p class="page-head__lead">Search and filter all five original 3D games. Every card opens a full overview with the goal, controls, tips and your local best before you play.</p>
+                </div>
+            </section>
+            <nav class="shell static-entry-links" aria-label="Game overviews">
+                <a href="Games/neon-rush/index.html">Neon Rush</a>
+                <a href="Games/skybound/index.html">Skybound</a>
+                <a href="Games/cyber-maze/index.html">Cyber Maze</a>
+                <a href="Games/asteroid-escape/index.html">Asteroid Escape</a>
+                <a href="Games/gravity-shift/index.html">Gravity Shift</a>
+            </nav>
+        </div>
+        <noscript><p class="shell">Search, filtering and sorting need JavaScript; open any game overview from the links above.</p></noscript>
     </main>
     <div id="siteFooter"></div>
     <script src="games.js" defer></script>

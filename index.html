@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#070b12">
     <title>Arcade Games Portal — Five Free 3D Browser Games</title>
@@ -116,16 +116,47 @@
 </head>
 <body data-page="home">
     <a class="skip-link" href="#main">Skip to content</a>
-    <div id="siteHeader"></div>
+    <div id="siteHeader">
+        <nav class="static-primary-nav" aria-label="Primary">
+            <a href="index.html" aria-current="page">Home</a><a href="explore.html">Explore Games</a><a href="categories.html">Categories</a><a href="updates.html">Updates</a><a href="about.html">About</a>
+        </nav>
+    </div>
     <main class="page" id="main" tabindex="-1">
-        <div id="pageContent"></div>
-        <noscript>
-            <div class="shell empty-state">
-                <h1>Arcade Games Portal</h1>
-                <p>Five original 3D browser games: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. Enable JavaScript to play, or open a game overview directly:</p>
-                <p><a href="Games/neon-rush/index.html">Neon Rush</a> · <a href="Games/skybound/index.html">Skybound</a> · <a href="Games/cyber-maze/index.html">Cyber Maze</a> · <a href="Games/asteroid-escape/index.html">Asteroid Escape</a> · <a href="Games/gravity-shift/index.html">Gravity Shift</a></p>
-            </div>
-        </noscript>
+        <div id="pageContent">
+            <section class="hero shell" aria-labelledby="heroTitle">
+                <div class="hero__copy">
+                    <p class="eyebrow">Five original 3D browser games</p>
+                    <h1 id="heroTitle">Five 3D worlds.<br><em>One local arcade.</em></h1>
+                    <p class="hero__lead">Arcade Games Portal is a free browser arcade with five original Three.js games: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. Play instantly with a keyboard or touch screen — no downloads, no accounts, and every record stays on your device.</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="explore.html">Explore Games</a>
+                        <a class="btn btn--ghost" href="Games/neon-rush/game.html">Play Neon Rush</a>
+                    </div>
+                    <nav class="static-entry-links" aria-label="Game overviews">
+                        <a href="Games/neon-rush/index.html">Neon Rush</a>
+                        <a href="Games/skybound/index.html">Skybound</a>
+                        <a href="Games/cyber-maze/index.html">Cyber Maze</a>
+                        <a href="Games/asteroid-escape/index.html">Asteroid Escape</a>
+                        <a href="Games/gravity-shift/index.html">Gravity Shift</a>
+                    </nav>
+                </div>
+                <div class="hero__stage" role="group" aria-label="Featured game artwork">
+                    <a class="hero-card hero-card--back" href="Games/skybound/index.html" data-game-accent="skybound" aria-label="Open the Skybound overview: Platformer">
+                        <img src="assets/games/skybound/thumb.webp" alt="Skybound gameplay: a small yellow explorer on a mint-green floating island among clouds, with a glowing portal ahead" width="800" height="500" loading="lazy" decoding="async">
+                        <span class="hero-card__label"><strong>Skybound</strong><small>Platformer</small></span>
+                    </a>
+                    <a class="hero-card hero-card--main" href="Games/neon-rush/index.html" data-game-accent="neon-rush" aria-label="Open the Neon Rush overview: Racing &amp; Running">
+                        <img src="assets/games/neon-rush/thumb.webp" alt="Neon Rush gameplay: a hover-cycle riding a neon-lit highway between dark city towers at night" width="800" height="500" fetchpriority="high" decoding="async">
+                        <span class="hero-card__label"><strong>Neon Rush</strong><small>Racing &amp; Running</small></span>
+                    </a>
+                    <a class="hero-card hero-card--side" href="Games/gravity-shift/index.html" data-game-accent="gravity-shift" aria-label="Open the Gravity Shift overview: Physics &amp; Skill">
+                        <img src="assets/games/gravity-shift/thumb.webp" alt="Gravity Shift gameplay: a glowing golden ball inside a long neon gravity tunnel" width="800" height="500" loading="lazy" decoding="async">
+                        <span class="hero-card__label"><strong>Gravity Shift</strong><small>Physics &amp; Skill</small></span>
+                    </a>
+                </div>
+            </section>
+        </div>
+        <noscript><p class="shell">The featured artwork and run-count ordering need JavaScript; all five overview links remain available above.</p></noscript>
     </main>
     <div id="siteFooter"></div>
     <script src="games.js" defer></script>

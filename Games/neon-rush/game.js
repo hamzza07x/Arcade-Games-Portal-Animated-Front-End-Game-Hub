@@ -232,6 +232,7 @@ const setState = (next) => {
     state = next;
     dom.app.setAttribute('data-state', next);
     dom.pauseButton.disabled = next !== 'playing';
+    dom.startButton.disabled = next !== 'attract';
     openTouchControls(next === 'playing');
 };
 
@@ -465,7 +466,7 @@ const beginLevel = (index, { showIntroBanner = false } = {}) => {
 };
 
 const launchRun = () => {
-    if (!world) return;
+    if (!world || !['attract', 'paused', 'ended'].includes(state)) return;
     if (audio) {
         audio.unlock();
         audio.click();
@@ -1174,12 +1175,10 @@ const init = async () => {
         worldBuildController = null;
         world.render();
         setState('attract');
+        if (dom.boot) dom.boot.classList.add('is-hidden');
         window.setTimeout(() => {
-            dom.boot.classList.add('is-hidden');
-            window.setTimeout(() => {
-                if (state === 'attract') dom.startButton.focus({ preventScroll: true });
-            }, 220);
-        }, 260);
+            if (state === 'attract') dom.startButton.focus({ preventScroll: true });
+        }, 200);
         startLoop();
     } catch (error) {
         if (worldBuildController === buildController) worldBuildController = null;

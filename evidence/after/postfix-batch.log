@@ -1,0 +1,298 @@
+START 2026-12-22T10:04:45.7299844+05:00
+===== qa-interact =====
+PASS system dark first visit ÔåÆ dark
+PASS theme-color dark
+PASS toggle ÔåÆ light
+PASS toggle persists
+PASS toggle aria updated
+PASS reload keeps light on dark OS
+PASS no theme flash: theme before DOMContentLoaded
+PASS system light first visit ÔåÆ light
+PASS theme-color light
+PASS invalid saved theme falls back to OS
+PASS blocked localStorage still renders home ÔÇö errors=0
+PASS menu button visible at 390
+PASS desktop nav hidden at 390
+PASS menu initially hidden
+PASS menu opens
+PASS menu aria-expanded true
+PASS body locked
+PASS main inert when open
+PASS footer inert when open
+PASS focus moved into menu
+PASS menu panel is opaque ÔÇö rgb(7, 11, 18)
+PASS menu scrim dims the page below header ÔÇö {"bg":"rgb(7, 11, 18)","scrim":"color(srgb 0.0156863 0.027451 0.0470588 / 0.58)","scrimPos":"fixed","scrimZ":"90","headerZ":"100"}
+PASS menu fits viewport and all links visible ÔÇö {"x":0,"y":64,"w":390,"h":386.5}
+PASS menu has 5 links ÔÇö 5
+PASS Tab focus stays in menu
+PASS Escape closes menu
+PASS Escape restores focus to menu button
+PASS main inert removed
+PASS mobile menu link navigates to explore
+PASS no console errors in menu flow
+PASS explore shows 5 cards
+PASS search "neon" ÔåÆ 2 cards (Neon Rush + Cyber Maze) ÔÇö Neon Rush|Cyber Maze
+PASS search syncs URL q=neon ÔÇö http://127.0.0.1:4173/explore.html?q=neon
+PASS clear search restores 5
+PASS clear search removes q
+PASS search input cleared
+PASS category Platformer ÔåÆ 1 card
+PASS category in URL ÔÇö http://127.0.0.1:4173/explore.html?category=platformer
+PASS category chip aria-pressed
+PASS difficulty hard ÔåÆ 2 cards
+PASS difficulty in URL
+PASS sort title AÔÇôZ ÔÇö Cyber Maze|Gravity Shift
+PASS sort in URL
+PASS list view class applied
+PASS view in URL
+PASS no matches empty state
+PASS clear filters resets to 5 (grid still list)
+PASS clear filters clears q
+PASS clear filters resets difficulty
+PASS deep link category+difficulty ÔåÆ 1
+PASS deep link list view retained
+PASS deep link sort select
+PASS hostile URL params sanitised (0 results, no dialog)
+PASS search value rendered as text
+PASS no window.alert fired; no injected script tags
+PASS invalid params fallback sort featured
+PASS no console errors on explore
+PASS 5 category cards
+PASS default detail shows Racing & Running
+PASS click category updates detail
+PASS category click updates URL ÔÇö http://127.0.0.1:4173/categories.html?category=space-survival
+PASS category aria-pressed toggles
+PASS category deep link persisted
+PASS invalid category falls back to first
+PASS no console errors on categories
+PASS updates config has 5 entries ÔÇö 5
+PASS categories exactly UI,Performance,Security,Games,Features ÔÇö ["UI","Performance","Security","Games","Features"]
+PASS all entries valid category/date/desc
+PASS all entries dated on or before today (no future) ÔÇö today=2026-12-22
+PASS entries sorted newest first in file
+PASS page shows 5 entries
+PASS dates shown readable ÔÇö Dec 21, 2026 | Dec 18, 2026 | Dec 18, 2026 | Dec 18, 2026 | Dec 18, 2026
+PASS first entry = newest config entry ÔÇö Neon Rush starts with staged world loading
+PASS Security filter matches config count ÔÇö 1
+PASS only Security entries shown
+PASS Games entry links all 5 games
+PASS All restores 5
+PASS home shows latest 3 updates
+PASS home previews newest first
+PASS home FAQ visible items = 6 ÔÇö 6
+PASS FAQ schema questions match visible FAQ exactly
+PASS FAQ schema answers match visible FAQ exactly
+PASS FAQ summary toggles open with keyboard
+PASS no console errors updates/home
+PASS 8 social links
+PASS 6 skill groups
+PASS 6 project cards
+PASS 4 journey items
+PASS 3 certifications
+PASS developer photo present
+PASS all external links in main have target=_blank + noopener noreferrer ÔÇö []
+PASS mailto links do not open new tab
+PASS Person schema has verified name and 7 sameAs
+PASS all about images load after scrolling
+PASS neon-rush: landing title ÔÇö Neon Rush ÔÇö Play, Controls & Overview | Arcade Games Portal
+PASS neon-rush: play link resolves to game.html ÔÇö /Games/neon-rush/game.html
+PASS neon-rush: 3 related games ÔÇö 3
+PASS neon-rush: floats inside hero bounds ÔÇö {"f":[{"left":728.765625,"right":840.765625},{"left":1195.609375,"right":1307.609375}],"hr":1314}
+PASS neon-rush: no recently-played link
+PASS neon-rush: no console errors
+PASS neon-rush: landing theme toggle works
+PASS neon-rush: all landing images loaded after scroll
+PASS neon-rush: play link navigates to game ÔÇö http://127.0.0.1:4173/Games/neon-rush/game.html
+PASS neon-rush: merely opening the game writes no play count ÔÇö {}
+PASS neon-rush: no arcade-recent key written
+PASS skybound: landing title ÔÇö Skybound ÔÇö Play, Controls & Overview | Arcade Games Portal
+PASS skybound: play link resolves to game.html ÔÇö /Games/skybound/game.html
+PASS skybound: 3 related games ÔÇö 3
+PASS skybound: floats inside hero bounds ÔÇö {"f":[{"left":87.609375,"right":199.609375},{"left":576.765625,"right":688.765625}],"hr":1314}
+PASS skybound: no recently-played link
+PASS skybound: no console errors
+PASS skybound: landing theme toggle works
+PASS skybound: all landing images loaded after scroll
+PASS skybound: play link navigates to game ÔÇö http://127.0.0.1:4173/Games/skybound/game.html
+PASS skybound: merely opening the game writes no play count ÔÇö {}
+PASS skybound: no arcade-recent key written
+PASS cyber-maze: landing title ÔÇö Cyber Maze ÔÇö Play, Controls & Overview | Arcade Games Portal
+PASS cyber-maze: play link resolves to game.html ÔÇö /Games/cyber-maze/game.html
+PASS cyber-maze: 3 related games ÔÇö 3
+PASS cyber-maze: floats inside hero bounds ÔÇö {"f":[{"left":87.609375,"right":199.609375},{"left":535.75,"right":688.765625}],"hr":1314}
+PASS cyber-maze: no recently-played link
+PASS cyber-maze: no console errors
+PASS cyber-maze: landing theme toggle works
+PASS cyber-maze: all landing images loaded after scroll
+PASS cyber-maze: play link navigates to game ÔÇö http://127.0.0.1:4173/Games/cyber-maze/game.html
+PASS cyber-maze: merely opening the game writes no play count ÔÇö {}
+PASS cyber-maze: no arcade-recent key written
+PASS asteroid-escape: landing title ÔÇö Asteroid Escape ÔÇö Play, Controls & Overview | Arcade Games Portal
+PASS asteroid-escape: play link resolves to game.html ÔÇö /Games/asteroid-escape/game.html
+PASS asteroid-escape: 3 related games ÔÇö 3
+PASS asteroid-escape: floats inside hero bounds ÔÇö {"f":[{"left":728.765625,"right":850.1875},{"left":1195.609375,"right":1307.609375}],"hr":1314}
+PASS asteroid-escape: no recently-played link
+PASS asteroid-escape: no console errors
+PASS asteroid-escape: landing theme toggle works
+PASS asteroid-escape: all landing images loaded after scroll
+PASS asteroid-escape: play link navigates to game ÔÇö http://127.0.0.1:4173/Games/asteroid-escape/game.html
+PASS asteroid-escape: merely opening the game writes no play count ÔÇö {}
+PASS asteroid-escape: no arcade-recent key written
+PASS gravity-shift: landing title ÔÇö Gravity Shift ÔÇö Play, Controls & Overview | Arcade Games Portal
+PASS gravity-shift: play link resolves to game.html ÔÇö /Games/gravity-shift/game.html
+PASS gravity-shift: 3 related games ÔÇö 3
+PASS gravity-shift: floats inside hero bounds ÔÇö {"f":[{"left":87.609375,"right":199.609375},{"left":576.765625,"right":688.765625}],"hr":1314}
+PASS gravity-shift: no recently-played link
+PASS gravity-shift: no console errors
+PASS gravity-shift: landing theme toggle works
+PASS gravity-shift: all landing images loaded after scroll
+PASS gravity-shift: play link navigates to game ÔÇö http://127.0.0.1:4173/Games/gravity-shift/game.html
+PASS gravity-shift: merely opening the game writes no play count ÔÇö {}
+PASS gravity-shift: no arcade-recent key written
+PASS finish opens end screen
+PASS final score shown formatted
+PASS new personal best tag shown
+PASS best score persisted ÔÇö 1234
+PASS best time persisted ÔÇö 44
+PASS play count = 1 ÔÇö {"cyber-maze":1}
+PASS worse score keeps best
+PASS worse time keeps best time
+PASS thumb-meta check: best tag hidden on worse run
+PASS play count = 2 after second run
+PASS reload shows personal best
+PASS no console errors in shell flow
+PASS popular list ignores negative/NaN/unknown play counts and clamps huge ÔÇö Cyber Maze | Skybound | Neon Rush
+PASS home renders without errors with tampered storage
+PASS readPlays drops unknown keys and non-positive values, clamps huge values ÔÇö {"skybound":3,"cyber-maze":999999}
+PASS 404 has 404 code visible
+PASS 404 root links resolve ÔÇö {"count":24,"bad":[]}
+PASS 404 favicon resolves from nested URL depth
+PASS 404 no console errors
+
+=== 168 passed, 0 failed ===
+EXIT 0
+===== qa-pages =====
+--- PAGE INFO
+{"path":"/","status":200,"title":"Arcade Games Portal ÔÇö Five Free 3D Browser Games","h1":["Five 3D worlds.One local arcade."],"ld":["WebSite,FAQPage"],"desc":"Play five original 3D browser games free: Neon Rush, Skybound, Cyber M","canonical":"https://arcade-game-hub-coral.vercel.app/","imgs":14,"links":71,"overflow":0,"theme":"light"}
+{"path":"/index.html","status":200,"title":"Arcade Games Portal ÔÇö Five Free 3D Browser Games","h1":["Five 3D worlds.One local arcade."],"ld":["WebSite,FAQPage"],"desc":"Play five original 3D browser games free: Neon Rush, Skybound, Cyber M","canonical":"https://arcade-game-hub-coral.vercel.app/","imgs":14,"links":71,"overflow":0,"theme":"light"}
+{"path":"/explore.html","status":200,"title":"Explore Games ÔÇö All Five 3D Browser Games | Arcade Games Portal","h1":["Find your next world."],"ld":["CollectionPage,BreadcrumbList"],"desc":"Browse, search and filter all five free 3D browser games from Arcade G","canonical":"https://arcade-game-hub-coral.vercel.app/explore.html","imgs":7,"links":43,"overflow":0,"theme":"light"}
+{"path":"/categories.html","status":200,"title":"Game Categories & Genres | Arcade Games Portal","h1":["Five genres. Five worlds."],"ld":["CollectionPage,BreadcrumbList"],"desc":"Browse five Arcade Games Portal genres: Racing & Running, Platformer, ","canonical":"https://arcade-game-hub-coral.vercel.app/categories.html","imgs":3,"links":33,"overflow":0,"theme":"light"}
+{"path":"/updates.html","status":200,"title":"Recent Development Updates | Arcade Games Portal","h1":["Recent development updates."],"ld":["WebPage,BreadcrumbList"],"desc":"Genuine, completed development updates for Arcade Games Portal, newest","canonical":"https://arcade-game-hub-coral.vercel.app/updates.html","imgs":2,"links":35,"overflow":0,"theme":"light"}
+{"path":"/about.html","status":200,"title":"About Arcade Games Portal & Muhammad Hamza","h1":["A small arcade, built by one developer."],"ld":["AboutPage,Person,BreadcrumbList"],"desc":"About Arcade Games Portal: how the local-first 3D browser arcade works","canonical":"https://arcade-game-hub-coral.vercel.app/about.html","imgs":44,"links":57,"overflow":0,"theme":"light"}
+{"path":"/404.html","status":200,"title":"Page Not Found (404) | Arcade Games Portal","h1":["This cabinet isnÔÇÖt here."],"ld":[],"desc":"The page you were looking for does not exist on Arcade Games Portal. R","canonical":"https://arcade-game-hub-coral.vercel.app/404.html","imgs":2,"links":35,"overflow":0,"theme":"light"}
+{"path":"/Games/neon-rush/","status":200,"title":"Neon Rush ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Neon Rush"],"ld":["VideoGame,BreadcrumbList"],"desc":"Neon Rush: pilot a hover-cycle through a neon city at night, collect e","canonical":"https://arcade-game-hub-coral.vercel.app/Games/neon-rush/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/neon-rush/index.html","status":200,"title":"Neon Rush ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Neon Rush"],"ld":["VideoGame,BreadcrumbList"],"desc":"Neon Rush: pilot a hover-cycle through a neon city at night, collect e","canonical":"https://arcade-game-hub-coral.vercel.app/Games/neon-rush/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/skybound/","status":200,"title":"Skybound ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Skybound"],"ld":["VideoGame,BreadcrumbList"],"desc":"Skybound: leap across floating islands, gather sky crystals and reach ","canonical":"https://arcade-game-hub-coral.vercel.app/Games/skybound/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/skybound/index.html","status":200,"title":"Skybound ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Skybound"],"ld":["VideoGame,BreadcrumbList"],"desc":"Skybound: leap across floating islands, gather sky crystals and reach ","canonical":"https://arcade-game-hub-coral.vercel.app/Games/skybound/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/cyber-maze/","status":200,"title":"Cyber Maze ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Cyber Maze"],"ld":["VideoGame,BreadcrumbList"],"desc":"Cyber Maze: navigate a neon labyrinth, collect energy keys, unlock the","canonical":"https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/cyber-maze/index.html","status":200,"title":"Cyber Maze ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Cyber Maze"],"ld":["VideoGame,BreadcrumbList"],"desc":"Cyber Maze: navigate a neon labyrinth, collect energy keys, unlock the","canonical":"https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/asteroid-escape/","status":200,"title":"Asteroid Escape ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Asteroid Escape"],"ld":["VideoGame,BreadcrumbList"],"desc":"Asteroid Escape: pilot a ship through a growing asteroid field, collec","canonical":"https://arcade-game-hub-coral.vercel.app/Games/asteroid-escape/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/asteroid-escape/index.html","status":200,"title":"Asteroid Escape ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Asteroid Escape"],"ld":["VideoGame,BreadcrumbList"],"desc":"Asteroid Escape: pilot a ship through a growing asteroid field, collec","canonical":"https://arcade-game-hub-coral.vercel.app/Games/asteroid-escape/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/gravity-shift/","status":200,"title":"Gravity Shift ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Gravity Shift"],"ld":["VideoGame,BreadcrumbList"],"desc":"Gravity Shift: roll an energy ball through a gravity tunnel, shift bet","canonical":"https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+{"path":"/Games/gravity-shift/index.html","status":200,"title":"Gravity Shift ÔÇö Play, Controls & Overview | Arcade Games Portal","h1":["Gravity Shift"],"ld":["VideoGame,BreadcrumbList"],"desc":"Gravity Shift: roll an energy ball through a gravity tunnel, shift bet","canonical":"https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/","imgs":6,"links":18,"overflow":0,"theme":"light"}
+--- PROBLEMS 2
+ ! /: broken images assets/games/cyber-maze/thumb.webp, assets/games/cyber-maze/thumb.webp
+ ! /about.html: broken images assets/projects/arcade.webp, assets/projects/vaultpay.webp
+EXIT 0
+===== qa-links =====
+pages checked: 21; unique internal link URLs: 54; unique external URLs: 27
+BROKEN INTERNAL: 0
+
+EXTERNAL URLS:
+  https://arcade-game-hub-coral.vercel.app/ (1 pages)
+  https://arcade-game-hub-coral.vercel.app/assets/brand/og-image.jpg (6 pages)
+  https://arcade-game-hub-coral.vercel.app/assets/games/asteroid-escape/og.jpg (3 pages)
+  https://arcade-game-hub-coral.vercel.app/assets/games/cyber-maze/og.jpg (3 pages)
+  https://arcade-game-hub-coral.vercel.app/assets/games/gravity-shift/og.jpg (3 pages)
+  https://arcade-game-hub-coral.vercel.app/assets/games/neon-rush/og.jpg (3 pages)
+  https://arcade-game-hub-coral.vercel.app/assets/games/skybound/og.jpg (3 pages)
+  https://github.com/hamzza07x (6 pages)
+  https://github.com/hamzza07x/Arcade-Games-Portal-Animated-Front-End-Game-Hub (1 pages)
+  https://github.com/hamzza07x/Certificates/blob/main/Generative%20Ai%20Mastermind.pdf (1 pages)
+  https://github.com/hamzza07x/Certificates/blob/main/INTRO%20TO%20FRONT-END%20DEVELOPMENT.pdf (1 pages)
+  https://github.com/hamzza07x/Certificates/blob/main/PAST%20PRESENT%20%26%20FUTURE%20WITH%20DATA.pdf (1 pages)
+  https://github.com/hamzza07x/Home-Credit-Default-Risk---Leak-Free-End-to-End-Machine-Learning-Pipeline (1 pages)
+  https://github.com/hamzza07x/NetInfo---Real-Time-Network-Configuration-Dashboard (1 pages)
+  https://github.com/hamzza07x/Ocean-Explorer (1 pages)
+  https://github.com/hamzza07x/VaultPay (1 pages)
+  https://github.com/hamzza07x/honest-benchmarks (1 pages)
+  https://github.com/hamzza07x?tab=repositories (1 pages)
+  https://hamzza07x-portfollio.vercel.app/ (6 pages)
+  https://leetcode.com/u/hamzza07x/ (1 pages)
+  https://net-info-real-time-network-configur.vercel.app/ (1 pages)
+  https://ocean-explorer-zeta.vercel.app/ (1 pages)
+  https://vaultpay-ashen.vercel.app/ (1 pages)
+  https://www.facebook.com/share/1H1hHQmW4A/ (1 pages)
+  https://www.fiverr.com/ham_zza (1 pages)
+  https://www.instagram.com/hamzza07x (1 pages)
+  https://www.linkedin.com/in/muhammad-hamza-b254a0292/ (1 pages)
+
+PAGE ERRORS: 0
+
+SITEMAP URLS: 10
+  200 https://arcade-game-hub-coral.vercel.app/
+  200 https://arcade-game-hub-coral.vercel.app/explore.html
+  200 https://arcade-game-hub-coral.vercel.app/categories.html
+  200 https://arcade-game-hub-coral.vercel.app/Games/neon-rush/
+  200 https://arcade-game-hub-coral.vercel.app/Games/skybound/
+  200 https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/
+  200 https://arcade-game-hub-coral.vercel.app/Games/asteroid-escape/
+  200 https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/
+  200 https://arcade-game-hub-coral.vercel.app/updates.html
+  200 https://arcade-game-hub-coral.vercel.app/about.html
+EXIT 0
+===== qa-csp-loops =====
+{"id":"skybound","state":"playing","cspProbe":"works","pauseRafSchedules":0,"resumedRafSchedules":5,"focusInPause":true,"errors":[]}
+{"id":"cyber-maze","state":"playing","cspProbe":"works","pauseRafSchedules":0,"resumedRafSchedules":4,"focusInPause":true,"errors":[]}
+{"id":"asteroid-escape","state":"playing","cspProbe":"works","pauseRafSchedules":0,"resumedRafSchedules":4,"focusInPause":true,"errors":[]}
+{"id":"gravity-shift","state":"playing","cspProbe":"works","pauseRafSchedules":0,"resumedRafSchedules":4,"focusInPause":true,"errors":[]}
+{"landingTilt":{"tiltX":"-2.21deg","tiltY":"-0.21deg"},"errors":[]}
+EXIT 0
+===== qa-games-async =====
+neon-rush {"stateBefore":"attract","statePlaying":"playing","hudAfter":{"score":"0","time":"00:35","best":"ÔÇö","level":"01"},"statePaused":"paused","pauseVisible":{"open":true,"ariaHidden":"false","inert":false},"stateResumed":"playing","canvas":{"w":1280,"h":800,"bw":1280,"bh":800},"plays":"{\"neon-rush\":1}","hasRecent":false,"errors":[]}
+skybound {"stateBefore":"boot","statePlaying":"playing","hudAfter":{"score":"0","time":"01:30","best":"ÔÇö","level":"01 / 03"},"statePaused":"paused","pauseVisible":{"open":true,"ariaHidden":"false","inert":false},"stateResumed":"playing","canvas":{"w":1280,"h":800,"bw":1280,"bh":800},"plays":"{\"skybound\":1}","hasRecent":false,"errors":[]}
+cyber-maze {"stateBefore":"boot","statePlaying":"playing","hudAfter":{"score":"0","time":"01:30","best":"ÔÇö","level":"01 / 03"},"statePaused":"paused","pauseVisible":{"open":true,"ariaHidden":"false","inert":false},"stateResumed":"playing","canvas":{"w":1280,"h":800,"bw":1280,"bh":800},"plays":"{\"cyber-maze\":1}","hasRecent":false,"errors":[]}
+asteroid-escape {"stateBefore":"boot","statePlaying":"playing","hudAfter":{"score":"8","time":"00:40","best":"ÔÇö","level":"01 / 03"},"statePaused":"paused","pauseVisible":{"open":true,"ariaHidden":"false","inert":false},"stateResumed":"playing","canvas":{"w":1280,"h":800,"bw":1280,"bh":800},"plays":"{\"asteroid-escape\":1}","hasRecent":false,"errors":[]}
+gravity-shift {"stateBefore":"boot","statePlaying":"playing","hudAfter":{"score":"0","time":"00:00","best":"ÔÇö","level":"01 / 03"},"statePaused":"paused","pauseVisible":{"open":true,"ariaHidden":"false","inert":false},"stateResumed":"playing","canvas":{"w":1280,"h":800,"bw":1280,"bh":800},"plays":"{\"gravity-shift\":1}","hasRecent":false,"errors":[]}
+EXIT 0
+===== qa-responsive =====
+NO LAYOUT FAILURES
+
+=== 199 passed, 0 failed ===
+EXIT 0
+===== audit-static =====
+HTML files: 16
+404.html                                      title= 42 desc=123 robots=noindex, follow      h1=1
+about.html                                    title= 46 desc=150 robots=index, follow        h1=1
+categories.html                               title= 50 desc=157 robots=index, follow        h1=1
+explore.html                                  title= 63 desc=150 robots=index, follow        h1=1
+Games/asteroid-escape/game.html               title= 69 desc=153 robots=index, follow        h1=2
+Games/asteroid-escape/index.html              title= 69 desc=156 robots=index, follow        h1=1
+Games/cyber-maze/game.html                    title= 59 desc=145 robots=index, follow        h1=2
+Games/cyber-maze/index.html                   title= 64 desc=144 robots=index, follow        h1=1
+Games/gravity-shift/game.html                 title= 63 desc=152 robots=index, follow        h1=2
+Games/gravity-shift/index.html                title= 67 desc=153 robots=index, follow        h1=1
+Games/neon-rush/game.html                     title= 63 desc=158 robots=index, follow        h1=1
+Games/neon-rush/index.html                    title= 63 desc=154 robots=index, follow        h1=1
+Games/skybound/game.html                      title= 58 desc=155 robots=index, follow        h1=2
+Games/skybound/index.html                     title= 62 desc=141 robots=index, follow        h1=1
+index.html                                    title= 48 desc=136 robots=index, follow        h1=1
+updates.html                                  title= 48 desc=151 robots=index, follow        h1=1
+
+PROBLEMS: 0
+EXIT 0
+===== dbg-cls =====
+
+=== / total=0.0000
+
+=== /explore.html total=0.0000
+
+=== /categories.html total=0.0000
+
+=== /updates.html total=0.0000
+
+=== /about.html total=0.0000
+EXIT 0
+===== node-check =====
+node --check: 18/18 pass; bad: 
+DONE 2026-12-22T10:14:34.0290658+05:00

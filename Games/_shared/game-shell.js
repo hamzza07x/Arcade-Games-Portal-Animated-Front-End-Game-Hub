@@ -104,7 +104,7 @@
         const startBest = formattedBest(best, settings.bestFormat);
 
         root.innerHTML = `
-            <main class="gs-app" data-state="boot" style="--gs-accent:${escapeHtml(settings.accent)};--gs-accent-2:${escapeHtml(settings.accent2)}">
+            <main class="gs-app" data-state="boot" data-game="${escapeHtml(settings.id)}">
                 <canvas class="gs-canvas" id="gsCanvas" tabindex="-1" aria-label="${escapeHtml(settings.title)} gameplay canvas"></canvas>
                 <div class="gs-atmosphere" aria-hidden="true"></div>
 
@@ -130,16 +130,16 @@
                     </div>
                 </header>
 
-                <section class="gs-hud" aria-label="Run status">
+                <section class="gs-hud" data-has-extra="${Boolean(settings.extraLabel)}" aria-label="Run status">
                     <div class="gs-stat gs-stat--score">
                         <span>Score</span>
                         <strong data-hud-score>0</strong>
                     </div>
-                    <div class="gs-stat">
+                    <div class="gs-stat gs-stat--time">
                         <span>Time</span>
                         <strong data-hud-time>--:--</strong>
                     </div>
-                    <div class="gs-stat">
+                    <div class="gs-stat gs-stat--level">
                         <span>Level</span>
                         <strong data-hud-level>01</strong>
                     </div>
@@ -534,6 +534,27 @@
 
         document.addEventListener('keydown', (event) => {
             if (event.defaultPrevented) return;
+            if (event.key === 'Tab') {
+                const dialog = [pauseScreen, endScreen].find((screen) => screen.classList.contains('is-open'));
+                if (dialog) {
+                    const focusable = Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled])'))
+                        .filter((element) => element.getClientRects().length > 0);
+                    if (!focusable.length) {
+                        event.preventDefault();
+                        return;
+                    }
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+                        event.preventDefault();
+                        last.focus();
+                    } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+                        event.preventDefault();
+                        first.focus();
+                    }
+                    return;
+                }
+            }
             const target = event.target;
             if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT' || target.tagName === 'SELECT')) return;
             const key = event.key || '';

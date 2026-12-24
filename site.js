@@ -201,13 +201,11 @@
         return `<span class="difficulty" role="img" aria-label="Difficulty: ${escapeHtml(game.difficultyLabel)}">${[1, 2, 3].map((step) => `<i class="${step <= level ? 'is-on' : ''}"></i>`).join('')}</span>`;
     };
 
-    const accentStyle = (game) => `--accent:${escapeHtml(game.accent)};--accent-2:${escapeHtml(game.accent2 || game.accent)}`;
-
     const card = (game, { eager = false, level = 3 } = {}) => {
         const tag = `h${Math.max(2, Math.min(4, level))}`;
         const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
         return `
-            <article class="game-card" data-game-card="${escapeHtml(game.id)}" style="${accentStyle(game)}">
+            <article class="game-card" data-game-card="${escapeHtml(game.id)}" data-game-accent="${escapeHtml(game.id)}">
                 <a class="game-card__art" href="${escapeHtml(game.url)}" aria-hidden="true" tabindex="-1">
                     <img src="${escapeHtml(game.thumb)}" alt="" width="800" height="500" ${loading} decoding="async">
                     <span class="game-card__badges">
@@ -231,7 +229,7 @@
     };
 
     const row = (game) => `
-        <article class="game-row" style="${accentStyle(game)}">
+        <article class="game-row" data-game-accent="${escapeHtml(game.id)}">
             <a class="game-row__art" href="${escapeHtml(game.url)}" aria-hidden="true" tabindex="-1">
                 <img src="${escapeHtml(game.thumb)}" alt="" width="320" height="200" loading="lazy" decoding="async">
             </a>

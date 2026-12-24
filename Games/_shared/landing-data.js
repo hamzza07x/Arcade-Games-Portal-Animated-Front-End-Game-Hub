@@ -8,6 +8,21 @@
 window.ARCADE_LANDING = {
     'neon-rush': {
         overline: 'After-dark velocity',
+        layout: 'action-first',
+        aboutEyebrow: 'The night circuit',
+        aboutTitle: 'Hold a line through the city.',
+        howEyebrow: 'Steering the run',
+        howTitle: 'Steer for the next opening.',
+        howNote: 'Each sector raises speed and tightens the gaps. Read the lane ahead before you boost.',
+        tipsEyebrow: 'Driver notes',
+        tipsTitle: 'Lines worth following',
+        objectiveEyebrow: 'Win condition',
+        objectiveTag: '3 sectors · 3 hull points',
+        touchNote: 'On a phone, hold the Left and Right pads to steer and the Boost or Brake pads to change speed.',
+        ctaEyebrow: 'City Drive · 35 seconds',
+        ctaTitle: 'Chase a cleaner line.',
+        ctaCopy: 'City Drive takes 35 seconds. Your best score stays on this device, so there is no sign-up between attempts.',
+        moreTitle: 'Pick your next route.',
         tagline: 'Outrun the city lights.',
         intro: 'Pilot a hover-cycle through a neon city at night. Collect energy orbs, dodge plasma barriers, and survive three escalating sectors in a short, sharp 3D run.',
         about: [
@@ -33,13 +48,28 @@ window.ARCADE_LANDING = {
             { label: 'Pause', keys: ['P', 'Esc'] },
             { label: 'Touch', keys: ['Hold pads'] }
         ],
-        floaters: ['3 sectors', '3 hull points'],
+        artFacts: [{ label: 'Progression', value: '3 sectors' }, { label: 'Hull', value: '3 hit points' }],
         artCaption: 'Night circuit',
         artNote: 'Keys or hold-touch pads'
     },
 
     skybound: {
         overline: 'A platformer in the clouds',
+        layout: 'world-first',
+        aboutEyebrow: 'The floating isles',
+        aboutTitle: 'An island route built around timing.',
+        howEyebrow: 'Moving through Skybound',
+        howTitle: 'Plan the landing, then jump.',
+        howNote: 'Momentum, double jumps and moving platforms matter most; checkpoints preserve progress when a leap misses.',
+        tipsEyebrow: 'Landing notes',
+        tipsTitle: 'Better landings',
+        objectiveEyebrow: 'Win condition',
+        objectiveTag: '3 islands · double jump',
+        touchNote: 'On a phone, the left thumb moves and the right button jumps — tap it again in mid-air to double jump.',
+        ctaEyebrow: 'Cloudstep Landing · first island',
+        ctaTitle: 'One more leap, then one more.',
+        ctaCopy: 'Cloudstep Landing starts the climb. Each island has a 90-second limit and your best score is saved locally.',
+        moreTitle: 'Another world to drop into.',
         tagline: 'Every island is one jump further.',
         intro: 'Leap across floating islands, gather sky crystals and reach the finish portal before the clock runs out. A double jump, moving platforms and generous checkpoints keep the run moving.',
         about: [
@@ -65,13 +95,28 @@ window.ARCADE_LANDING = {
             { label: 'Pause', keys: ['P', 'Esc'] },
             { label: 'Touch', keys: ['Stick + jump'] }
         ],
-        floaters: ['3 islands', 'Double jump'],
+        artFacts: [{ label: 'Route', value: '3 islands' }, { label: 'Movement', value: 'Double jump' }],
         artCaption: 'Floating isles',
         artNote: 'Keys, stick or jump button'
     },
 
     'cyber-maze': {
         overline: 'A timed neon labyrinth',
+        layout: 'world-first',
+        aboutEyebrow: 'Inside the grid',
+        aboutTitle: 'A maze that reveals itself as you move.',
+        howEyebrow: 'Reading the labyrinth',
+        howTitle: 'Map the route one corridor at a time.',
+        howNote: 'Find every key in the current grid before returning to the locked exit; the minimap records explored space.',
+        tipsEyebrow: 'Route notes',
+        tipsTitle: 'Navigation notes',
+        objectiveEyebrow: 'Win condition',
+        objectiveTag: '3 grids · 3, 4 and 5 keys',
+        touchNote: 'On a phone, use the on-screen D-pad to step tile by tile; the minimap updates as you explore.',
+        ctaEyebrow: 'Signal Grid · nine tiles',
+        ctaTitle: 'The exit is one route away.',
+        ctaCopy: 'Signal Grid starts at nine tiles square with three keys. Best scores stay in this browser.',
+        moreTitle: 'A different kind of puzzle.',
         tagline: 'Find the keys. Find the door.',
         intro: 'Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. A live minimap keeps the walls honest and sentinels keep you moving.',
         about: [
@@ -96,13 +141,28 @@ window.ARCADE_LANDING = {
             { label: 'Touch', keys: ['D-pad'] },
             { label: 'Minimap', keys: ['Live'] }
         ],
-        floaters: ['3 grids', 'Keys + doors'],
+        artFacts: [{ label: 'Route', value: '3 grids' }, { label: 'Objective', value: 'Keys unlock the exit' }],
         artCaption: 'Grid infiltration',
         artNote: 'Keys, D-pad or swipe'
     },
 
     'asteroid-escape': {
         overline: 'Deep-field survival',
+        layout: 'action-first',
+        aboutEyebrow: 'The deep field',
+        aboutTitle: 'Stay in the field as it gets denser.',
+        howEyebrow: 'Flying the field',
+        howTitle: 'Watch the field, not just one rock.',
+        howNote: 'Sectors add speed and density. Near misses reward risk, while hull plates remain limited.',
+        tipsEyebrow: 'Field notes',
+        tipsTitle: 'Survival notes',
+        objectiveEyebrow: 'Win condition',
+        objectiveTag: '3 sectors · 3 hull plates',
+        touchNote: 'On a phone, use the on-screen stick or drag anywhere in the field to fly.',
+        ctaEyebrow: 'Debris Belt · sector 01',
+        ctaTitle: 'The field resets. You don’t.',
+        ctaCopy: 'Sectors run 40 seconds each across three hull plates. The best score is kept locally, with no account.',
+        moreTitle: 'Try another survival run.',
         tagline: 'The field does not stop.',
         intro: 'Pilot a ship through a growing asteroid field. Collect cosmic energy, graze the rocks for bonus points and survive three escalating sectors with three hull plates.',
         about: [
@@ -127,13 +187,28 @@ window.ARCADE_LANDING = {
             { label: 'Touch', keys: ['Drag / stick'] },
             { label: 'Hull', keys: ['3 plates'] }
         ],
-        floaters: ['3 sectors', '3 hull plates'],
+        artFacts: [{ label: 'Sectors', value: '3 × 40 seconds' }, { label: 'Hull', value: '3 plates' }],
         artCaption: 'Deep field',
         artNote: 'Keys, stick or drag'
     },
 
     'gravity-shift': {
         overline: 'Four walls, one ball',
+        layout: 'world-first',
+        aboutEyebrow: 'The gravity tunnel',
+        aboutTitle: 'A tunnel that turns on a single input.',
+        howEyebrow: 'Rotating gravity',
+        howTitle: 'Read the wall before shifting.',
+        howNote: 'The ball moves forward automatically; surface changes are your steering, so look for the next safe wall.',
+        tipsEyebrow: 'Tunnel notes',
+        tipsTitle: 'Tunnel-reading cues',
+        objectiveEyebrow: 'Win condition',
+        objectiveTag: '3 tunnels · 4 surfaces',
+        touchNote: 'On a phone, tap the ↺ and ↻ buttons to rotate gravity a quarter turn; the ball always rolls forward.',
+        ctaEyebrow: 'Low Orbit · tunnel 01',
+        ctaTitle: 'Turn the tunnel on its side.',
+        ctaCopy: 'A and D rotate gravity, Space turns clockwise, and your best score is kept in this browser.',
+        moreTitle: 'Change the physics.',
         tagline: 'Gravity is a suggestion.',
         intro: 'Roll a glowing energy ball through a gravity tunnel. Shift between floor, walls and ceiling to cross gaps, dodge bars and reach the core across three levels.',
         about: [
@@ -159,7 +234,7 @@ window.ARCADE_LANDING = {
             { label: 'Pause', keys: ['P', 'Esc'] },
             { label: 'Touch', keys: ['Shift buttons'] }
         ],
-        floaters: ['3 tunnels', '4 surfaces'],
+        artFacts: [{ label: 'Route', value: '3 tunnels' }, { label: 'Gravity', value: '4 surfaces' }],
         artCaption: 'Core run',
         artNote: 'Keys or shift buttons'
     }

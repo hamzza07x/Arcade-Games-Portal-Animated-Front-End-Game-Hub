@@ -83,6 +83,8 @@
     const playHref = `../../${game.playUrl || `Games/${game.id}/game.html`}`;
     const hubHref = '../../explore.html';
     const gameCategories = categoriesFor(game);
+    const layout = ['action-first', 'world-first'].includes(data.layout) ? data.layout : 'world-first';
+    const artFacts = Array.isArray(data.artFacts) ? data.artFacts : [];
     const stat = game.stat || null;
     const bestValue = stat ? readBest(stat) : null;
     const bestText = stat ? formatBest(bestValue, stat.format) : '—';
@@ -192,14 +194,11 @@
                             <span>${escapeHtml(game.category)}</span>
                         </div>
                     </div>
-                    <figcaption class="lp-float lp-float--one">
-                        <small>Format</small>
-                        <strong>${escapeHtml(data.floaters?.[0] || game.players || '1 player')}</strong>
-                    </figcaption>
-                    <figcaption class="lp-float lp-float--two">
-                        <small>${escapeHtml(data.floaters?.[1] || game.difficultyLabel || 'Ready')}</small>
-                        <strong>Ready to play</strong>
-                    </figcaption>
+                    ${artFacts.slice(0, 2).map((fact, index) => `
+                        <figcaption class="lp-float lp-float--${index === 0 ? 'one' : 'two'}">
+                            <small>${escapeHtml(fact.label)}</small>
+                            <strong>${escapeHtml(fact.value)}</strong>
+                        </figcaption>`).join('')}
                     <span class="lp-art__stamp" aria-hidden="true">${cabinetNumber}</span>
                 </figure>
             </div>
@@ -208,19 +207,19 @@
     const about = `
         <section class="lp-section lp-about" id="about-game" aria-labelledby="lpAboutTitle">
             <div class="lp-section__head lp-reveal">
-                <p class="lp-eyebrow">About the game</p>
-                <h2 id="lpAboutTitle">${escapeHtml(data.overline)}</h2>
+                <p class="lp-eyebrow">${escapeHtml(data.aboutEyebrow || 'About the game')}</p>
+                <h2 id="lpAboutTitle">${escapeHtml(data.aboutTitle || data.overline)}</h2>
             </div>
             <div class="lp-about__grid">
                 <div class="lp-about__copy lp-reveal">
                     ${data.about.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
                 </div>
                 <aside class="lp-objective lp-reveal">
-                    <p class="lp-eyebrow">Objective</p>
+                    <p class="lp-eyebrow">${escapeHtml(data.objectiveEyebrow || 'Objective')}</p>
                     <p>${escapeHtml(data.objective)}</p>
                     <span class="lp-objective__tag">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a4 4 0 0 0 4 4M17 6h3v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        ${escapeHtml(bestLabel)} · ${escapeHtml(bestText)}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4m0 0h11l-2.2 4 2.2 4H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        ${escapeHtml(data.objectiveTag || game.difficultyLabel || '')}
                     </span>
                 </aside>
             </div>
@@ -229,9 +228,9 @@
     const howToPlay = `
         <section class="lp-section lp-how" id="how-to-play" aria-labelledby="lpHowTitle">
             <div class="lp-section__head lp-reveal">
-                <p class="lp-eyebrow">How to play</p>
-                <h2 id="lpHowTitle">Four steps to a better run.</h2>
-                <p class="lp-section__note">Everything you need before the first move. No manual, no tutorial screen.</p>
+                <p class="lp-eyebrow">${escapeHtml(data.howEyebrow || 'How to play')}</p>
+                <h2 id="lpHowTitle">${escapeHtml(data.howTitle || 'Four steps to a better run.')}</h2>
+                <p class="lp-section__note">${escapeHtml(data.howNote || 'The controls and route are explained before you play.')}</p>
             </div>
 
             <div class="lp-how__grid">
@@ -257,15 +256,15 @@
                     </div>
                     <p class="lp-controls__note">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12h8M12 8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                        Touch controls are built in. On a phone, use the on-screen buttons or tap the board directly.
+                        ${escapeHtml(data.touchNote || 'Touch controls are built into this game on phones and tablets.')}
                     </p>
                 </aside>
             </div>
 
             <div class="lp-tips lp-reveal">
                 <div class="lp-tips__head">
-                    <p class="lp-eyebrow">Tips from the arcade</p>
-                    <h3>Play better, not longer.</h3>
+                    <p class="lp-eyebrow">${escapeHtml(data.tipsEyebrow || 'Field notes')}</p>
+                    <h3>${escapeHtml(data.tipsTitle || 'Play better, not longer.')}</h3>
                 </div>
                 <ul>
                     ${data.tips.map((tip) => `
@@ -277,29 +276,24 @@
             </div>
         </section>`;
 
-    const bestBand = stat ? `
-        <section class="lp-best lp-reveal" aria-labelledby="lpBestTitle">
+    const runBand = `
+        <section class="lp-best lp-reveal" aria-labelledby="lpRunTitle">
             <div>
-                <p class="lp-eyebrow">Local record</p>
-                <h2 id="lpBestTitle">Your best is waiting.</h2>
-                <p>${escapeHtml(bestValue === null ? 'No score saved yet. The first one is always the easiest to beat.' : `Your current ${bestLabel.toLowerCase()} is saved on this device. Beat it and the arcade remembers.`)}</p>
-            </div>
-            <div class="lp-best__score">
-                <span>${escapeHtml(bestLabel)}</span>
-                <strong data-lp-best-band>${escapeHtml(bestText)}</strong>
-                <small>Stored locally</small>
+                <p class="lp-eyebrow">${escapeHtml(data.ctaEyebrow || 'Next run')}</p>
+                <h2 id="lpRunTitle">${escapeHtml(data.ctaTitle || `Play ${game.title}.`)}</h2>
+                <p>${escapeHtml(data.ctaCopy || '')}</p>
             </div>
             <a class="lp-play" href="${playHref}">
                 Play ${escapeHtml(game.title)}
                 <span aria-hidden="true">→</span>
             </a>
-        </section>` : '';
+        </section>`;
 
     const more = `
         <section class="lp-section lp-more" aria-labelledby="lpMoreTitle">
             <div class="lp-section__head lp-reveal">
                 <p class="lp-eyebrow">More from the arcade</p>
-                <h2 id="lpMoreTitle">One more cabinet.</h2>
+                <h2 id="lpMoreTitle">${escapeHtml(data.moreTitle || 'One more cabinet.')}</h2>
             </div>
             <div class="lp-more__grid">
                 ${relatedGames.map((item) => `
@@ -337,18 +331,19 @@
         </div>`;
 
     body.classList.add('lp-body');
+    body.dataset.layout = layout;
     document.title = `${game.title} — Play, Controls & Overview | Arcade Games Portal`;
+
+    const composition = layout === 'action-first'
+        ? [hero, howToPlay, about, runBand, more]
+        : [hero, about, howToPlay, runBand, more];
 
     root.innerHTML = `
         <a class="lp-skip" href="#main">Skip to content</a>
         <div class="lp-page" id="lpTop">
             ${header}
             <main class="lp-main" id="main">
-                ${hero}
-                ${about}
-                ${howToPlay}
-                ${bestBand}
-                ${more}
+                ${composition.join('')}
             </main>
             ${footer}
         </div>

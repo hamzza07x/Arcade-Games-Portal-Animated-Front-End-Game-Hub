@@ -43,6 +43,66 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+.gs-app[data-game="skybound"] { --gs-accent: #7cd6ff; --gs-accent-2: #ffd166; }
+.gs-app[data-game="cyber-maze"] { --gs-accent: #5cf2b6; --gs-accent-2: #ffc857; }
+.gs-app[data-game="asteroid-escape"] { --gs-accent: #ff8a5c; --gs-accent-2: #8fb8ff; }
+.gs-app[data-game="gravity-shift"] { --gs-accent: #ffd15c; --gs-accent-2: #6ef0d0; }
+
+.gs-no-js {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    background: var(--gs-panel-strong);
+    color: var(--gs-ink);
+    text-align: center;
+    touch-action: auto;
+}
+
+.gs-no-js p { margin-top: .75rem; color: var(--gs-ink-2); }
+.gs-no-js a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; color: var(--gs-accent); font-weight: 700; }
+.skybound-body .gs-no-js { --gs-accent: #7cd6ff; --gs-accent-2: #ffd166; }
+.cyber-maze-body .gs-no-js { --gs-accent: #5cf2b6; --gs-accent-2: #ffc857; }
+.asteroid-body .gs-no-js { --gs-accent: #ff8a5c; --gs-accent-2: #8fb8ff; }
+.gravity-body .gs-no-js { --gs-accent: #ffd15c; --gs-accent-2: #6ef0d0; }
+
+/* Static boot fallback inside #gameRoot: paints the start card before
+   game-shell.js mounts and replaces it with the live shell. */
+.gs-boot .gs-card {
+    margin-block: auto;
+}
+
+.gs-boot__status {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 1rem 0 0;
+    color: var(--gs-ink-2);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.gs-boot__status::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gs-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gs-accent) 14%, transparent), 0 0 12px var(--gs-accent);
+    animation: gs-boot-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes gs-boot-pulse {
+    50% { opacity: .35; transform: scale(.78); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gs-boot__status::before { animation: none; }
+}
+
 html:has(.gs-body) {
     height: 100%;
     overflow: hidden;
@@ -481,7 +541,7 @@ html:has(.gs-body) {
     align-items: center;
     justify-content: center;
     gap: .45rem;
-    min-height: 43px;
+    min-height: 44px;
     padding: .55rem 1.05rem;
     border: 1px solid var(--gs-line);
     border-radius: 999px;
@@ -1143,8 +1203,8 @@ html:has(.gs-body) {
     }
 
     .gs-iconbtn {
-        width: 36px;
-        height: 36px;
+        width: 44px;
+        height: 44px;
     }
 
     .gs-hud {
@@ -1162,6 +1222,37 @@ html:has(.gs-body) {
 
     .gs-stat--score strong {
         font-size: .92rem;
+    }
+
+    .gs-hud {
+        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.35fr);
+        grid-template-rows: auto auto;
+    }
+
+    .gs-stat--score { grid-column: span 2; }
+    .gs-stat--time { grid-column: 3; }
+    .gs-stat--level { grid-column: 4; }
+    .gs-stat--extra { grid-column: span 2; }
+    .gs-stat--best { grid-column: span 2; }
+
+    .gs-stat {
+        padding: .44rem .6rem .42rem;
+    }
+
+    .gs-stat > span:first-child,
+    .gs-stat__label {
+        font-size: .72rem;
+        letter-spacing: .04em;
+    }
+
+    .gs-stat--extra,
+    .gs-stat--best {
+        border-top: 1px solid rgba(160, 238, 255, .09);
+    }
+
+    .gs-stat--extra {
+        border-left: 0;
     }
 
     .gs-screen {
@@ -1242,16 +1333,16 @@ html:has(.gs-body) {
 
     .gs-stat > span:first-child,
     .gs-stat__label {
-        font-size: .6rem;
-        letter-spacing: .06em;
+        font-size: .68rem;
+        letter-spacing: .04em;
     }
 
     .gs-stat strong {
-        font-size: .75rem;
+        font-size: .78rem;
     }
 
     .gs-stat--score strong {
-        font-size: .84rem;
+        font-size: .9rem;
     }
 
     .gs-hud {

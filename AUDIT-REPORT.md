@@ -1,303 +1,251 @@
-# Arcade Games Portal — Design and Engineering Audit
+# Arcade Games Portal — Full Product, Design and Engineering Audit
 
-## Scope and reproducibility
+**Audit date:** 22 December 2026
+**Audited tree:** `D:\hamzza07x\Arcade-Games-Portal-Animated-Front-End-Game-Hub` (working tree on top of `f2c2087`)
+**Live site:** <https://arcade-game-hub-coral.vercel.app/> · **Remote:** `origin` → <https://github.com/hamzza07x/Arcade-Games-Portal-Animated-Front-End-Game-Hub.git>
+**Status of this document:** audit of the tree **as received**, written before any further source edits. The follow-up fixes and retests are recorded in [`POST-FIX-AUDIT.md`](POST-FIX-AUDIT.md); the marketing package and final status are in [`MARKETING-AND-QUALITY-REPORT.md`](MARKETING-AND-QUALITY-REPORT.md).
 
-- **Audited tree:** commit `e906843` (`Finish portal overhaul: final accessibility, header and QA fixes`), compared with pre-overhaul commit `528ac55` where historical baseline code was available.
-- **Repository state at audit start:** clean; no user modifications were present to overwrite.
-- **Audit artifacts:** this report was added and linked from `README.md`. The implementation changes summarized below were already present in the audited tree; this report does not imply they were newly made for this pass.
-- **Architecture:** 16 independent HTML routes; vanilla HTML, CSS and JavaScript; five Three.js games; a shared game shell and shared landing renderer; local browser preferences and records; vendored Three.js r170. No `package.json`, lockfile, bundler, framework, or in-repository test harness is present.
-- **Evidence sources:** repository inspection, `git show 528ac55:<file>`, static scans, local Playwright QA scripts in `C:\Users\hamzz\AppData\Local\Temp\opencode\qa`, local Lighthouse runs, production HTTP checks, and saved screenshots. Temporary QA scripts/screenshots are not part of the production repository.
+---
+
+## 0. Scope, baseline and honesty notes
+
+- **What "before" means.** The repository was already dirty when this audit round began. A prior refinement pass (recorded in `CHANGELOG.md` and `git diff` against `HEAD`) had modified 31 tracked files and added `CHANGELOG.md` and `evidence/`. Those edits predate this audit request. They were not discarded: `HEAD` (`f2c2087`) is treated as the *before baseline* for the earlier refinement, and the sampled working tree is treated as the *audit-start state*. Every finding below was verified on that audit-start tree.
+- **No publishing.** Nothing was committed, pushed, deployed or posted. The live Vercel site and GitHub repository were not modified by this work.
+- **Environment.** Windows 11 (NTFS), Python 3.12, Node 22.23.5, headless Google Chrome driven by Playwright and Lighthouse from a temporary QA folder outside the repository, FFmpeg/FFprobe 9.0.2. Browser checks used a local threaded static HTTP server (`127.0.0.1:4173`) with **no compression and no CDN**; software WebGL (SwiftShader) was used for gameplay. Lighthouse figures are simulated-throttling lab runs on this machine, not field data.
+- **Evidence location.** Saved audit-start captures: `evidence/audit-start/`. Earlier refinement-baseline captures: `evidence/before/`. Lighthouse JSON, QA logs and scripts remain in `C:\Users\hamzz\AppData\Local\Temp\opencode\qa\` (outside the repository). QA scripts are not part of the product and there is no in-repo test harness.
+- **Repository state at audit start:** 31 modified tracked files; untracked `CHANGELOG.md` and `evidence/`. This report replaces the previous audit text for `e906843` (still recoverable from git history).
+
+---
 
 ## 1. Executive summary
 
-The current product preserves all five games and has a substantially improved platform shell: real page routes, distinct game artwork and color accents, dark/light themes, keyboard/touch UI, local bests, explicit security headers, self-hosted fonts, responsive layouts, and crawlable fallback summaries. The old Favorites/Recently Played features and their routes were removed while run counts and personal bests remain.
+Arcade Games Portal is a five-game, zero-build, static browser arcade. At audit start it already had real routes, distinct game worlds, dark/light themes, keyboard and touch controls, local records, self-hosted fonts, structured data and a strict CSP without `unsafe-inline` styles. All five games passed the common start/play/pause/resume smoke flow with zero console errors, the 16-page static audit reported zero problems, 18 non-vendor scripts passed syntax checks, and Lighthouse Accessibility, Best Practices and SEO scored 100 on every route measured.
 
-The transformation is not a full WCAG certification or a proof of security. Lab audits show strong accessibility/best-practice/SEO category scores and near-zero layout shift on the measured routes, but **mobile gameplay initialization remains the primary engineering concern**. Neon Rush world construction now yields between visible loading stages and supports cancellation/disposal. A constrained local mobile Lighthouse retest measured 1.60 s TBT and 6.4 s LCP (baseline: 5.97 s and 9.6 s); a 1.2 s long task remains, so this is a measured improvement, not a resolution or a physical-device result. The earlier live Vercel run measured 2.41 s TBT and 2.0 s LCP. Home measured 2.6 s LCP, just above the 2.5 s “good” threshold. Core site content is still mostly rendered by JavaScript, and not every requested game state, device orientation, zoom level, or screen-reader flow received end-to-end testing.
+The audit still found **release-quality issues worth fixing before promotion**:
 
-**Final verdict: PASS WITH LIMITATIONS.** No release-blocking defect was found in the executed checks; documented performance, accessibility-verification, and client-rendering gaps remain.
+1. **HTML-first fallback regression (CLS 0.139 on every platform page).** The static navigation added in the prior refinement sits in normal flow above `<main>`, which assumes a fixed header. When deferred scripts swap in the real fixed header, `main` jumps from `y=115` to `y=0`. This was reproduced on Home, Explore, Categories, Updates and About with a LayoutShift observer (value `0.1357` each), and Lighthouse measured CLS 0.139 on Home and Explore mobile (0.05 on Home desktop).
+2. **Gameplay pages have no static shell or heading.** On the four shared-shell games the first meaningful paint and LCP depend on JavaScript: Cyber Maze mobile measured FCP 5.5 s / LCP 6.4 s with the LCP element being the JS-injected `<h1 id="gsStartTitle">`. The only `<h1>` in each game page's raw HTML is inside `<noscript>`.
+3. **Neon Rush boot hides the start screen until WebGL is ready.** Mobile Lighthouse measured Performance 41, LCP 6.5 s and TBT 1.6 s. Profiling showed the start screen is in the HTML but covered by a full-screen boot overlay until world build and shader preparation finish; the LCP element is the title span inside the covered card. Two large tasks dominate: Three.js module parse/evaluation and `renderer.compileAsync()` under software WebGL.
+4. **Landing pages remain visibly templated in their lower half.** Two composition orders exist (`action-first`, `world-first`), but the best-score band, "More from the arcade / One more cabinet." block, eyebrow labels and a single shared touch-controls sentence repeat verbatim across all five games; the best score is shown three times (hero facts, objective tag, best band), and the shared touch sentence mentions "tap the board directly", which is inaccurate for several games.
 
-## 2. Project inventory and baseline
+**Audit-start verdict: PASS WITH LIMITATIONS** — the product works and no blocking functional defect was found, but items 1–4 above are justified HIGH/MEDIUM fixes that this pass proceeds to implement (see `POST-FIX-AUDIT.md` for the retested result).
 
-### Current routes and functions
+---
 
-| Route / area | Observed function |
-| --- | --- |
-| `index.html` | Home, featured games, popular-on-this-device ordering, latest updates, visible FAQ |
-| `explore.html` | Search, category/difficulty filters, sorting, grid/list view, URL-synchronized state |
-| `categories.html` | Genre selection and category detail, URL-synchronized state |
-| `updates.html` + `updates.js` | Five centrally configured completed updates and category filters |
-| `about.html` + renderer in `pages.js` | Developer profile, skills, projects, links and contact |
-| `Games/<id>/index.html` | Individual game overview with real game art and play route |
-| `Games/<id>/game.html` | Game start, HUD, pause/end/share UI and WebGL canvas |
-| `404.html` | Static recovery page with links back to Home and games |
-| `site.js`, `pages.js`, `games.js`, `updates.js` | Shared site chrome, renderers and centralized data |
-| `Games/_shared/` | Shared game preferences, shell, landing renderer, touch/audio helpers and vendored Three.js |
+## 2. Project inventory
 
-### Baseline comparison
-
-At `528ac55`, `index.html` loaded Google Fonts from `fonts.googleapis.com`/`fonts.gstatic.com` and included an inline theme boot script. `site.js` contained Favorites/Recently Played keys, navigation and storage logic. `thumbnail-art.js` was a 439-line inline-art system. Those behaviors/assets were removed or replaced in the audited tree.
-
-The current visual system uses Bricolage Grotesque for display, Inter for body copy, a restrained mint/amber platform palette, separate per-game accent pairs, and real screenshots/thumbnails from the games. Home/Explore/About use collection cards where those convey selectable items; Updates uses a date/category/content editorial list. The five game start screens retain a shared, recognizable information hierarchy, but use different generated game environments, colors, subtitles and level descriptions. Glass/blur remains on menus, HUDs and control surfaces; it was not indiscriminately removed from game overlays.
-
-**Unused-file check:** the project contains 65 assets. A filename-only reference scan reports the 27 technology SVG filenames as unmatched because `pages.js` constructs `assets/tech/${item.icon}.svg` dynamically; checking the configured slugs confirms those icons are in use. No confirmed unused asset was found in the current tree. The obsolete 439-line `thumbnail-art.js` was removed in the overhaul.
-
-### Baseline findings and disposition
-
-Each item includes severity, evidence, impact, correction and verification, as requested.
-
-1. **[High — resolved] Inline theme code and third-party font dependency weakened script policy and added a render dependency.**
-   - **Evidence:** `git show 528ac55:index.html` contains an inline `<script>` theme boot plus Google Fonts stylesheet/preconnect links.
-   - **Impact:** Inline script requires a CSP exception; remote font availability affects rendering and adds a third-party request.
-   - **Fix:** External synchronous `theme-init.js`; self-hosted WOFF2 fonts with `font-display: swap` and preload; CSP on every HTML page.
-   - **Verification:** Static audit: all 16 HTML pages include CSP/theme initialization and no Google Fonts references. Live Vercel response confirmed the CSP header and self-hosted resources.
-
-2. **[Medium — resolved] Favorites and Recently Played duplicated navigation/features and storage state.**
-   - **Evidence:** `git show 528ac55:site.js` includes `arcade-favorites`, `arcade-recent`, `readFavorites`, `readRecent` and navigation entries; the old routes were `favorites.html` and `recently-played.html`.
-   - **Impact:** Unrequested browsing features added interface and storage complexity.
-   - **Fix:** Removed pages, links, feature code and obsolete storage operations; retained `arcade-play-stats` and best records.
-   - **Verification:** Interaction suite 168/168; game smoke suite confirms run counts increment and no recent key is written; repository scan finds no feature references outside historical README description.
-
-3. **[Medium — resolved] Generic placeholder/inline game artwork did not communicate actual game play.**
-   - **Evidence:** Baseline included `thumbnail-art.js`; current `assets/games/<id>/thumb.webp`, `og.jpg`, and `logo.svg` exist for each game and are referenced by the shared landing renderer.
-   - **Impact:** Unrelated or abstract decoration makes game discovery less informative and reduces brand coherence.
-   - **Fix:** Real gameplay screenshots/thumbnails, per-game marks, colors and metadata images; no stock placeholders added.
-   - **Verification:** Image paths resolve in route/link audit; screenshot review includes all five gameplay start screens plus Home, Explore, Updates and Neon Rush landing captures.
-
-4. **[Medium — remaining] Main page content is primarily JavaScript-rendered rather than present as complete route HTML.**
-   - **Evidence:** `index.html`, `explore.html`, `categories.html`, `updates.html`, and `about.html` place the generated body in `<div id="pageContent"></div>`; concise `<noscript>` summaries and links are present.
-   - **Impact:** Crawlers without reliable JavaScript execution and users with scripting disabled receive a useful outline, but not the complete page content or controls.
-   - **Fix:** For stronger progressive enhancement, author key headings, descriptions and primary links in initial HTML, then hydrate interactive portions; alternatively add a no-build prerender step only if architecture constraints change.
-   - **Verification:** Source inspection confirms noscript routes/links and Playwright confirms JS-rendered content. No crawler without JS was independently tested.
-
-5. **[High — partially addressed] Mobile 3D world construction still blocks the main thread.**
-   - **Evidence:** The earlier live Lighthouse mobile run of `/Games/neon-rush/game.html` measured Performance 66, LCP 2.0 s and TBT 2,410 ms; the local baseline measured Performance 30, LCP 9.6 s and TBT 5,970 ms. After staged initialization, the constrained local retest measured Performance 40, LCP 6.4 s and TBT 1,600 ms, with a recorded 1,199 ms long task. Cyber Maze’s local follow-up measured Performance 48 and TBT 560 ms; its baseline was 40 and 1,060 ms. These are throttled lab measurements, not physical-device results.
-   - **Impact:** Neon Rush startup is materially less blocking in this test but remains slow; a long main-thread task and delayed play readiness remain. Cyber Maze remains a separate startup concern.
-   - **Fix:** Neon Rush world construction now reports staged progress, yields between major sections, observes an `AbortSignal`, and disposes allocated resources on cancellation or setup failure. Further reduce the remaining boot/compile long tasks; profile and address Cyber Maze separately without changing game mechanics.
-   - **Verification:** Final constrained local Lighthouse retest values above; five-game start/play/pause/resume smoke passes with zero console errors. A Playwright navigation-away check during Neon Rush setup passed with no uncaught page errors. No representative physical-phone frame-rate or thermal test was run.
-
-6. **[Medium — remaining] Home LCP is marginally over the Core Web Vitals good threshold in the live lab run.**
-   - **Evidence:** Live Lighthouse mobile Home: LCP 2.6 s, FCP 1.6 s, TBT 110 ms, CLS 0; Home performance score 93.
-   - **Impact:** LCP is 0.1 s above the 2.5 s “good” target in this one lab run; field data may differ.
-   - **Fix:** Verify the actual LCP element/field data in production; further reduce/preload its critical image or font only if repeat runs identify it as the bottleneck.
-   - **Verification:** Live Lighthouse run, single sample; not a CrUX/field-data measurement.
-
-7. **[Low — verification gap] Full WCAG 2.2 AA contrast and assistive-technology conformance are not proven by category scores.**
-   - **Evidence:** Lighthouse Accessibility scored 100 in audited routes; no manual contrast-ratio matrix, NVDA/VoiceOver run, or WCAG conformance audit artifact is in the repo.
-   - **Impact:** Automated scans can miss focus-context, color, announcement and screen-reader interaction problems.
-   - **Fix:** Run a manual keyboard + screen-reader pass and measure every text/state pairing against 4.5:1/3:1 thresholds before claiming AA conformance.
-   - **Verification:** Keyboard/mobile menu flows were exercised by Playwright, but the stated manual checks remain outstanding.
-
-## 3. Anti-slop design and visual review
-
-### Findings and decisions
-
-- **Purposeful page composition:** Home uses a featured hero plus game collections; Explore prioritizes search/filter and the catalogue; Categories is selection/detail oriented; Updates is a chronological text-first log; About is profile/project oriented; each game overview layers game-specific live scene art behind a compact play panel; gameplay foregrounds canvas, HUD and controls. These were reviewed in saved screenshots rather than judged from CSS alone.
-- **Original product cues:** The portal mark and icon set are project-specific. Game art was captured from the five procedural worlds. Game identity is visible through different environments (night road, floating islands, labyrinth, asteroid field, gravity tunnel) and color accents. No unrelated stock imagery was introduced.
-- **Effects with a job:** Blur/glass is concentrated on overlays/HUD/controls to keep UI legible over a moving 3D scene. The platform uses two `backdrop-filter` declarations in `site.css`; the shared gameplay shell has more because it layers controls on top of active gameplay. Gradients, borders and shadows remain in places that support hierarchy, affordance or scene separation.
-- **Collection cards are not treated as universal page layout:** repeated cards remain in Explore and project/game collections where they represent comparable selectable entities. Updates is not a card grid; game interfaces keep gameplay-specific overlays.
-- **[Medium — design limitation] Shared game-landing composition repeats across five games.** Evidence: `Games/_shared/game-landing.js:342-355` renders the same ordered hero/about/how-to-play/best/more sections for each registry entry. Impact: despite distinct backgrounds, colors, copy and real level names, the overview experience can still feel templated. Fix: test one or two game-specific composition variants only where gameplay and user testing justify them; retain shared semantic components and controls. Verification: reviewed the saved start/landing captures; each game has recognizable real environment art, but the panel and section order are shared. This is a conscious maintainability trade-off and remains a design opportunity.
-- **Typography:** Bricolage Grotesque is a display face, Inter body, monospace reserved for HUD/keys/status details. Fonts are local with `font-display: swap`.
-
-### Visual evidence reviewed
-
-Saved QA captures in `C:\Users\hamzz\AppData\Local\Temp\opencode\qa\shots\` include Home dark/light desktop and mobile, Explore desktop, Updates desktop, Neon Rush landing dark/light/mobile, and start screens for each of the five games. The responsive suite also captured site/game viewports and menu states. Not every route was manually compared at every width/theme; see the responsive limitations below.
-
-### Design verdict
-
-The visual language is coherent and game-specific enough to avoid treating the site as an undifferentiated SaaS dashboard. The most reusable structure remains the shared game landing/start panel; game environments and accent colors do meaningful identity work, but bespoke page composition beyond those variants is a future design opportunity, not a blocking defect. The page still has many rounded collection surfaces by design; this is a conscious catalogue affordance rather than a blanket mandate that every content block be a card.
-
-## 4. Security report
-
-### Implemented and verified
-
-- **CSP:** all 16 HTML documents contain a meta policy; Vercel response headers add `frame-ancestors 'none'` and `upgrade-insecure-requests`. No inline executable script remains; `theme-init.js` is external and synchronous by design.
-- **Live response headers:** `curl.exe -I https://arcade-game-hub-coral.vercel.app/` returned HTTP 200 with CSP, HSTS (`max-age=63072000; includeSubDomains; preload`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and COOP. The Neon Rush gameplay route returned the same relevant policies.
-- **Input/output:** query state is allow-listed/truncated and rendered as text; dynamic template strings are escaped (`pages.js` `esc`, `site.js` `escapeHtml`); category detail uses known registry data. Reviewed `innerHTML` usage is template rendering from escaped input/static trusted templates, not raw query HTML.
-- **Storage:** theme, play counts, mute preference and personal bests are local-only; readers validate shape/range or fall back safely, and writes catch storage failures. Browser storage is not treated as authoritative or confidential. No server leaderboard or sensitive user data exists.
-- **Links/resources:** generated external links use `noopener noreferrer`; no external script/font dependency remains. Static patterns found no `eval`, `document.write`, `javascript:` URL, or likely hard-coded credential. WebGL/audio permissions are not requested from the browser.
-- **Routing:** production unknown route probe returned HTTP 404. The production `/assets/brand/og-image.jpg` response returned `Cache-Control: public, max-age=31536000, immutable`.
-
-### Security limitations / findings
-
-1. **[Medium] Inline style allowance remains.** `style-src 'self' 'unsafe-inline'` is in the CSP because templates use style attributes for per-game accents/positioning. The policy blocks inline scripts but allows inline styles. A future migration to CSS custom-property classes or nonce/hash-based styles would permit a stricter policy.
-2. **[Low] Dependency audit is limited.** There is no package manifest/lockfile and therefore no npm dependency graph to audit. Three.js is vendored at r170 (`Games/_shared/vendor/three.module.min.js`) under its MIT license; no automated CVE scan of the vendored file was run.
-3. **[Low] CSP reports are not collected.** Policy is enforced, but no `report-to`/`report-uri` telemetry exists; adding a reporting endpoint is outside the static no-backend scope.
-4. **[Low] GitHub Pages header limitation.** GitHub Pages ignores `_headers` and `vercel.json`; meta CSP remains but cannot express `frame-ancestors`. The site’s Vercel production host has been verified with the response headers above.
-
-No finding indicates a demonstrated exploitable XSS or secret exposure. This is a frontend audit, not a penetration test or security guarantee.
-
-## 5. Performance and Three.js report
-
-### Measurements
-
-All local Lighthouse numbers use a local Python `http.server` with no compression and Lighthouse mobile throttling; they are not production-field metrics. A live Lighthouse run was also made for Home and Neon Rush gameplay.
-
-| Route / profile | Perf | A11y / BP / SEO | FCP | LCP | TBT | CLS | Transfer |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Home — local baseline | 78 | 100 / 100 / 100 | 3.4 s | 3.4 s | 120 ms | 0.152 | — |
-| Home — local after | 91 | 100 / 100 / 100 | 1.8 s | 3.4 s | 60 ms | 0 | 390 KiB local total |
-| Home — live Vercel mobile | 93 | 100 / 100 / 100 | 1.6 s | 2.6 s | 110 ms | 0 | 269 KiB |
-| Home — local desktop | 100 | 100 / 100 / 100 | 0.5 s | 0.7 s | 0 ms | 0 | 390 KiB local total |
-| Explore — local mobile | 92 | 100 / 100 / 100 | 1.8 s | 3.2 s | 30 ms | 0 | 388 KiB local total |
-| Categories — clean local retry | 94 | 100 / 100 / 100 | 1.8 s | 2.9 s | 20 ms | 0 | — |
-| Updates — clean local retry | 94 | 100 / 100 / 100 | 1.8 s | 2.8 s | 60 ms | 0 | — |
-| About — local mobile | 93 | 100 / 100 / 100 | 1.8 s | 3.0 s | 30 ms | 0 | 344 KiB local total |
-| Neon Rush landing — local baseline | 66 | 100 / 100 / 100 | 1.6 s | 3.3 s | 1,420 ms | 0.019 | — |
-| Neon Rush landing — local mobile after | 92 | 100 / 100 / 100 | 1.4 s | 3.1 s | 140 ms | 0.008 | 343 KiB local total |
-| Neon Rush landing — local desktop | 87 (87–93 across runs) | 100 / 100 / 100 | 0.3 s | 0.7 s | 310 ms in first run | 0.007 | 351 KiB local total |
-| Cyber Maze gameplay — local mobile earlier run | 50 | 100 / 100 / 100 | 5.8 s | 6.7 s | 470 ms | 0 | 956 KiB local total |
-| Cyber Maze gameplay — local mobile follow-up | 48 | — | 5.9 s | 6.8 s | 560 ms | 0 | 956 KiB local total |
-| Neon Rush gameplay — local mobile earlier baseline | 31 | 100 / 100 / 100 | 3.6 s | 9.1 s | 5,350 ms | 0 | 1,017 KiB local total |
-| Neon Rush gameplay — local mobile constrained baseline retest | 30 | — | — | 9.6 s | 5,970 ms | — | — |
-| Neon Rush gameplay — local mobile after staged initialization | 40 | — | 3.6 s | 6.4 s | 1,600 ms | 0.001 | 1,020 KiB local total |
-| Neon Rush gameplay — live Vercel mobile (earlier run) | 66 | 100 / 100 / 100 | 1.2 s | 2.0 s | 2,410 ms | 0 | 367 KiB |
-
-A retry during unrelated high host CPU load produced 62 for Categories and 59 for Home with multi-second “Unattributable” tasks; clean retry values are shown above. Desktop Neon Rush landing also varied between runs. Lab LCP and TBT are not INP or CrUX field measurements. INP and gameplay frame rate were not measured.
-
-### Optimizations confirmed in the tree
-
-- Self-hosted Bricolage Grotesque/Inter WOFF2, preloaded; below-fold images lazy-load and declare dimensions; Home’s Neon Rush thumbnail is preloaded.
-- Removed `thumbnail-art.js` and replaced inline card illustration with optimized WebP gameplay images. Social image is progressive JPEG (~105 KiB) instead of the prior ~515 KiB PNG.
-- Script execution is deferred except the pre-paint theme init. Site/page renderer timing now waits for DOMContentLoaded; this reduced observed Updates CLS from 0.874 to 0.
-- Three.js is only referenced from gameplay pages. Per-game renderers cap pixel ratio, pause/resume is present, and `pagehide` handlers dispose renderer/geometry/material/texture resources. Neon Rush handles document visibility in `game.js` and disposal in `world.js`.
-- Neon Rush setup yields between major world sections, updates the loading status, accepts an abort signal on page exit, and disposes resources if construction throws or is cancelled. Shader preparation and initial scene work still produce long tasks in the constrained lab trace.
-- Game geometry/material pooling/reuse is present in shared/per-game world code. This audit reviewed lifecycle/disposal call sites; it did not profile GPU draw calls or memory after long sessions.
-
-### Remaining performance work
-
-- Further reduce Neon Rush’s remaining main-thread startup/shader tasks and profile Cyber Maze separately on constrained mobile CPUs; staged Neon Rush setup lowered the measured local TBT but did not remove long tasks.
-- Measure actual INP, FPS, GPU memory and repeat sessions on representative physical devices.
-- Consider responsive image variants for large game art if repeat production traces show meaningful transfer savings; current thumbnails are already compact WebP.
-- Local Python server results lack gzip/Brotli and production caching; use Vercel runs for transfer assessment.
-
-## 6. Accessibility report
-
-### Verified improvements
-
-- Landmarks, skip links, semantic navigation/buttons, visible focus, `aria-current`, labels, alt text, one main H1 per route and repaired Explore card heading levels.
-- Mobile menu: opaque panel, scroll lock, main/footer `inert`, focus trap, Escape close and focus restoration.
-- Gameplay overlays have accessible names and hidden/inert state synchronization. Labels for game cards and gameplay brand links were corrected.
-- Reduced-motion rules cover site/game transitions and animations; game overlay visibility delay is disabled under reduced motion.
-- Accessibility category scored 100 in the reported Lighthouse runs. Responsive suite reported 199/199 checks; interaction suite reported 168/168.
-
-### Remaining limitations
-
-- A score of 100 is not WCAG certification. A focused token spot-check found and corrected the light-theme `--faint` text color from `#6b7b8c` to `#556575` (5.18:1 against `#f3eee4`); contrast was not comprehensively measured against every surface/state, and no screen reader was used.
-- 360 px HUD metadata remains intentionally compact (roughly 9.6–10 px in shared game HUD labels) to fit multiple stats. This is a legibility concern, not itself a WCAG minimum-font violation; larger text would need a responsive layout decision rather than just a blanket font-size change.
-- Keyboard gameplay was smoke-tested at a basic level, but each game’s complete control mapping, focus behavior during end states, touch-control gestures and screen-reader discoverability were not tested exhaustively.
-- Automated responsive coverage did not include every width, browser zoom factor or orientation listed in the request.
-
-## 7. SEO and AEO report
-
-- Static audit found 16 HTML pages with titles, descriptions, canonicals, robots directives, CSP, language, viewport, Open Graph/Twitter metadata and one H1. Descriptions were all ≤160 characters; JSON-LD parse audit reported no problems.
-- `sitemap.xml` has 10 indexable canonical URLs; all 10 returned HTTP 200 in the link audit. `robots.txt` references the sitemap. Unknown production route probe returned HTTP 404. `404.html` is `noindex, follow`.
-- Structured data reflects visible entities: WebSite/FAQ, CollectionPage/ItemList, BreadcrumbList, Person, VideoGame. No fake ratings/reviews were found. Home FAQ schema questions/answers matched the visible FAQ in functional tests.
-- `llms.txt` describes the five games, route links, actual controls, local storage and developer profile; the Explore description was corrected to mention sorting and grid/list views.
-- **Crawlability limitation:** primary body content on platform routes is rendered in `pages.js`; noscript summaries expose route purpose and direct links, not the full interactive catalogue. A crawler with JS disabled will not see every card, update or About detail.
-- Canonical/OG/sitemap host is hard-coded as `https://arcade-game-hub-coral.vercel.app`; if the site moves, update the source metadata and sitemap/robots/llms references. No ranking or AI-search visibility is promised.
-
-## 8. Functional testing report
-
-| Test | Result | Scope / limit |
+| Area | Count / files | Notes |
 | --- | --- | --- |
-| Static HTML audit | 16 HTML, 0 reported problems | Regex/JSON-LD and attribute audit; not a standards-based HTML validator |
-| Project JS syntax | 18 non-vendor JS files pass `node --check` | Vendored Three.js excluded |
-| Link/page crawl | 21 local pages; 54 unique internal URLs; 0 broken internal links; 0 page errors | Also enumerated 27 external URLs but did not prove every external service is available |
-| No-JavaScript fallback | 16/16 routes returned readable body content and at least one link; all content/game routes had a `<noscript>` explanation, 404 is static | Playwright with `javaScriptEnabled: false`; gameplay correctly explains it requires JavaScript |
-| Sitemap | 10/10 production sitemap URLs HTTP 200 | Verified from local checker against live origin |
-| Unknown live route | HTTP 404 | Production Vercel host |
-| Interaction suite | 168 passed, 0 failed | Themes, mobile menu, URL state, updates, About data, storage, end screen, 404 |
-| Responsive suite | 199 passed, 0 failed | Widths 360/390/430/768/1024/1440, both themes for principal routes; menu widths 360/390/430 |
-| Gameplay smoke | 5/5 games start/play/pause/resume; 1280×800 canvas; zero console errors | Does not constitute every level/win/lose/replay/touch scenario for every game |
-| Lighthouse accessibility / best practices / SEO | 100/100/100 for routes reported | Automated lab audits only; does not certify WCAG or security |
-| Secret/dangerous API grep | no likely literal credential, `eval`, `document.write`, or `javascript:` pattern found | Pattern scan can miss encoded/indirect issues |
-| Dependency audit | Not available | No package manifest/lockfile; vendored library reviewed by version/license only |
+| HTML routes | 16 | `index`, `explore`, `categories`, `updates`, `about`, `404`, five `Games/<id>/index.html`, five `Games/<id>/game.html` |
+| JavaScript | 19 files | 18 project scripts (all pass `node --check`) + vendored `three.module.min.js` r170 (691,648 bytes, MIT header) |
+| Stylesheets | 9 CSS files | `site.css`, shared shell/landing/game CSS, per-game CSS |
+| Assets | 65 files, ~0.95 MB | Brand marks, 5 game thumbnail/OG/logo sets, project and tech SVGs, two self-hosted WOFF2 fonts |
+| Data registries | `games.js`, `updates.js`, `Games/_shared/landing-data.js` | 5 games, 5 categories, 5 update entries, landing copy |
+| Build / dependencies | None | No `package.json`, lockfile, bundler or framework; no `LICENSE` file in the repository |
+| Persistence | `localStorage` only | Theme, play counts, mute preference, personal bests and best times; no backend, accounts, ads or analytics |
+| Headers / hosting | `vercel.json`, `_headers`, `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest` | Live host is Vercel; GitHub Pages ignores `_headers`/`vercel.json` |
 
-No `html-validate`, Stylelint, axe, npm audit manifest or formal browser test framework is installed in the repository. Browser checks use temporary Playwright/Lighthouse tooling outside the zero-build project.
+### Architecture and routes
 
-## 9. Five-game testing report
+| Route | Function |
+| --- | --- |
+| `/` | Hero, stats strip, featured games, recently added, popular on this device, platform answer block, latest updates, visible FAQ, CTA band |
+| `/explore.html` | Search, category/difficulty filters, sort, grid/list view, URL-synchronised state |
+| `/categories.html` | Category selection and detail, URL-synchronised state |
+| `/updates.html` | Five completed-work entries with category filters |
+| `/about.html` | Developer profile, skills, projects, experience, platform notes and links |
+| `/404.html` | Static recovery page, `noindex, follow` |
+| `/Games/<id>/index.html` | Shared landing renderer over per-game data, real game art, controls, tips, local best, related games |
+| `/Games/<id>/game.html` | Playable Three.js game with HUD, start/pause/end overlays, share, theme and mute |
 
-All five games passed the available common smoke flow: the gameplay route opens, Start works, play state is reached, Pause/Resume transitions work, canvas backing dimensions are 1280×800, local run count increments, removed recent-history state is not written, and no console errors were captured.
+---
 
-| Game | Start / play / pause / resume | Canvas | Smoke notes |
-| --- | --- | --- | --- |
-| Neon Rush | Pass | 1280×800 | Attract → playing → paused → playing; run count 1; no console errors |
-| Skybound | Pass | 1280×800 | Boot → playing → paused → playing; run count 1; no console errors |
-| Cyber Maze | Pass | 1280×800 | Boot → playing → paused → playing; run count 1; no console errors |
-| Asteroid Escape | Pass | 1280×800 | Boot → playing → paused → playing; score advanced during smoke; run count 1 |
-| Gravity Shift | Pass | 1280×800 | Boot → playing → paused → playing; run count 1; no console errors |
+## 3. Findings register (audit start)
 
-**Not claimed as fully tested:** every keyboard mapping, touch gesture, level progression, collision/failure/victory branch, sound output/device, share clipboard fallback, best-score persistence across every game, repeated-play memory behavior, or hardware GPU cleanup. The interaction suite covered record persistence for Cyber Maze; it is not a per-game end-to-end victory/restart matrix.
+Severity reflects user impact and the audit brief. "Open" means not yet fixed at audit start.
 
-## 10. Responsive and visual testing report
+| ID | Severity | Status at audit start | Finding | Evidence | Required correction |
+| --- | --- | --- | --- | --- | --- |
+| F1 | **High** | Open | Gameplay routes ship no static shell or live `<h1>`; first paint/LCP waits for JavaScript + Three.js | Cyber Maze mobile LH: FCP 5.5 s, LCP 6.4 s, LCP node `h1.gs-title#gsStartTitle`; raw HTML has only `<div id="gameRoot"></div>` and a `<noscript>` H1 | Add lightweight static boot markup (H1 + game name + loading note + link back) inside `#gameRoot`, styled in shared CSS, replaced by the shell on mount |
+| F2 | **High** | Open (partly mitigated earlier) | Neon Rush start card is hidden behind a full-screen boot overlay until the WebGL world and shaders are ready; two multi-second boot tasks remain | Neon Rush mobile LH: Perf 41, FCP 3.6 s, LCP 6.5 s, TBT 1.6 s; boot profile: 2,859 ms module/Three task, ~500 ms staged build, 1,729 ms `prepare()` compile task (unthrottled SwiftShader run) | Paint the static start screen immediately; turn the boot overlay into a compact status pill; keep Play disabled until `attract`; retain staged build, `compileAsync`, abort/dispose |
+| F3 | **Medium** | Open (regression from prior refinement) | HTML-first fallback introduced 0.1357 layout shift on all five platform pages | LayoutShift observer with delayed JS: `MAIN#main.page` moves from `[0,115,…]` to `[0,0,…]` on `/`, `/explore`, `/categories`, `/updates`, `/about`; LH CLS 0.139 (mobile), 0.05 (desktop Home); cause: `.static-primary-nav` in normal flow above a `.page` that reserves a fixed header's height | Make the fallback nav a fixed bar of `var(--header-h)` (single-row, scrollable on narrow screens) so content starts at the same offset before and after hydration; mirror the full Home hero in the static fallback for desktop geometry |
+| F4 | **Medium** | Open | Landing pages repeat generic headings, duplicate the best score three times and share an inaccurate touch sentence | `game-landing.js` hard-codes "Your best is waiting.", "One more cabinet.", "Tips from the arcade", "Tap the board directly"; `landing-data.js` has no per-game CTA/more/touch copy; two layout orders only | Add per-game data fields (section eyebrows, CTA copy, related copy, accurate touch note, objective fact), add a third composition order for Cyber Maze, and stop repeating the best score inside the objective aside |
+| F5 | **Medium** | Verification item | Neon Rush landing TBT varied widely between runs (140 ms in the earlier clean run, 850 ms in the audit-start run) | `lh-final-summary.json` vs `audit-neon-landing-mobile.json` on the same source | Re-run under low host load; report range honestly; no speculative code change unless repeatable |
+| F6 | **Medium** | Open (verification gap) | Accessibility conformance is not proven by Lighthouse 100 | No screen-reader session, zoom/reflow matrix, or full contrast-pair matrix; only a prior `--faint` token spot-check | Keep as documented limitation; do not claim WCAG certification |
+| F7 | **Low** | Open | Strict-CSP and platform limitations remain | Meta CSP cannot set `frame-ancestors`; GitHub Pages ignores header rules; CSP reporting not configured; canonical/OG/sitemap host hard-coded to the Vercel domain | Document; header protections rely on Vercel/Netlify/Cloudflare |
+| F8 | **Low** | Open | Supply-chain tracking is minimal | Vendored Three.js r170 (MIT header) with no lockfile, SBOM or CVE scanner; repository has no `LICENSE` file | Optional follow-up: add a licence and a dependency inventory; out of scope for this pass |
+| F9 | **Low** | Open | Platform body is still JS-rendered beyond the first screen | HTML-first fallbacks cover headings, summaries and links; cards, filters, FAQ and updates are still injected | Accept as an architecture trade-off for a zero-build site; documented under SEO/AEO |
+| F10 | **Low** | Recorded | Test tooling is external and one QA assertion was date-brittle | Interaction suite initially reported 2 failures solely because it expected every update dated "today" (2026-12-18) and hard-coded "Dec 18, 2026"; authoring date was 2026-12-18 | Test harness fixed to compare against the real current date and ISO-derived readable dates; product code unchanged |
 
-### Responsive suite
+### What the prior refinement pass already fixed (retained, verified at audit start)
 
-- **Passed:** 199 checks, 0 failures at 360, 390, 430, 768, 1024 and 1440 px, across dark/light configurations for principal platform routes; game landing and gameplay pages were sampled at phone/tablet/desktop widths. Menu was checked at 360/390/430 px.
-- **Checks:** no horizontal overflow/clipping, menu bounds and links, page errors/network failures, target sizing, and gameplay canvas viewport fit.
-- **Requested but not covered exhaustively:** 375 px, 1366 px, extra-large desktop, actual portrait/landscape rotation, browser zoom, and long-text stress cases across every route.
+- Strict CSP `style-src 'self'` in all 16 HTML pages, `_headers` and `vercel.json`; 0 `unsafe-inline`, 0 `style=` attributes, 0 inline `<style>` blocks; per-game accents moved to finite CSS selectors.
+- Shared-shell pause/visibility now cancels `requestAnimationFrame` (0 schedules while paused, resumes afterwards); focus stays inside the pause dialog; landing tilt works and produces no CSP violations.
+- 44 px shared gameplay controls, two-row mobile HUD, focus wrapping in pause/end dialogs.
+- HTML-first headings, summaries, actions and fallback navigation on the five platform pages; gameplay-specific landing order/copy fields; docs and changelog started.
+- Earlier baseline-to-refinement Lighthouse evidence is kept in `C:\Users\hamzz\AppData\Local\Temp\opencode\qa\` (`before-*.json`, `neon-*.json`, `cyber-*.json`, `lh-final-summary.json`). Those numbers are historical and are not presented as current results.
 
-### Visual review
+---
 
-Reviewed actual captures included Home dark/light, Explore, Updates, Neon Rush landing in dark/light/mobile, mobile menu, representative gameplay screens and each of the five gameplay start screens. The game captures show game-world-specific scenery and UI accent colors; common controls and panel hierarchy remain shared. This is a screenshot review, not pixel-diff visual regression or a complete every-page/every-theme/every-viewport review.
+## 4. Functional audit
 
-## 11. Modified files
+All tests ran against the audit-start tree from the local threaded server. Commands and full logs are in the temporary QA folder.
 
-### Files changed between `528ac55` and `e906843`
+| Check | Audit-start result | Scope and honest limits |
+| --- | --- | --- |
+| Static HTML audit (`audit-static.py`) | 16 HTML files, **0 problems** | Titles, descriptions (123–158 chars), canonical, robots, CSP meta, `theme-init.js`, lang/charset/viewport, OG/Twitter, JSON-LD parse, image alt/dimensions, `target="_blank"` rel, no external assets, H1 count. Note: game pages' static H1 is inside `<noscript>` (finding F1) |
+| JavaScript syntax (`node --check`) | 18/18 project scripts pass | Vendored Three.js excluded |
+| Interaction suite (`qa-interact.mjs`) | **166 passed, 2 failed** — both failures are the date-brittle harness assertions (F10), fixed afterwards | Themes/persistence, mobile menu, Explore filters + URL state, Categories, Updates, About, all five landings, shell finish/best flow, storage validation, 404. Not re-run after the harness fix at audit start; see post-fix report |
+| Page crawl (`qa-pages.mjs`) | 17 pages load with 200; **13 flagged image groups were false positives** from `loading="lazy"` images not yet fetched at `networkidle` | QA script updated to scroll before decoding check; clean rerun recorded in post-fix report |
+| Link crawl (`qa-links.mjs`) | 21 pages, **0 broken internal links, 0 page errors**, 10/10 sitemap paths return 200 on the local server | External URLs were listed, not fetched or guaranteed; sitemap check hits the local server's matching path, not the public origin |
+| No-JS / progressive enhancement | 16/16 routes previously verified readable without JavaScript (prior audit); current pass re-checks fallbacks via interaction suite | Gameplay requires JavaScript by design and explains so in `<noscript>` |
+| CSP + loop probe (`qa-csp-loops.mjs`) | Skybound, Cyber Maze, Asteroid Escape, Gravity Shift: `state=playing`, CSS custom-property probe works, **0 rAF schedules while paused**, resume schedules frames again, focus in pause dialog, no CSP errors; landing tilt `-2.21deg / -0.21deg` | Neon Rush uses its own shell and was verified by the smoke suite instead |
+| Five-game smoke (`qa-games-async.mjs`) | **5/5 pass**: attract/boot → playing → paused → playing; canvas 1280×800; play count 1; no `arcade-recent`; 0 console/page errors | Common flow only; complete win/lose, every key, touch gestures, share, audio and long sessions are not covered per game |
+| Responsive suite (`qa-responsive.mjs`) | 199/199 on the 21 Dec run of the same working tree (captures at 360–1440 px, both themes, menu, canvas fit) | Not re-run before this report; post-fix rerun is authoritative. 375/1366 px, zoom, physical orientation and long-text stress are not covered |
+| Security pattern scan | 19 `innerHTML` assignments; 0 `eval`, `new Function`, `document.write`, `javascript:` or `console.log`; 6 `target="_blank"` links all carry `noopener noreferrer` | Pattern scan, not a penetration test or taint analysis |
 
-The full comparison is 106 paths (4,391 insertions / 3,261 deletions in the base-to-HEAD diff). Grouped below by purpose; brace patterns expand to the listed files.
+---
 
-**Platform documents/config**
-- Added: `404.html`, `_headers`, `vercel.json`, `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest`, `theme-init.js`, `favicon.ico`.
-- Changed: `index.html`, `explore.html`, `categories.html`, `updates.html`, `about.html`, `favicon.svg`, `README.md`, `site.css`, `site.js`, `pages.js`, `games.js`, `updates.js`.
-- Removed: `favorites.html`, `recently-played.html`, `thumbnail-art.js`.
+## 5. Five-game testing report
 
-**Shared gameplay implementation**
-- Changed: `Games/_shared/arcade-game.css`, `Games/_shared/game-landing.css`, `Games/_shared/game-landing.js`, `Games/_shared/game-shell.css`, `Games/_shared/game-shell.js`.
-- `Games/_shared/audio.js`, `touch.js`, `landing-data.js`, and `vendor/three.module.min.js` remain in the architecture; the vendored Three.js file was not part of the base-to-HEAD changes.
+Common smoke result at audit start (all with zero console errors):
 
-**Game route documents**
-- Changed landing and gameplay HTML for each of `Games/neon-rush/`, `Games/skybound/`, `Games/cyber-maze/`, `Games/asteroid-escape/`, `Games/gravity-shift/` (`index.html` and `game.html`).
-- Additional changes: `Games/neon-rush/game.css`, `Games/neon-rush/game.js`.
+| Game | Route | Smoke flow | Canvas | Notes |
+| --- | --- | --- | --- | --- |
+| Neon Rush | `/Games/neon-rush/game.html` | attract → playing → paused → playing | 1280×800 | 3 sectors / 35-40-45 s, 3 hull points; static start markup; boot overlay hides it until ready (F2) |
+| Skybound | `/Games/skybound/game.html` | boot → playing → paused → playing | 1280×800 | 3 islands, double jump, checkpoints; shell injected by JS (F1) |
+| Cyber Maze | `/Games/cyber-maze/game.html` | boot → playing → paused → playing | 1280×800 | 3 grids 9/13/17, keys 3/4/5, sentinels, minimap; shell injected by JS (F1) |
+| Asteroid Escape | `/Games/asteroid-escape/game.html` | boot → playing → paused → playing | 1280×800 | HUD score advanced during smoke; 3 sectors of 40 s, 3 hull plates (F1) |
+| Gravity Shift | `/Games/gravity-shift/game.html` | boot → playing → paused → playing | 1280×800 | 3 tunnels, 4 surfaces; timer-free score/time HUD (F1) |
 
-**New visual assets**
-- `assets/brand/`: `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `logo-mark.svg`, `muhammad-hamza.webp`, `og-image.jpg` (the final JPG replaced an intermediate PNG before `e906843`).
-- `assets/fonts/`: `bricolage-grotesque-latin-var.woff2`, `inter-latin-var.woff2`.
-- For each of `asteroid-escape`, `cyber-maze`, `gravity-shift`, `neon-rush`, `skybound`: `assets/games/<id>/logo.svg`, `og.jpg`, `thumb.webp`.
-- `assets/projects/`: `arcade.webp`, `home-credit-dashboard.webp`, `honest-benchmarks.webp`, `netinfo.webp`, `ocean-explorer.webp`, `vaultpay.webp`.
-- `assets/social/`: `facebook.svg`, `fiverr.svg`, `github.svg`, `gmail.svg`, `instagram.svg`, `leetcode.svg`, `linkedin.svg`.
-- `assets/tech/` (28 files): `bootstrap.svg`, `c.svg`, `cplusplus.svg`, `csharp.svg`, `css3.svg`, `flask.svg`, `git.svg`, `github.svg`, `html5.svg`, `javascript.svg`, `jquery.svg`, `jupyter.svg`, `keras.svg`, `nextjs.svg`, `numpy.svg`, `pandas.svg`, `php.svg`, `pycharm.svg`, `python.svg`, `pytorch.svg`, `react.svg`, `scikitlearn.svg`, `selenium.svg`, `tensorflow.svg`, `threejs.svg`, `vercel.svg`, `visualstudio.svg`, `vscode.svg`.
+**Explicitly not verified:** full level completion, deliberate failure/revival branches, every keyboard mapping, touch gesture quality on a physical device, audio output, share/clipboard fallback, memory/GPU cleanup after long play, and frame rate on real phones. The shell finish/best flow was exercised on Cyber Maze only.
 
-**Audit documentation:** added `AUDIT-REPORT.md` and linked it from `README.md`. At the completion of the audit pass, application source matched `e906843`; no commit or push was made.
+---
 
-### Post-audit route fix (Dec 21, 2026)
+## 6. UI/UX, responsive and anti-slop review
 
-A directory-listing screenshot showed that folder-style overview URLs could expose a directory listing on hosts that do not automatically resolve `index.html`. The game overview links in `games.js`, no-JavaScript fallbacks in `index.html`, `explore.html`, `categories.html` and `updates.html`, and the game links in `404.html` now target explicit `index.html` files. All `playUrl` values still target each game's explicit `game.html`. Canonical metadata, structured data and sitemap URLs remain directory-style to preserve the established Vercel routes.
+### What works
 
-**Follow-up verification:** all five overview and five gameplay documents returned HTTP 200 on a local static server; all 19 JavaScript files passed `node --check`; all ten registry overview/Play paths resolve to files. The browser-based crawl checked 21 pages, 54 unique internal URLs and 10 sitemap routes: 0 broken internal links, 0 page errors, and all 10 sitemap routes returned HTTP 200 locally. No commit or push has been made.
+- Game identity is carried by real procedural worlds, per-game logos, accent pairs and distinct copy; no stock art or fabricated screenshots.
+- Platform navigation, hero, catalogue cards, editorial update log and profile page each use structures suited to their content rather than one repeated template.
+- Gameplay keeps the canvas dominant; overlays, HUD and touch pads stay legible over moving 3D scenes. Mobile HUD was reorganised to two rows with 44 px targets.
+- Reduced motion is respected; dark and light themes are complete; mobile menu is focus-trapped, scroll-locked and makes the page inert.
 
-### Neon Rush startup follow-up (Dec 21, 2026)
+### Audit-start design debts
 
-`Games/neon-rush/world.js` now yields to the browser between major world-building sections and reports progress text. Construction listens for an `AbortSignal` and disposes allocated geometry, materials, textures and the renderer when cancelled or when setup throws. `Games/neon-rush/game.js` aborts setup on `pagehide`, prepares the start scene and shows errors through the existing boot UI. Game mechanics and routes were not changed.
+1. **Platform CLS from the fallback header (F3).** The fallback nav was added for no-JS users but was not styled to the fixed-header geometry, so every platform page shifts once scripts arrive. Visible on slower mobile connections.
+2. **Templated landing-page rhythm (F4).** Reviewed in `evidence/audit-start/landing-*.png` and the earlier 390 px capture:
+   - identical eyebrows ("About the game", "How to play", "More from the arcade", "Tips from the arcade") on every cabinet;
+   - identical lowercase "Your best is waiting." band and score module (the best score is already in the hero facts and again in the objective tag);
+   - identical "One more cabinet." related block;
+   - shared controls note claiming "Touch controls are built in. On a phone, use the on-screen buttons or tap the board directly." — there is no board-tap control in any game, and the real touch schemes differ (hold pads, stick + jump, D-pad, stick/drag, shift buttons);
+   - only two composition orders, with Cyber Maze's "hard" positioning not changing the flow.
+3. **Boot experience (F1/F2).** Shared-shell games show a blank `#gameRoot` until scripts arrive; Neon Rush shows a full-screen loading veil over an already-complete start card.
 
-**Measured local follow-up:** under the same constrained mobile Lighthouse setup, the baseline retest measured Performance 30, LCP 9.6 s and TBT 5,970 ms. After the change, one final run measured Performance 40, LCP 6.4 s, TBT 1,600 ms and CLS 0.001. The retest still recorded a 1,199 ms Neon Rush JavaScript long task; these local results are not production-field or physical-device measurements. Cyber Maze’s separate local follow-up measured Performance 48, LCP 6.8 s and TBT 560 ms, but its results should not be attributed to the Neon Rush source change.
+---
 
-**Regression checks:** all 18 non-vendor project JavaScript files passed `node --check`; static audit reported 0 problems across 16 HTML documents; the five-game start/play/pause/resume smoke passed with zero console errors. A Playwright navigation-away check during Neon Rush setup passed with no uncaught page errors. The work remains uncommitted and unpushed.
+## 7. Performance and Three.js report
 
-## 12. Remaining issues and final verdict
+### Lighthouse (local static server, simulated mobile/desktop, no compression)
 
-### Prioritized follow-up
+Audit-start runs (`lh-audit.mjs`, 22 Dec 2026):
 
-1. **High:** Further reduce Neon Rush’s remaining mobile startup long tasks and profile Cyber Maze separately; then remeasure on live mobile and representative physical devices.
-2. **Medium:** Bring live Home LCP below 2.5 s reliably using repeat production traces/field data, not one Lighthouse run.
-3. **Medium:** Put primary route headings, summaries and links in initial HTML so the no-JavaScript/crawler experience contains more than a synopsis.
-4. **Medium:** Complete manual WCAG 2.2 AA contrast, keyboard, screen-reader, zoom and orientation review; do not infer conformance from Lighthouse 100.
-5. **Low:** Reduce the CSP inline-style allowance if templates can use finite classes/CSS properties safely.
-6. **Low:** Add a minimal dependency inventory/CVE tracking mechanism for the vendored Three.js release if maintenance policy requires it; no build system is needed to do this.
-7. **Low:** Add viewport coverage for 375/1366 px and large desktop, plus physical-device gameplay frame-rate and long-session memory tests.
+| Route / profile | Perf | A11y / BP / SEO | FCP | LCP | TBT | CLS | LCP element |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| Home — mobile | 86 | 100 / 100 / 100 | 1.8 s | 3.3 s | 30 ms | **0.139** | static `p.hero__lead` |
+| Home — desktop | 100 | 100 / 100 / 100 | 0.4 s | 0.7 s | 0 ms | 0.05 | Neon Rush thumbnail |
+| Explore — mobile | 86 | 100 / 100 / 100 | 1.8 s | 3.3 s | 40 ms | **0.139** | static `p.page-head__lead` |
+| Neon Rush landing — mobile | 73 | 100 / 100 / 100 | 1.4 s | 3.1 s | 850 ms* | 0.008 | `h1.lp-title` |
+| Cyber Maze gameplay — mobile | 60 | 100 / 100 / 100 | 5.5 s | 6.4 s | 210 ms | 0 | JS-injected `h1#gsStartTitle` |
+| Neon Rush gameplay — mobile | 41 | 100 / 100 / 100 | 3.6 s | 6.5 s | 1,600 ms | 0.001 | covered `span` in start title |
 
-### Final verdict: PASS WITH LIMITATIONS
+\* Landing TBT was 140 ms in the 21 Dec clean run; the audit-start run's 850 ms occurred while the host was otherwise quiet, so it is recorded as run-to-run variance (F5) rather than a proven regression. Transfer sizes (e.g., 393 KiB Home, 960–1,020 KiB gameplay) reflect the uncompressed local server; Vercel serves compressed assets and these figures are not production transfer estimates.
 
-**Evidence:** 168/168 interaction tests, 199/199 responsive checks, five gameplay smoke tests, 16-page static audit with zero reported problems, 18 project JS syntax checks, 54 internal URLs with zero broken links, all 10 sitemap URLs returning HTTP 200, production 404 behavior, production security headers, and Lighthouse accessibility/best-practices/SEO scores of 100 on the audited routes.
+### Neon Rush boot profile (`profile-neon-boot.mjs`, mobile viewport, desktop SwiftShader, unthrottled)
 
-**Why not PASS:** the Neon Rush follow-up still measured 1.60 s mobile TBT and a 1.2 s long task; live Home LCP is 2.6 s in the measured lab run. Complete mobile-game state coverage, physical-device performance, manual assistive-technology testing and strict WCAG AA contrast verification also remain outstanding. Automated results are evidence of tested behaviors, not a guarantee of security, accessibility conformance, field performance or search ranking.
+| Phase | Timing | Long task |
+| --- | --- | --- |
+| Module fetch/parse/evaluate (before first `Opening the night circuit…` status) | ends ≈ 3.17 s | **2,859 ms** starting at 314 ms |
+| Staged world build (11 yields: horizon, road, city, lights, signs, hover-cycle, effects, barriers, orbs, engine) | ≈ 3.17 → 3.67 s | one 82 ms task |
+| Engine/attractor preparation | ≈ 3.67 → 4.03 s | 361 ms |
+| `world.prepare()` → `renderer.compileAsync` | 4.09 → 5.82 s | **1,729 ms** |
+| End state | `attract` | — |
+
+Interpretation: under software WebGL, Three.js module evaluation and shader compilation dominate. The staged build itself is already fine-grained (~500 ms total). The actionable UX defect is that the start screen is hidden until the end of this chain, which also makes it the LCP element. Real phones with hardware WebGL should compile far faster, but this was not measured on a physical device.
+
+### Other observations
+
+- Fonts are self-hosted and preloaded; below-fold images lazy-load with explicit dimensions; platform scripts are deferred; Three.js loads only on gameplay pages.
+- The local server lacks Brotli/gzip, so Lighthouse LCP/FCP are pessimistic relative to Vercel. No field (CrUX) data, INP, FPS, thermal or memory measurements were collected.
+- `prepare()` already uses `compileAsync`, and world construction already yields between sections, observes an `AbortSignal` and disposes resources on cancel/error.
+
+---
+
+## 8. Security report
+
+### Verified controls
+
+- **Strict CSP on all 16 HTML pages:** `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'`. No `'unsafe-inline'` anywhere in the repo. `vercel.json` and `_headers` add `frame-ancestors 'none'`, HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, COOP and long-lived caching for `/assets/*`.
+- **No third-party execution:** no external scripts, stylesheets, fonts or trackers; fonts are local WOFF2.
+- **Rendering:** 19 `innerHTML` assignments are static templates or pass values through `escapeHtml`/`esc`; query parameters are allow-listed and truncated; category/game detail uses the registry. Dynamic CSS values go through `style.setProperty` (permitted by `style-src 'self'` for CSSOM), verified by the CSP probe and landing tilt.
+- **No dangerous primitives:** 0 `eval`, `new Function`, `document.write`, `javascript:` URLs or `console.log` in project scripts (vendored Three.js excluded from scans).
+- **Links:** 6 `target="_blank"` anchors, all with `noopener noreferrer`.
+- **Storage:** local only, shape-validated readers, clamped values, writes wrapped in try/catch; tampered-storage and blocked-storage tests pass.
+- **Dependencies:** Three.js r170 vendored with its MIT licence header. No `package.json`/lockfile to audit. Repository has no `LICENSE` file.
+
+### Limitations
+
+- Header-level protections (`frame-ancestors`, HSTS) exist only where `vercel.json`/`_headers` are honoured; the meta CSP can not express `frame-ancestors`, and GitHub Pages ignores both files.
+- No CSP reporting endpoint, no penetration test, no automated dependency/CVE scanning.
+- The live deployment was not re-probed during this audit round; header checks from the previous audit are historical.
+
+---
+
+## 9. SEO and AEO report
+
+- **On-page metadata:** all 16 documents have unique titles, descriptions (123–158 chars), canonicals (except 404, which is `noindex, follow`), robots directives, Open Graph/Twitter cards and parseable JSON-LD. All 10 indexable URLs are in `sitemap.xml` and returned 200 locally; `robots.txt` points to the sitemap.
+- **Structured data:** WebSite + FAQPage on Home (FAQ schema matches the six visible questions/answers exactly, verified in the interaction suite), CollectionPage/ItemList on Explore and Categories, BreadcrumbList, Person on About, VideoGame + BreadcrumbList on game landings. No fabricated ratings or reviews.
+- **AEO:** `llms.txt` accurately lists the five games, controls, platform facts (five games, 15 levels/sectors/tunnels, local storage keys), pages and developer profile. Home's visible FAQ answers the core questions in plain text.
+- **HTML-first status:** platform pages now expose headings, summaries and navigation links without JavaScript; the full catalogue, filters, FAQ and updates remain JS-rendered (F9). Game pages expose only a `<noscript>` block (F1).
+- **Host coupling:** canonicals, OG images, sitemap and `llms.txt` hard-code `https://arcade-game-hub-coral.vercel.app`; moving hosts requires a coordinated update. No ranking, indexing or AI-answer visibility is promised.
+
+---
+
+## 10. Accessibility report
+
+- **Automated:** Lighthouse Accessibility 100 on Home (mobile/desktop), Explore, Neon Rush landing, Cyber Maze game and Neon Rush game. Interaction suite covers keyboard menu flow, focus containment in the mobile menu and pause dialog, and FAQ toggling.
+- **Implemented:** skip links, landmarks, one live H1 per route after render, labelled controls, alt text, visible focus rings, 44 px touch targets, `aria-current`, `aria-pressed` for mute, dialog `aria-modal`/`inert` synchronisation, reduced-motion media queries, focus wrapping in pause/end dialogs, two-row mobile HUD.
+- **Not verified (F6):** manual screen-reader walkthrough (NVDA/VoiceOver), 200%/400% zoom and reflow, complete contrast-pair matrix (only the earlier `--faint` token fix is documented), switch/voice control, and reduced-motion across every game effect. A Lighthouse 100 is not WCAG 2.2 AA certification.
+
+---
+
+## 11. Responsive and visual evidence
+
+- Responsive suite on the same tree (21 Dec, saved captures `r-*.png`): 199/199 checks at 360, 390, 430, 768, 1024, 1440 px in both themes — no horizontal overflow, menu bounds/focus, target sizing, canvas fit, no console/network errors.
+- Audit-start captures saved this round in `evidence/audit-start/`: Home desktop/mobile, Explore mobile, Neon Rush landing desktop/mobile, Cyber Maze landing desktop/mobile-bottom, Skybound landing desktop, and start screens for all five games (desktop) plus Cyber Maze and Neon Rush (mobile).
+- Not covered: physical rotation, browser zoom, 320 px, long translated text, and Firefox/Safari rendering.
+
+---
+
+## 12. Files changed before this audit (prior refinement, uncommitted)
+
+`git status` at audit start: 31 modified tracked files plus untracked `CHANGELOG.md` and `evidence/`.
+
+- **Platform:** `index.html`, `explore.html`, `categories.html`, `updates.html`, `about.html`, `404.html`, `site.css`, `site.js`, `pages.js`, `_headers`, `vercel.json`, `README.md`
+- **Shared game layer:** `Games/_shared/game-shell.js`, `game-shell.css`, `game-landing.js`, `game-landing.css`, `landing-data.js`
+- **Game routes/scripts:** `Games/{neon-rush,skybound,cyber-maze,asteroid-escape,gravity-shift}/index.html`, `.../game.html`, and `game.js` for Skybound, Cyber Maze, Asteroid Escape, Gravity Shift
+- **New untracked:** `CHANGELOG.md`, `evidence/before/*`
+
+Full diff: `git diff` and `git diff --stat` against `f2c2087`.
+
+---
+
+## 13. Prioritized plan and audit-start verdict
+
+1. **High — F1/F2:** paint usable game shells immediately (static boot fallback on the four shared-shell pages; visible Neon Rush start screen with a compact boot status and disabled Play until ready). Keep mechanics, routes and save keys unchanged.
+2. **Medium — F3:** remove the fallback-header layout shift; align the Home static hero with the rendered hero; re-measure Lighthouse CLS.
+3. **Medium — F4:** finish the anti-slop pass on landing pages with per-game copy, a third composition, an accurate per-game touch note and removal of duplicated best-score modules.
+4. **Verification — F5/F6/F10:** rerun interaction (with corrected date assertions), page crawl (with lazy-scroll fix), link crawl, CSP/loop probe, five-game smoke, responsive suite, key Lighthouse routes and before/after captures; record results honestly.
+5. **Documentation — F7/F8/F9:** keep platform limitations explicit; do not claim WCAG certification, field performance, or dependency security that was not measured.
+
+**Audit-start verdict: PASS WITH LIMITATIONS.** The product is functional and safe to keep refining locally; the four open product findings above (F1–F4) are scheduled immediately, and the remaining gaps are verification or hosting limitations that this static, backend-free project cannot close on its own.

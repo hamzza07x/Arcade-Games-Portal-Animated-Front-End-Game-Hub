@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#070b12">
     <title>About Arcade Games Portal &amp; Muhammad Hamza</title>
@@ -93,16 +93,27 @@
 </head>
 <body data-page="about">
     <a class="skip-link" href="#main">Skip to content</a>
-    <div id="siteHeader"></div>
+    <div id="siteHeader">
+        <nav class="static-primary-nav" aria-label="Primary">
+            <a href="index.html">Home</a><a href="explore.html">Explore Games</a><a href="categories.html">Categories</a><a href="updates.html">Updates</a><a href="about.html" aria-current="page">About</a>
+        </nav>
+    </div>
     <main class="page" id="main" tabindex="-1">
-        <div id="pageContent"></div>
-        <noscript>
-            <div class="shell empty-state">
-                <h1>About Arcade Games Portal</h1>
-                <p>Arcade Games Portal is a free browser arcade with five original 3D games built with Three.js by Muhammad Hamza, a self-taught full-stack developer and computer science student at FAST NUCES. No accounts, no ads, no installs; records stay in your browser.</p>
-                <p>Enable JavaScript for the full developer profile, skills and project gallery, or visit <a href="https://hamzza07x-portfollio.vercel.app/">Muhammad Hamza&rsquo;s portfolio</a> and <a href="https://github.com/hamzza07x">GitHub</a>.</p>
-            </div>
-        </noscript>
+        <div id="pageContent">
+            <section class="about-hero shell" aria-labelledby="aboutTitle">
+                <div class="about-hero__copy">
+                    <p class="eyebrow">About Arcade Games Portal</p>
+                    <h1 id="aboutTitle">A small arcade, built by <em>one developer.</em></h1>
+                    <p class="about-hero__lead">Arcade Games Portal is a self-contained collection of five original 3D browser games, built and maintained by Muhammad Hamza. No accounts, no ads, no installs — every scene is generated in code and every record stays on your device.</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="explore.html">Explore Games</a>
+                        <a class="btn btn--ghost" href="https://hamzza07x-portfollio.vercel.app/" target="_blank" rel="noopener noreferrer">Developer portfolio</a>
+                        <a class="btn btn--ghost" href="https://github.com/hamzza07x" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <noscript><p class="shell">The skills, project gallery and full profile need JavaScript; the portfolio and GitHub links remain available above.</p></noscript>
     </main>
     <div id="siteFooter"></div>
     <script src="games.js" defer></script>

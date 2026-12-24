@@ -170,6 +170,18 @@ body[data-game="gravity-shift"] {
     gap: clamp(2rem, 5vw, 4.5rem);
 }
 
+/* World-first cabinets lead with the actual gameplay image; action-first
+   cabinets keep controls and run tactics alongside the key art. */
+body[data-layout="world-first"] .lp-hero__copy {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+body[data-layout="world-first"] .lp-art {
+    grid-column: 1;
+    grid-row: 1;
+}
+
 .lp-hero__copy {
     position: relative;
     z-index: 2;
@@ -851,7 +863,7 @@ body[data-game="gravity-shift"] {
 
 .lp-best {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: clamp(1.2rem, 3vw, 2.5rem);
     margin-top: clamp(2.6rem, 5vw, 4.2rem);
@@ -879,33 +891,6 @@ body[data-game="gravity-shift"] {
     color: var(--g-ink-2);
     font-size: .82rem;
     line-height: 1.6;
-}
-
-.lp-best__score {
-    display: flex;
-    flex-direction: column;
-    min-width: 130px;
-    padding: .8rem 1.1rem;
-    border-left: 1px solid var(--g-line);
-}
-
-.lp-best__score span,
-.lp-best__score small {
-    color: var(--g-ink-3);
-    font-size: .55rem;
-    font-weight: 600;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-}
-
-.lp-best__score strong {
-    margin: .18rem 0;
-    color: var(--lp-accent);
-    font-family: var(--g-font-mono);
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
 }
 
 /* More games -------------------------------------------------------------- */
@@ -1147,6 +1132,12 @@ body[data-game="gravity-shift"] .lp-hero__motif {
         gap: 2.6rem;
     }
 
+    body[data-layout="world-first"] .lp-hero__copy,
+    body[data-layout="world-first"] .lp-art {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
     .lp-hero__copy {
         max-width: 720px;
     }
@@ -1190,22 +1181,12 @@ body[data-game="gravity-shift"] .lp-hero__motif {
     }
 
     .lp-best {
-        grid-template-columns: minmax(0, 1fr) auto;
-    }
-
-    .lp-best__score {
-        grid-column: 1;
-        grid-row: 2;
-        min-width: 0;
-        padding: .8rem 0 0;
-        border-top: 1px solid var(--g-line);
-        border-left: 0;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .lp-best .lp-play {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        align-self: center;
+        grid-column: 1;
+        justify-self: start;
     }
 
     .lp-more__grid {
@@ -1339,11 +1320,6 @@ body[data-game="gravity-shift"] .lp-hero__motif {
     .lp-best {
         grid-template-columns: minmax(0, 1fr);
         padding: 1.2rem;
-    }
-
-    .lp-best__score {
-        grid-column: 1;
-        grid-row: auto;
     }
 
     .lp-best .lp-play {

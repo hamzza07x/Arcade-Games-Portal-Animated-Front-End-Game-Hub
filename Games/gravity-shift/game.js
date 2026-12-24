@@ -597,6 +597,7 @@ let charge = MAX_CHARGE;
 let runTime = 0;
 let elapsed = 0;
 let lastTime = performance.now();
+let frameRequest = 0;
 let shiftTimer = 0;
 let invulnerable = 0;
 let recoverTimer = 0;
@@ -1164,15 +1165,26 @@ const resize = () => {
     if (!cameraReady) updateCamera(0, true);
 };
 
+const stopLoop = () => {
+    if (!frameRequest) return;
+    window.cancelAnimationFrame(frameRequest);
+    frameRequest = 0;
+};
+
+const scheduleLoop = () => {
+    if (frameRequest || document.hidden || shell.isPaused()) return;
+    frameRequest = window.requestAnimationFrame(loop);
+};
+
 const loop = (now) => {
+    frameRequest = 0;
+    if (document.hidden || shell.isPaused()) return;
     const dt = Math.min(.04, Math.max(0, (now - lastTime) / 1000));
     lastTime = now;
-    if (!shell.isPaused()) {
-        elapsed += dt;
-        update(dt);
-    }
+    elapsed += dt;
+    update(dt);
     renderer.render(scene, camera);
-    requestAnimationFrame(loop);
+    scheduleLoop();
 };
 
 /* Theme sync -------------------------------------------------------------- */
@@ -1190,8 +1202,22 @@ updateCharge();
 resize();
 window.addEventListener('resize', resize);
 shell.onRun(() => loadRun());
+shell.onPause(stopLoop);
+shell.onResume(() => {
+    lastTime = performance.now();
+    scheduleLoop();
+});
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        stopLoop();
+        return;
+    }
+    lastTime = performance.now();
+    scheduleLoop();
+});
 shell.ready();
-requestAnimationFrame(loop);
+scheduleLoop();
+window.addEventListener('pagehide', stopLoop, { once: true });
 
 window.addEventListener('pagehide', () => {
     renderer.dispose();

@@ -1,0 +1,20 @@
+== ad-916-v2.mp4 (21822395 bytes) ==
+format: mov,mp4,m4a,3gp,3g2,mj2 duration=56.000000s size=21822395 bitrate=3117485
+video: codec=h264 profile=High 1080x1920 pix_fmt=yuv420p r_frame_rate=30/1 avg_frame_rate=30/1 nb_frames=1680 duration=56.000000 bit_rate=2901470 color=None/None/None/None
+audio: codec=aac profile=LC sample_rate=48000 channels=2 channel_layout=stereo duration=56.000000 bit_rate=207116
+faststart: moov@36 mdat@61732 -> OK
+full decode: rc=0 errors=0 
+blackdetect (d>=0.10s): 1 segments
+    black_start:51.166667 black_end:51.266667 black_duration:0.1
+freezedetect (>=0.5s): 7 lines
+    lavfi.freezedetect.freeze_start: 44.4
+    lavfi.freezedetect.freeze_duration: 0.733333
+    lavfi.freezedetect.freeze_end: 45.133333
+    lavfi.freezedetect.freeze_start: 47.766667
+    lavfi.freezedetect.freeze_duration: 3.1
+    lavfi.freezedetect.freeze_end: 50.866667
+    lavfi.freezedetect.freeze_start: 51.6
+loudnorm measured: I=-14.20 LUFS TP=-1.01 dBTP LRA=1.50 thresh=-24.32
+    mean_volume: -16.2 dB
+    max_volume: -1.0 dB
+sheet: C:\Users\hamzz\AppData\Local\Temp\opencode\video\sheets\qc916v2-mid.jpg rc=0 

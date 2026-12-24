@@ -108,7 +108,7 @@
         const game = site.gameById(id);
         if (!game) return '';
         return `
-            <a class="hero-card hero-card--${variant}" href="${esc(game.url)}" style="--accent:${esc(game.accent)};--accent-2:${esc(game.accent2 || game.accent)}" aria-label="Open the ${esc(game.title)} overview: ${esc(game.category)}">
+            <a class="hero-card hero-card--${variant}" href="${esc(game.url)}" data-game-accent="${esc(game.id)}" aria-label="Open the ${esc(game.title)} overview: ${esc(game.category)}">
                 <img src="${esc(game.thumb)}" alt="${esc(game.thumbAlt)}" width="800" height="500" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
                 <span class="hero-card__label"><strong>${esc(game.title)}</strong><small>${esc(game.category)}</small></span>
             </a>`;
@@ -396,7 +396,7 @@
             return emptyState({ title: 'This category is empty.', copy: 'Explore the full collection instead.', action: '<a class="btn btn--small" href="explore.html">Explore Games</a>' });
         }
         return `
-            <div class="category-detail" style="--accent:${esc(game.accent)};--accent-2:${esc(game.accent2 || game.accent)}">
+            <div class="category-detail" data-game-accent="${esc(game.id)}">
                 <div class="category-detail__copy">
                     <p class="eyebrow">Selected category</p>
                     <h2>${esc(category.name)}</h2>
@@ -426,7 +426,7 @@
                 <div class="category-grid" role="group" aria-label="Game categories">
                     ${categories.map((category) => {
                         const game = categoryGame(category);
-                        return `<button class="category-card" type="button" data-category="${esc(category.slug)}" aria-pressed="${category.slug === active.slug}" style="--accent:${esc(game?.accent || '#7cf5c8')}">
+                        return `<button class="category-card" type="button" data-category="${esc(category.slug)}" data-game-accent="${esc(game?.id || 'default')}" aria-pressed="${category.slug === active.slug}">
                             <span class="category-card__icon">${icons[category.icon] || icons.gamepad}</span>
                             <span class="category-card__count">${categoryCount(category.name)} game${categoryCount(category.name) === 1 ? '' : 's'}</span>
                             <span class="category-card__name">${esc(category.name)}</span>

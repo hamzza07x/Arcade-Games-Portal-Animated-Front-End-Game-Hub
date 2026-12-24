@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
     <meta name="description" content="Play Cyber Maze online: navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. Free 3D maze game.">
     <meta name="theme-color" content="#070b12">
@@ -34,13 +34,35 @@
     <link rel="stylesheet" href="game.css">
 </head>
 <body class="gs-body cyber-maze-body">
-    <div id="gameRoot"></div>
+    <div id="gameRoot">
+        <div class="gs-app gs-boot" data-game="cyber-maze" data-state="boot">
+            <section class="gs-screen gs-start is-open" aria-labelledby="gsBootTitle">
+                <div class="gs-card gs-boot__card">
+                    <p class="gs-kicker"><span class="gs-live" aria-hidden="true"></span> Cabinet 03 · Neon labyrinth</p>
+                    <h1 class="gs-title" id="gsBootTitle">Cyber Maze</h1>
+                    <p class="gs-tagline">Find the keys. Find the door.</p>
+                    <p class="gs-desc">Collect every energy key, unlock the exit and escape before the clock runs out. Sentinels patrol the corridors.</p>
+                    <div class="gs-levels" aria-label="Three levels">
+                        <article><span>01</span><strong>Signal Grid</strong><small>9 × 9 · three keys</small></article>
+                        <article><span>02</span><strong>Firewall</strong><small>13 × 13 · four keys</small></article>
+                        <article><span>03</span><strong>Black Core</strong><small>17 × 17 · five keys</small></article>
+                    </div>
+                    <div class="gs-start__actions">
+                        <button class="gs-btn gs-btn--primary" type="button" disabled>Loading world…</button>
+                        <a class="gs-btn gs-btn--ghost" href="index.html">Overview</a>
+                    </div>
+                    <p class="gs-boot__status" role="status">Generating the labyrinth…</p>
+                    <p class="gs-start__note">Three grids. Every key opens the same door. Falling into a sentinel costs time, not the run.</p>
+                </div>
+            </section>
+        </div>
+    </div>
     <noscript>
-        <div style="position:fixed;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;background:#04100c;color:#eafff8;">
+        <div class="gs-no-js">
             <div>
                 <h1>Cyber Maze</h1>
                 <p>This game needs JavaScript to generate the labyrinth.</p>
-                <p><a href="../../explore.html" style="color:#5cf2b6;">Back to the arcade</a></p>
+                <p><a href="../../explore.html">Back to the arcade</a></p>
             </div>
         </div>
     </noscript>

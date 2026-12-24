@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="color-scheme" content="dark light">
     <meta name="description" content="Play Gravity Shift online: roll an energy ball through a gravity tunnel, shift between four surfaces, dodge bars and reach the core. Free 3D skill game.">
     <meta name="theme-color" content="#070b12">
@@ -34,13 +34,35 @@
     <link rel="stylesheet" href="game.css">
 </head>
 <body class="gs-body gravity-body">
-    <div id="gameRoot"></div>
+    <div id="gameRoot">
+        <div class="gs-app gs-boot" data-game="gravity-shift" data-state="boot">
+            <section class="gs-screen gs-start is-open" aria-labelledby="gsBootTitle">
+                <div class="gs-card gs-boot__card">
+                    <p class="gs-kicker"><span class="gs-live" aria-hidden="true"></span> Cabinet 05 · Four walls, one ball</p>
+                    <h1 class="gs-title" id="gsBootTitle">Gravity Shift</h1>
+                    <p class="gs-tagline">Gravity is a suggestion.</p>
+                    <p class="gs-desc">Roll a glowing energy ball through a gravity tunnel. Shift between floor, walls and ceiling to cross gaps, dodge bars and reach the core across three levels.</p>
+                    <div class="gs-levels" aria-label="Three levels">
+                        <article><span>01</span><strong>Low Orbit</strong><small>Tunnel 01 · learn the pull</small></article>
+                        <article><span>02</span><strong>Switchback</strong><small>Tunnel 02 · keep switching</small></article>
+                        <article><span>03</span><strong>The Core</strong><small>Tunnel 03 · no safe wall</small></article>
+                    </div>
+                    <div class="gs-start__actions">
+                        <button class="gs-btn gs-btn--primary" type="button" disabled>Loading world…</button>
+                        <a class="gs-btn gs-btn--ghost" href="index.html">Overview</a>
+                    </div>
+                    <p class="gs-boot__status" role="status">Assembling the gravity tunnel…</p>
+                    <p class="gs-start__note">Three tunnels, four surfaces, one button. Shift to the wall with a clean line and touch the checkpoint gates to restore charge.</p>
+                </div>
+            </section>
+        </div>
+    </div>
     <noscript>
-        <div style="position:fixed;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;background:#060a10;color:#fdf6e8;">
+        <div class="gs-no-js">
             <div>
                 <h1>Gravity Shift</h1>
                 <p>This game needs JavaScript to roll the ball.</p>
-                <p><a href="../../explore.html" style="color:#ffd15c;">Back to the arcade</a></p>
+                <p><a href="../../explore.html">Back to the arcade</a></p>
             </div>
         </div>
     </noscript>
