@@ -1,6 +1,6 @@
 # Arcade Games Portal
 
-> Arcade Games Portal is a free, static browser arcade with five original 3D games built with Three.js and vanilla JavaScript. No accounts, no downloads, no ads, no analytics. Best scores and preferences stay in the visitor's browser.
+> Arcade Games Portal is a free, static browser arcade with six original 3D games built with Three.js and vanilla JavaScript. No accounts, no downloads, no ads, no analytics. Best scores and preferences stay in the visitor's browser.
 
 Canonical site: https://arcade-game-hub-coral.vercel.app/
 
@@ -11,19 +11,20 @@ Canonical site: https://arcade-game-hub-coral.vercel.app/
 - [Cyber Maze](https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/): Puzzle & Adventure, Hard difficulty. Navigate a neon labyrinth, collect energy keys, unlock the exit and escape before the timer hits zero. Three grids, live minimap, sentinels. Keyboard (arrows/WASD, P/Esc pause, M mute) and D-pad touch controls. Play: https://arcade-game-hub-coral.vercel.app/Games/cyber-maze/game.html
 - [Asteroid Escape](https://arcade-game-hub-coral.vercel.app/Games/asteroid-escape/): Space Survival, Medium difficulty. Pilot a ship through a growing asteroid field, collect cosmic energy, graze rocks for bonus points and survive three sectors with three hull plates. Keyboard (arrows/WASD, P/Esc pause, M mute) and stick/drag touch controls. Play: https://arcade-game-hub-coral.vercel.app/Games/asteroid-escape/game.html
 - [Gravity Shift](https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/): Physics & Skill, Hard difficulty. Roll an energy ball through a gravity tunnel, shifting between four surfaces to cross gaps, dodge bars and reach the core across three tunnels. Keyboard (A/D or arrows, Space rotate clockwise, P/Esc pause, M mute) and shift-button touch controls. Play: https://arcade-game-hub-coral.vercel.app/Games/gravity-shift/game.html
+- [Snow Rally](https://arcade-game-hub-coral.vercel.app/Games/snow-rally/): Racing & Running, Hard difficulty. Drive a rally hatchback around one 2.02 km alpine circuit of village tarmac, packed snow, fresh powder, slush and frozen-lake ice. Time Trial, Checkpoint Rally and Free Drive modes, eight checkpoint gates, clear/light/heavy snow and a daylight-to-dusk transition. Keyboard (WASD or arrows to drive, Space handbrake, C camera, R recover, P/Esc pause, M mute) and on-screen steering, Go, Brake and Handbrake touch pads. Play: https://arcade-game-hub-coral.vercel.app/Games/snow-rally/game.html
 
 ## Platform
 
-- Five games, fifteen levels/sectors/tunnels in total, single-player only.
+- Six games with sixteen levels, sectors, tunnels or stages in total, single-player only. The Racing & Running shelf holds two games (Neon Rush and Snow Rally).
 - Runs in current desktop and mobile browsers with WebGL: Chrome, Edge, Firefox and Safari.
 - Plain HTML, CSS and JavaScript. Three.js is loaded only on gameplay pages.
 - Fonts (Bricolage Grotesque and Inter) are self-hosted. No third-party scripts or trackers.
-- Storage is local: `arcade-theme`, `arcade-play-stats`, `arcade-best-*` and `arcade-best-time-*` keys in `localStorage`. There is no server-side scoreboard.
+- Storage is local: `arcade-theme`, `arcade-play-stats`, `arcade-best-*`, `arcade-best-time-*`, `arcade-snow-settings-v1` and `arcade-muted-*` keys in `localStorage`. There is no server-side scoreboard.
 
 ## Pages
 
 - [Home](https://arcade-game-hub-coral.vercel.app/): featured games, platform overview, latest updates and FAQ.
-- [Explore Games](https://arcade-game-hub-coral.vercel.app/explore.html): search and filter all five games by category and difficulty, with sorting and grid or list views.
+- [Explore Games](https://arcade-game-hub-coral.vercel.app/explore.html): search and filter all six games by category and difficulty, with sorting and grid or list views.
 - [Categories](https://arcade-game-hub-coral.vercel.app/categories.html): the five genre shelves.
 - [Recent Development Updates](https://arcade-game-hub-coral.vercel.app/updates.html): completed work only, newest first, five latest entries.
 - [About](https://arcade-game-hub-coral.vercel.app/about.html): the platform, developer Muhammad Hamza, verified skills, experience and selected projects.

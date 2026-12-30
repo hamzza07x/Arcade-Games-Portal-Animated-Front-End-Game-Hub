@@ -39,7 +39,7 @@
 
     /* Local play count — only known cabinet ids, whole numbers, clamped. */
     const MAX_PLAYS = 999999;
-    const KNOWN_IDS = ['neon-rush', 'skybound', 'cyber-maze', 'asteroid-escape', 'gravity-shift'];
+    const KNOWN_IDS = ['neon-rush', 'skybound', 'cyber-maze', 'asteroid-escape', 'gravity-shift', 'snow-rally'];
 
     const recordPlay = (id) => {
         if (!KNOWN_IDS.includes(id)) return;

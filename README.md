@@ -1,6 +1,6 @@
 # Arcade Games Portal
 
-A hand-built, zero-build browser arcade with **five original 3D games**, game-specific worlds and artwork, and local-only progress. No accounts, no ads, no installs. Every game has a real landing page, a full-screen gameplay page, and a three-level (or three-sector) run you can finish in one sitting.
+A hand-built, zero-build browser arcade with **six original 3D games**, game-specific worlds and artwork, and local-only progress. No accounts, no ads, no installs. Every game has a real landing page and a full-screen gameplay page: five are short three-level (or three-sector) runs, and the sixth — Snow Rally — is a full 2.02 km alpine rally circuit with Time Trial, Checkpoint Rally and Free Drive modes.
 
 The site is plain HTML, CSS and JavaScript. Every route is a real static file, so direct URLs, refresh, Back and Forward all work, and the repository deploys as-is to any static host, including GitHub Pages.
 
@@ -18,13 +18,14 @@ The site is plain HTML, CSS and JavaScript. Every route is a real static file, s
 | 03 | **Cyber Maze** | Puzzle & Adventure | 3 procedural labyrinths (9 / 13 / 17-cell grids), keys, doors, sentinels, fog-of-war minimap | Best score, best escape time |
 | 04 | **Asteroid Escape** | Space Survival | 3 sectors × 40s, 3 hull plates, near-miss scoring, energy cells that repair hull | Best score |
 | 05 | **Gravity Shift** | Physics & Skill | 3 gravity tunnels (240 / 280 / 320 units), four surfaces, bars, gaps, checkpoints | Best score, best completion time |
+| 06 | **Snow Rally** | Racing & Running | 2.02 km alpine circuit, 8 checkpoint gates, 5 road surfaces plus deep snow, frozen lake, Time Trial / Checkpoint Rally / Free Drive, clear/light/heavy weather, day-to-dusk drift | Best lap time, best clean rally time |
 
 Each game includes:
 
 - A landing page at `Games/<id>/` (also served as `/Games/<id>/index.html`) with key art, overview, how to play, controls, objective, tips, best score and Play links.
 - A gameplay page at `Games/<id>/game.html` with start, pause and end overlays, HUD readouts, Play Again, Back to Arcade, synthesized sound with mute, and Share Score.
 - Full keyboard and touch controls; touch pads replace the keyboard on phones and tablets.
-- Share text in the format `I scored [score] in [game name]! Can you beat me? [game link]`, copied to the clipboard with a selectable fallback when the clipboard is blocked.
+- Share text (the shared-shell games use `I scored [score] in [game name]! Can you beat me? [game link]`; Snow Rally shares its time, clean gates and top speed), copied to the clipboard with a selectable fallback when the clipboard is blocked.
 
 ---
 
@@ -36,7 +37,7 @@ The primary navigation is **Home**, **Explore Games**, **Categories**, **Updates
 | --- | --- |
 | `index.html` | Home: hero and featured artwork, featured games, recently added, popular games ranked by local runs started, latest updates, visible FAQ, call to action |
 | `explore.html` | Live search, category and difficulty filters, sort (Featured / A–Z / Easiest first / Newest), grid/list view. State is URL-driven (`?q=&category=&difficulty=&sort=&view=`) |
-| `categories.html` | Five genre cards; selecting one shows the genre description and its game. Refresh-safe via `?category=<slug>` |
+| `categories.html` | Five genre cards; selecting one shows the genre description and its game(s) — Racing & Running shows both Neon Rush and Snow Rally. Refresh-safe via `?category=<slug>` |
 | `updates.html` | Recent Development Updates from `updates.js`, filterable by category |
 | `about.html` | Developer profile, grouped skills, selected projects, experience and certifications, platform notes and verified links |
 | `404.html` | Not-found page with root-absolute links so it also works from nested URLs |
@@ -62,8 +63,12 @@ Browser
        ├─ game-shell.css / game-shell.js (shared gameplay chrome, HUD, overlays)
        ├─ audio.js / touch.js (shared Web Audio and touch input)
        ├─ vendor/three.module.min.js (Three.js r170, vendored)
-       └─ <game>/game.js + world.js (world, rules, loop)
+       ├─ <game>/game.js + world.js (world, rules, loop)
+       └─ snow-rally/ (custom shell: track.js, physics.js, world.js, textures.js,
+            props.js, car.js, particles.js, audio.js, game.js)
 ```
+
+Snow Rally is the one cabinet with its own gameplay shell (`Games/snow-rally/game.html`, `game.css`, `game.js`). It still loads `Games/_shared/arcade-game.js` for theme, storage, formatting and toasts, and the vendored Three.js module, but keeps a rally-specific HUD, settings drawer, touch pads and three game modes in its own modules. Its `audio.js` is a purpose-built synthesizer for engine, tyres, wind, snow and impacts.
 
 - **No build step and no runtime dependencies** beyond the vendored Three.js module loaded on gameplay pages.
 - **Real routes:** root pages are `.html` files; game landings are directories with `index.html`. Internal links are relative so the site works from a domain root or a subpath.
@@ -79,6 +84,7 @@ Browser
 | Cyber Maze | WASD or arrows move, P/Esc pause | On-screen D-pad |
 | Asteroid Escape | WASD or arrows move, P/Esc pause | Virtual joystick + boost/brake pads |
 | Gravity Shift | A/← rotate left, D/→ rotate right, Space rotate clockwise, P/Esc pause | ↺ and ↻ gravity-rotate buttons |
+| Snow Rally | W/↑ throttle, S/↓ brake then reverse, A/D or ←/→ steer, Space handbrake, C camera, R recover, P/Esc pause, M mute | Hold pads: Left/Right steer, Go throttle, Brake, Handbrake |
 
 ---
 
@@ -130,6 +136,10 @@ Everything is stored in `localStorage` on the visitor's device; nothing is uploa
 | `arcade-best-time-skybound` | Best Skybound run time |
 | `arcade-best-time-cyber-maze` | Best Cyber Maze escape time |
 | `arcade-best-time-gravity-shift` | Best Gravity Shift completion time |
+| `arcade-muted-snow-rally` | Snow Rally sound preference |
+| `arcade-best-time-snow-rally` | Snow Rally best Time Trial lap (seconds) |
+| `arcade-best-rally-snow-rally` | Snow Rally best clean Checkpoint Rally run (seconds) |
+| `arcade-snow-settings-v1` | Snow Rally settings: quality preset, particle density, camera view, shadows, motion blur, sensitivity, volume, vibration, FPS readout, weather, start light and last mode (validated and clamped on read) |
 
 A play is counted when a run actually starts (Start or Play Again), not when a link is clicked.
 
@@ -212,13 +222,17 @@ Games/
   cyber-maze/                index.html, game.html, game.css, game.js
   asteroid-escape/           index.html, game.html, game.css, game.js
   gravity-shift/             index.html, game.html, game.css, game.js
+  snow-rally/                index.html, game.html, game.css, README.md, ASSET-CREDITS.md,
+                             game.js, track.js, physics.js, world.js, textures.js,
+                             props.js, car.js, particles.js, audio.js
 ```
 
 ---
 
 ## Verification notes
 
-See [`AUDIT-REPORT.md`](AUDIT-REPORT.md) for the original audit (findings F1–F10, baseline Lighthouse and remaining risk areas), [`POST-FIX-AUDIT.md`](POST-FIX-AUDIT.md) for the post-fix retest and finding-by-finding evidence, [`MARKETING-AND-QUALITY-REPORT.md`](MARKETING-AND-QUALITY-REPORT.md) for the promo-video and LinkedIn package verification, and [`CHANGELOG.md`](CHANGELOG.md) for the list of changes.
+See [`AUDIT-REPORT.md`](AUDIT-REPORT.md) for the original audit (findings F1–F10, baseline Lighthouse and remaining risk areas), [`POST-FIX-AUDIT.md`](POST-FIX-AUDIT.md) for the post-fix retest and finding-by-finding evidence, [`SNOW-RALLY-TEST-REPORT.md`](SNOW-RALLY-TEST-REPORT.md) for the Snow Rally build, QA, responsive and performance evidence, [`MARKETING-AND-QUALITY-REPORT.md`](MARKETING-AND-QUALITY-REPORT.md) for the promo-video and LinkedIn package verification, and [`CHANGELOG.md`](CHANGELOG.md) for the list of changes.
+Snow Rally also has its own [`Games/snow-rally/README.md`](Games/snow-rally/README.md) and [`Games/snow-rally/ASSET-CREDITS.md`](Games/snow-rally/ASSET-CREDITS.md).
 
 All checks below were run in headless Chrome with local Playwright scripts against a local Python `ThreadingHTTPServer` (uncompressed). Logs, Lighthouse JSON and screenshots are kept in `evidence/` (`audit-start/`, `before/`, `after/`).
 

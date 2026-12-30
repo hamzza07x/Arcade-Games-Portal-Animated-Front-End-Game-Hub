@@ -2,10 +2,59 @@
    Arcade Games Portal — game landing page content
    One entry per game. The shared landing renderer reads from this file so
    every cabinet page has its own words, controls and tips without repeating
-   markup across five HTML files.
+   markup across six HTML files.
    ========================================================================== */
 
 window.ARCADE_LANDING = {
+    'snow-rally': {
+        overline: 'Alpine stage · Cabinet 06',
+        layout: 'world-first',
+        aboutEyebrow: 'The mountain circuit',
+        aboutTitle: 'One lap, five surfaces, eight gates.',
+        howEyebrow: 'Reading the road',
+        howTitle: 'Match the surface, then thread the gate.',
+        howNote: 'Each gate counts as clean only inside the middle 3.1 metres of the road. Snowbanks scrub speed, and frozen-lake ice barely listens to steering — brake earlier than feels natural.',
+        tipsEyebrow: 'Driver notes',
+        tipsTitle: 'Lines worth following',
+        objectiveEyebrow: 'Win condition',
+        objectiveTag: '1 lap · 8 gates · 2.02 km',
+        touchNote: 'On a phone, hold the Left and Right steering pads and use Go, Brake and Handbrake on the right. Landscape gives the widest view.',
+        ctaEyebrow: 'Time Trial · Alpine stage · 2.02 km',
+        ctaTitle: 'Beat the mountain before dusk.',
+        ctaCopy: 'A 3-2-1 countdown, eight gates and one finish gantry. Best times, clean rally runs and settings stay in this browser.',
+        moreTitle: 'Pick your next route.',
+        tagline: 'Eight gates. One frozen lake. Beat the mountain.',
+        intro: 'Drive a rally hatchback up a 50-metre alpine climb, across a frozen lake and through hairpins that switch from packed snow to glare ice. Time Trial, Checkpoint Rally and Free Drive are all playable in the browser.',
+        about: [
+            'Snow Rally is a 3D winter rally built around one hand-authored mountain circuit of about 2.02 kilometres. The lap starts in a timber village on tarmac, climbs past pine forest and rock faces on compacted snow, crosses a 260-metre frozen lake and returns through hairpins, fresh powder and slush.',
+            'Every surface has its own grip, traction and braking, so the car answers differently from one corner to the next. The custom vehicle model carries slide and drift, lets the handbrake rotate the tail and treats the snowbanks as real boundaries — hit one and you bounce, lose speed and throw up a plume of snow.'
+        ],
+        objective: 'Cross all eight checkpoint gates and reach the finish gantry. Time Trial adds +3 seconds for any missed gate; Checkpoint Rally starts on a 30-second clock, banks +14 seconds for each clean gate and charges +10 seconds for a miss; Free Drive drops the clock entirely.',
+        steps: [
+            'Hold W or ↑ to accelerate. S or ↓ brakes first, then reverses once you are nearly stopped.',
+            'Steer with A and D or the left and right arrow keys. Steering lock tightens as speed rises, so brake before a hairpin.',
+            'Tap Space for the handbrake to swing the tail into a tight corner, then release and let the tyres hook up again.',
+            'Thread every checkpoint arch inside the clean window. Gate 04 sits on the frozen lake, where grip drops to a fraction of tarmac.',
+            'If you end up facing the wrong way, press R to recover onto the racing line. C cycles camera views and Esc pauses.'
+        ],
+        tips: [
+            'On the frozen lake, lift off early and steer in one smooth arc. The ice rewards patience and punishes a late stab of the brakes.',
+            'Use the handbrake for the two hairpins after the lake: turn in, tap Space, then get back on the throttle once the nose points at the exit.',
+            'A missed gate costs far more than a cautious entry. If the arch is sliding wide, ease off the ideal line and aim for the middle of the road.'
+        ],
+        controls: [
+            { label: 'Throttle', keys: ['W', '↑'] },
+            { label: 'Brake / reverse', keys: ['S', '↓'] },
+            { label: 'Steer', keys: ['A', 'D', '←', '→'] },
+            { label: 'Handbrake', keys: ['Space'] },
+            { label: 'Camera · recover · pause', keys: ['C', 'R', 'Esc'] },
+            { label: 'Touch', keys: ['Hold pads'] }
+        ],
+        artFacts: [{ label: 'Circuit', value: '2.02 km · 8 gates' }, { label: 'Surfaces', value: '5 + deep snow' }],
+        artCaption: 'Alpine stage',
+        artNote: 'Keys or hold-touch pads'
+    },
+
     'neon-rush': {
         overline: 'After-dark velocity',
         layout: 'action-first',

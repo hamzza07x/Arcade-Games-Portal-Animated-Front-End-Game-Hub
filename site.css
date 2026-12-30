@@ -462,6 +462,7 @@ h2 em {
 [data-game-accent="cyber-maze"] { --accent: #5cf2b6; --accent-2: #ffc857; }
 [data-game-accent="asteroid-escape"] { --accent: #ff8a5c; --accent-2: #8fb8ff; }
 [data-game-accent="gravity-shift"] { --accent: #ffd15c; --accent-2: #6ef0d0; }
+[data-game-accent="snow-rally"] { --accent: #8fe9ff; --accent-2: #ffb347; }
 [data-game-accent="default"] { --accent: #7cf5c8; --accent-2: #7cf5c8; }
 
 /* Header ------------------------------------------------------------------ */

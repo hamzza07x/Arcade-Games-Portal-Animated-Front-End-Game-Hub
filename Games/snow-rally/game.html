@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Play Snow Rally online: drive a rally hatchback up a snowy mountain circuit, cross a frozen lake and thread eight checkpoints across changing snow and ice. Free 3D browser rally game with Time Trial, Checkpoint Rally and Free Drive.">
+    <meta name="theme-color" content="#070b12">
+    <title>Play Snow Rally Online — 3D Winter Rally Driving Game | Arcade Games Portal</title>
+    <link rel="canonical" href="https://arcade-game-hub-coral.vercel.app/Games/snow-rally/game.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arcade Games Portal">
+    <meta property="og:title" content="Play Snow Rally Online — 3D Winter Rally Driving Game">
+    <meta property="og:description" content="Drive a rally hatchback up a snowy mountain circuit, cross a frozen lake and thread eight checkpoints across fresh snow, packed snow, slush, ice and tarmac.">
+    <meta property="og:url" content="https://arcade-game-hub-coral.vercel.app/Games/snow-rally/game.html">
+    <meta property="og:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/snow-rally/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Snow Rally gameplay: a white, orange and navy rally hatchback on a snow-covered mountain road beside a frozen lake at dusk">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Play Snow Rally Online — 3D Winter Rally Driving Game">
+    <meta name="twitter:description" content="Eight gates, one frozen lake and a mountain circuit that climbs 50 metres. Time Trial, Checkpoint Rally and Free Drive in a free 3D browser game.">
+    <meta name="twitter:image" content="https://arcade-game-hub-coral.vercel.app/assets/games/snow-rally/og.jpg">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme-init.js"></script>
+    <link rel="stylesheet" href="../_shared/arcade-game.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body class="sr-body">
+    <main class="sr-app" id="snowRally" data-state="boot">
+        <canvas class="sr-canvas" id="rallyCanvas" aria-label="Snow Rally: a rally hatchback on a snowy mountain circuit above a frozen lake"></canvas>
+        <div class="sr-grade" aria-hidden="true"></div>
+
+        <header class="sr-top">
+            <a class="sr-brand" href="../../index.html" aria-label="Snow Rally — Alpine stage. Back to Arcade Games Portal home">
+                <img class="sr-brand__mark" src="../../assets/brand/logo-mark.svg" alt="" width="40" height="40">
+                <span class="sr-brand__text">
+                    <strong>SNOW RALLY</strong>
+                    <small>Alpine stage · Cabinet 06</small>
+                </span>
+            </a>
+            <div class="sr-top__actions">
+                <a class="sr-toplink" href="index.html">Overview</a>
+                <button class="sr-iconbtn sr-theme" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+                    <svg class="sr-theme__sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="sr-theme__moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 14.2A8.1 8.1 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="sr-iconbtn" type="button" data-mute aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4.5 9.5h3l4.5-3.8v12.6l-4.5-3.8h-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 7a7.4 7.4 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path class="sr-mute__slash" d="m4 4 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="sr-iconbtn" type="button" data-open-settings aria-label="Open settings" title="Settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M12 3.2v2.3M12 18.5v2.3M3.2 12h2.3M18.5 12h2.3M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="sr-iconbtn" type="button" data-pause aria-label="Pause game" title="Pause game" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="sr-hud" aria-label="Rally telemetry">
+            <div class="sr-hud__cluster sr-hud__cluster--timing">
+                <div class="sr-hudcard sr-hudcard--timer">
+                    <span class="sr-hudcard__label" data-hud-timer-label>Time</span>
+                    <strong data-hud-timer>00:00.00</strong>
+                    <small class="sr-hudcard__sub">Best <b data-hud-best>—</b></small>
+                </div>
+                <div class="sr-hudcard sr-hudcard--clock" data-rally-clock hidden>
+                    <span class="sr-hudcard__label">Rally clock</span>
+                    <strong data-hud-clock>00:30</strong>
+                    <small class="sr-hudcard__sub" data-hud-clock-sub>Clean gate +14s</small>
+                </div>
+            </div>
+
+            <div class="sr-hud__center">
+                <div class="sr-pips">
+                    <span class="sr-pips__label">Gates</span>
+                    <div class="sr-pips__row" data-hud-pips aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <strong data-hud-gates>0 / 8</strong>
+                </div>
+                <div class="sr-hud__meta">
+                    <span class="sr-chip" data-hud-mode>Time Trial</span>
+                    <span class="sr-chip" data-hud-weather>Light snow</span>
+                    <span class="sr-chip sr-chip--surface" data-hud-surface>Compacted snow</span>
+                </div>
+            </div>
+
+            <div class="sr-hud__cluster sr-hud__cluster--speed">
+                <div class="sr-hudcard sr-hudcard--speed">
+                    <div class="sr-speedline">
+                        <strong data-hud-speed>000</strong>
+                        <span>km/h</span>
+                    </div>
+                    <div class="sr-gearline">
+                        <span>Gear</span>
+                        <b data-hud-gear>N</b>
+                    </div>
+                </div>
+                <div class="sr-hudcard sr-hudcard--grip">
+                    <span class="sr-hudcard__label">Surface grip</span>
+                    <div class="sr-grip" aria-hidden="true"><i data-hud-grip></i></div>
+                    <small class="sr-hudcard__sub" data-hud-grip-label>Traction 93%</small>
+                </div>
+            </div>
+
+            <div class="sr-fps" data-hud-fps hidden>FPS <b data-fps-value>60</b></div>
+        </section>
+
+        <div class="sr-countdown" id="countdown" aria-hidden="true">
+            <span data-countdown-label>Time Trial</span>
+            <strong data-countdown-value>3</strong>
+            <small data-countdown-sub>Hold the line</small>
+        </div>
+
+        <div class="sr-event" id="eventFeed" data-event role="status" aria-live="polite"></div>
+
+        <section class="sr-screen sr-start is-open" id="startScreen" role="dialog" aria-labelledby="startTitle" aria-modal="false">
+            <div class="sr-start__card">
+                <p class="sr-kicker"><span class="sr-live"></span> Cabinet 06 · Alpine stage</p>
+                <h1 class="sr-title" id="startTitle"><span>SNOW</span><span>RALLY</span></h1>
+                <p class="sr-tagline">Eight gates. One frozen lake. Beat the mountain.</p>
+                <p class="sr-desc">Take a rally hatchback up a 50-metre alpine climb, across a mirror-smooth frozen lake and down through hairpins that switch from packed snow to glare ice. Every surface changes how the car bites, slides and stops.</p>
+
+                <div class="sr-modes" role="group" aria-label="Game mode">
+                    <button class="sr-mode is-active" type="button" data-mode="trial" aria-pressed="true">
+                        <span class="sr-mode__tag">01</span>
+                        <strong>Time Trial</strong>
+                        <small>One timed lap. Clean gates matter; a missed gate adds +3s.</small>
+                        <b data-mode-best="trial">Best —</b>
+                    </button>
+                    <button class="sr-mode" type="button" data-mode="rally" aria-pressed="false">
+                        <span class="sr-mode__tag">02</span>
+                        <strong>Checkpoint Rally</strong>
+                        <small>Start on a 30s clock. Every clean gate adds +14s; a missed gate costs +10s and no time.</small>
+                        <b data-mode-best="rally">Best —</b>
+                    </button>
+                    <button class="sr-mode" type="button" data-mode="free" aria-pressed="false">
+                        <span class="sr-mode__tag">03</span>
+                        <strong>Free Drive</strong>
+                        <small>No clock. Learn the lake, the hairpins and the handbrake at your own pace.</small>
+                        <b data-mode-best="free">Untimed</b>
+                    </button>
+                </div>
+
+                <div class="sr-options">
+                    <div class="sr-option">
+                        <span class="sr-option__label">Weather</span>
+                        <div class="sr-seg" role="group" aria-label="Weather">
+                            <button type="button" data-weather="clear" aria-pressed="false">Clear</button>
+                            <button type="button" data-weather="light" class="is-active" aria-pressed="true">Light snow</button>
+                            <button type="button" data-weather="heavy" aria-pressed="false">Heavy snow</button>
+                        </div>
+                    </div>
+                    <div class="sr-option">
+                        <span class="sr-option__label">Start light</span>
+                        <div class="sr-seg" role="group" aria-label="Start light">
+                            <button type="button" data-tod="day" class="is-active" aria-pressed="true">Daylight</button>
+                            <button type="button" data-tod="dusk" aria-pressed="false">Dusk</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sr-start__actions">
+                    <button class="sr-button sr-button--primary" type="button" data-start disabled>
+                        Start engine
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="sr-button sr-button--ghost" type="button" data-open-settings>Settings</button>
+                    <a class="sr-button sr-button--ghost" href="../../explore.html">Arcade</a>
+                </div>
+
+                <div class="sr-start__meta">
+                    <div class="sr-record">
+                        <span>Personal best · <b data-start-record-mode>Time Trial</b></span>
+                        <strong data-start-best>—</strong>
+                    </div>
+                    <div class="sr-hint sr-hint--keys">
+                        <kbd>W</kbd><kbd>↑</kbd> throttle <span></span>
+                        <kbd>S</kbd><kbd>↓</kbd> brake / reverse <span></span>
+                        <kbd>A</kbd><kbd>D</kbd> steer <span></span>
+                        <kbd>Space</kbd> handbrake <span></span>
+                        <kbd>C</kbd> camera <span></span>
+                        <kbd>R</kbd> recover <span></span>
+                        <kbd>Esc</kbd> pause
+                    </div>
+                    <div class="sr-hint sr-hint--touch">Use the on-screen steering pads, throttle, brake and handbrake. Landscape gives the widest view.</div>
+                </div>
+                <p class="sr-start__note">Personal bests and settings are saved in this browser. No downloads, no sign-in.</p>
+            </div>
+        </section>
+
+        <section class="sr-screen sr-modal" id="pauseScreen" role="dialog" aria-labelledby="pauseTitle" aria-modal="true" aria-hidden="true" inert>
+            <div class="sr-modal__card">
+                <p class="sr-kicker">Stage paused</p>
+                <h2 id="pauseTitle">Hold your line.</h2>
+                <p class="sr-modal__text">The mountain waits while you do. Resume when you are ready for the next gate.</p>
+                <div class="sr-pause__grid" aria-label="Current run">
+                    <div><span data-pause-mode>Time Trial</span><strong data-pause-time>00:00.00</strong></div>
+                    <div><span>Gates cleared</span><strong data-pause-gates>0 / 8</strong></div>
+                    <div><span>Surface</span><strong data-pause-surface>Compacted snow</strong></div>
+                    <div><span>Personal best</span><strong data-pause-best>—</strong></div>
+                </div>
+                <div class="sr-modal__actions">
+                    <button class="sr-button sr-button--primary" type="button" data-resume>Resume run</button>
+                    <button class="sr-button sr-button--ghost" type="button" data-restart>Restart stage</button>
+                    <button class="sr-button sr-button--ghost" type="button" data-end-drive hidden>End free drive</button>
+                    <button class="sr-button sr-button--ghost" type="button" data-open-settings>Settings</button>
+                    <a class="sr-button sr-button--ghost" href="index.html">Overview</a>
+                </div>
+                <p class="sr-modal__hint"><kbd>Esc</kbd> or <kbd>P</kbd> to resume · <kbd>R</kbd> recover while driving · <kbd>C</kbd> camera · <kbd>M</kbd> mute</p>
+            </div>
+        </section>
+
+        <section class="sr-screen sr-modal sr-settings" id="settingsScreen" role="dialog" aria-labelledby="settingsTitle" aria-modal="true" aria-hidden="true" inert>
+            <div class="sr-modal__card sr-settings__card">
+                <div class="sr-settings__head">
+                    <div>
+                        <p class="sr-kicker">Driver setup</p>
+                        <h2 id="settingsTitle">Settings</h2>
+                    </div>
+                    <button class="sr-iconbtn" type="button" data-close-settings aria-label="Close settings" title="Close settings">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+
+                <div class="sr-settings__body">
+                    <div class="sr-setrow">
+                        <div class="sr-setrow__text">
+                            <label id="setQualityLabel">Graphics preset</label>
+                            <small data-quality-hint>Auto picks a preset for this device.</small>
+                        </div>
+                        <div class="sr-seg" role="group" aria-labelledby="setQualityLabel">
+                            <button type="button" data-quality="auto" class="is-active" aria-pressed="true">Auto</button>
+                            <button type="button" data-quality="low" aria-pressed="false">Low</button>
+                            <button type="button" data-quality="medium" aria-pressed="false">Medium</button>
+                            <button type="button" data-quality="high" aria-pressed="false">High</button>
+                        </div>
+                    </div>
+
+                    <div class="sr-setrow">
+                        <div class="sr-setrow__text">
+                            <label id="setParticlesLabel">Snow particles</label>
+                            <small>Density of falling snow and tyre spray.</small>
+                        </div>
+                        <div class="sr-seg" role="group" aria-labelledby="setParticlesLabel">
+                            <button type="button" data-particles="low" aria-pressed="false">Low</button>
+                            <button type="button" data-particles="medium" aria-pressed="false">Medium</button>
+                            <button type="button" data-particles="high" class="is-active" aria-pressed="true">High</button>
+                        </div>
+                    </div>
+
+                    <div class="sr-setrow sr-setrow--inline">
+                        <div class="sr-setrow__text">
+                            <label for="setShadows">Soft shadows</label>
+                            <small>Sun shadows from the car, pines, gates and cabins. Off on Low.</small>
+                        </div>
+                        <input class="sr-switch" id="setShadows" type="checkbox" data-set="shadows" checked>
+                    </div>
+
+                    <div class="sr-setrow sr-setrow--inline">
+                        <div class="sr-setrow__text">
+                            <label for="setBlur">Motion blur</label>
+                            <small>Restrained edge blur at speed on Medium and High.</small>
+                        </div>
+                        <input class="sr-switch" id="setBlur" type="checkbox" data-set="motionBlur" checked>
+                    </div>
+
+                    <div class="sr-setrow">
+                        <div class="sr-setrow__text">
+                            <label id="setCameraLabel">Camera view</label>
+                            <small><kbd>C</kbd> cycles views while driving.</small>
+                        </div>
+                        <div class="sr-seg" role="group" aria-labelledby="setCameraLabel">
+                            <button type="button" data-camera="chase" class="is-active" aria-pressed="true">Chase</button>
+                            <button type="button" data-camera="far" aria-pressed="false">Wide</button>
+                            <button type="button" data-camera="bonnet" aria-pressed="false">Bonnet</button>
+                        </div>
+                    </div>
+
+                    <div class="sr-setrow sr-setrow--slider">
+                        <div class="sr-setrow__text">
+                            <label for="setSensitivity">Camera sensitivity</label>
+                            <small>How quickly the chase camera follows your steering and slides.</small>
+                        </div>
+                        <div class="sr-slider">
+                            <input id="setSensitivity" type="range" min="40" max="200" step="5" value="100" data-set="sensitivity">
+                            <output data-sensitivity-out for="setSensitivity">1.00×</output>
+                        </div>
+                    </div>
+
+                    <div class="sr-setrow sr-setrow--slider">
+                        <div class="sr-setrow__text">
+                            <label for="setVolume">Master volume</label>
+                            <small>Engine, tyres, wind, storm and menu cues.</small>
+                        </div>
+                        <div class="sr-slider">
+                            <input id="setVolume" type="range" min="0" max="100" step="5" value="80" data-set="volume">
+                            <output data-volume-out for="setVolume">80%</output>
+                        </div>
+                    </div>
+
+                    <div class="sr-setrow sr-setrow--inline">
+                        <div class="sr-setrow__text">
+                            <label for="setVibrate">Touch vibration</label>
+                            <small>Short haptic taps on gates, impacts and countdown on supported phones.</small>
+                        </div>
+                        <input class="sr-switch" id="setVibrate" type="checkbox" data-set="vibrate" checked>
+                    </div>
+
+                    <div class="sr-setrow sr-setrow--inline">
+                        <div class="sr-setrow__text">
+                            <label for="setFps">Show frame rate</label>
+                            <small>Small FPS readout in the HUD.</small>
+                        </div>
+                        <input class="sr-switch" id="setFps" type="checkbox" data-set="fps">
+                    </div>
+
+                    <div class="sr-controls">
+                        <h3>Controls</h3>
+                        <div class="sr-controls__grid">
+                            <div><span>Throttle</span><span class="sr-keys"><kbd>W</kbd><kbd>↑</kbd></span></div>
+                            <div><span>Brake / reverse</span><span class="sr-keys"><kbd>S</kbd><kbd>↓</kbd></span></div>
+                            <div><span>Steer</span><span class="sr-keys"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></div>
+                            <div><span>Handbrake</span><span class="sr-keys"><kbd>Space</kbd></span></div>
+                            <div><span>Camera</span><span class="sr-keys"><kbd>C</kbd></span></div>
+                            <div><span>Recover to road</span><span class="sr-keys"><kbd>R</kbd></span></div>
+                            <div><span>Pause</span><span class="sr-keys"><kbd>Esc</kbd><kbd>P</kbd></span></div>
+                            <div><span>Mute</span><span class="sr-keys"><kbd>M</kbd></span></div>
+                        </div>
+                        <p class="sr-controls__note">Touch: left pads steer, right pads run throttle, brake and handbrake. Gameplay pauses automatically when you switch tabs.</p>
+                    </div>
+                </div>
+
+                <div class="sr-settings__foot">
+                    <button class="sr-button sr-button--ghost" type="button" data-reset-settings>Reset defaults</button>
+                    <button class="sr-button sr-button--primary" type="button" data-close-settings>Done</button>
+                </div>
+                <p class="sr-modal__hint">Changes apply immediately and save on this device.</p>
+            </div>
+        </section>
+
+        <section class="sr-screen sr-modal sr-end" id="endScreen" role="dialog" aria-labelledby="endTitle" aria-modal="true" aria-hidden="true" inert>
+            <div class="sr-modal__card sr-end__card">
+                <p class="sr-kicker" data-end-kicker>Time trial complete</p>
+                <h2 id="endTitle" data-end-title>Stage cleared.</h2>
+                <p class="sr-end__sub" data-end-sub>Clean lines through the snow.</p>
+
+                <div class="sr-end__score">
+                    <span data-end-score-label>Final time</span>
+                    <strong data-final-time>—</strong>
+                    <span class="sr-end__record" data-record-tag hidden>New personal best</span>
+                </div>
+
+                <div class="sr-end__stats">
+                    <div><span data-end-label-a>Best time</span><strong data-end-a>—</strong></div>
+                    <div><span data-end-label-b>Clean gates</span><strong data-end-b>—</strong></div>
+                    <div><span>Top speed</span><strong data-end-top>—</strong></div>
+                    <div><span data-end-label-d>Penalties</span><strong data-end-d>—</strong></div>
+                </div>
+
+                <div class="sr-modal__actions">
+                    <button class="sr-button sr-button--primary" type="button" data-again>
+                        Run again
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10a8 8 0 1 1 2.2 7M4.5 4v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="sr-button sr-button--ghost" type="button" data-change-mode>Change mode</button>
+                    <button class="sr-button sr-button--ghost" type="button" data-share>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9.2 10.8 5.6-3.5M9.2 13.2l5.6 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                        Share result
+                    </button>
+                    <a class="sr-button sr-button--ghost" href="../../explore.html">Back to Arcade</a>
+                </div>
+
+                <div class="sr-share" data-share-fallback hidden>
+                    <label for="shareText">Your result message</label>
+                    <textarea id="shareText" data-share-text readonly rows="3"></textarea>
+                    <p class="sr-share__feedback" data-share-feedback aria-live="polite">Select the message above and copy it.</p>
+                </div>
+
+                <p class="sr-modal__hint">Enter to run again · Personal bests stay in this browser</p>
+            </div>
+        </section>
+
+        <div class="sr-touch" id="touchControls" aria-label="Touch controls" aria-hidden="true">
+            <div class="sr-touch__side sr-touch__side--steer">
+                <button class="sr-touch__pad sr-touch__pad--steer" type="button" data-touch="left" aria-label="Steer left">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Left</span>
+                </button>
+                <button class="sr-touch__pad sr-touch__pad--steer" type="button" data-touch="right" aria-label="Steer right">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Right</span>
+                </button>
+            </div>
+            <div class="sr-touch__side sr-touch__side--drive">
+                <button class="sr-touch__pad sr-touch__pad--brake" type="button" data-touch="brake" aria-label="Brake and reverse">
+                    <span>Brake</span>
+                </button>
+                <button class="sr-touch__pad sr-touch__pad--hand" type="button" data-touch="handbrake" aria-label="Handbrake">
+                    <span>Handbrake</span>
+                </button>
+                <button class="sr-touch__pad sr-touch__pad--gas" type="button" data-touch="throttle" aria-label="Throttle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Go</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="sr-rotate" id="rotateHint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9a8 8 0 0 0 2 7M20.5 15a8 8 0 0 0 .2-8.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Rotate to landscape for the widest cockpit view</span>
+        </div>
+
+        <div class="sr-boot" id="bootScreen" role="status">
+            <div class="sr-boot__badge">SNOW RALLY</div>
+            <p data-boot-status>Warming the engine…</p>
+            <div class="sr-boot__bar" aria-hidden="true"><i></i></div>
+            <a class="sr-boot__back" href="../../explore.html" data-boot-back hidden>Back to Arcade</a>
+        </div>
+
+        <noscript>
+            <div class="sr-noscript">
+                <h2>Snow Rally</h2>
+                <p>This game needs JavaScript and WebGL to build the 3D mountain circuit.</p>
+                <p><a href="../../explore.html">Back to the arcade</a></p>
+            </div>
+        </noscript>
+    </main>
+
+    <script src="../_shared/arcade-game.js" defer></script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,6 +1,29 @@
 # Changelog
 
-Notable changes to Arcade Games Portal are recorded here. This project remains a no-build static site; game routes and mechanics are unchanged.
+Notable changes to Arcade Games Portal are recorded here. This project remains a no-build static site; existing game routes and mechanics are unchanged.
+
+## 2026-12-30 — Snow Rally (cabinet 06)
+
+### Added
+- **Snow Rally**, a sixth original 3D game built with Three.js r170 and vanilla ES modules, with a dedicated landing page (`Games/snow-rally/index.html`), custom gameplay shell (`Games/snow-rally/game.html`), and its own module set: `track.js`, `physics.js`, `world.js`, `textures.js`, `props.js`, `car.js`, `particles.js`, `audio.js` and `game.js`.
+- One hand-authored **2.02 km alpine circuit** (2020 samples, ~50 m climb) with five road surfaces (asphalt, compacted snow, fresh snow, ice, slush) plus deep-snow off-road, a 260 m frozen lake, eight checkpoint gates and a finish gantry.
+- Three working modes: **Time Trial** (+3 s per missed gate, local best lap), **Checkpoint Rally** (30 s start clock, +14 s clean gate capped at 45 s, +10 s missed-gate penalty, DNF at zero, best clean run) and **Free Drive** (untimed, rolling laps, distance summary).
+- Custom arcade-sim rally handling at a fixed 120 Hz: speed-sensitive steering, surface grip/traction/braking tables, slide/drift, handbrake oversteer, snowbank collisions and recovery, suspension/body/wheel/snow animation.
+- Procedural PBR-style snow, snowbank, cracked-ice and road texture sets; PMREM environment from a procedural sky; soft sun shadows with a stepped focus rig; frozen-lake planar reflections with oblique near-plane clipping and a fog fallback; pooled snow/wind/spray/drift/brake/impact particles; shared headlight spot with additive volumetric-style beams; post chain with restrained speed blur, vignette, grain and grade.
+- Clear, light and heavy snow presets that blend snow density, cloud, fog, wind, light and grip smoothly, and a gradual daylight-to-dusk transition while driving.
+- Custom HUD and screens: start/mode card, settings dialog (Auto/Low/Medium/High graphics, particles, shadows, motion blur, camera, sensitivity, volume, vibration, FPS counter, reset defaults), pause, results, share fallback and toasts; fully functional keyboard and touch controls including a landscape layout and portrait rotate hint.
+- Purpose-built Web Audio synthesizer for engine, tyres, snow hiss, drift, brakes, wind, storm, countdown, gates, impacts, finish and UI cues, with autoplay-safe unlock, persisted mute and volume.
+- Original artwork: `assets/games/snow-rally/logo.svg`, `thumb.webp` (800×500) and `og.jpg` (1200×630), captured from the running game.
+
+### Changed
+- Registered `snow-rally` as the sixth entry in `games.js` (Racing & Running, Hard, order 6, glacier-cyan/amber accent) with best-time and best-rally stats; play-count validation now recognises `snow-rally` in `Games/_shared/game-shell.js` and `Games/neon-rush/game.js`.
+- Added Snow Rally landing copy to `Games/_shared/landing-data.js`, game-accent and landing theme rules in `site.css` and `Games/_shared/game-landing.css`, and `lap`/`clock` time formatting to `Games/_shared/arcade-game.js` and `site.js`.
+- Categories page now supports multiple games on one shelf, so Racing & Running lists both Neon Rush and Snow Rally.
+- Updated Home, Explore, Categories, About, Updates, 404, `index.html` static fallback and FAQ / JSON-LD copy from five to six games; added Snow Rally to `sitemap.xml`, `llms.txt`, `updates.js` (2026-12-30 entry) and the main `README.md`.
+- Home "Explore games" and hero counts now derive from `games.length`; levels/stages total updated to 16.
+
+### Documentation
+- Added `Games/snow-rally/README.md`, `Games/snow-rally/ASSET-CREDITS.md` and `SNOW-RALLY-TEST-REPORT.md` (full QA, responsive, accessibility, performance and security evidence for this build).
 
 ## Unreleased — post-audit fixes and verification
 

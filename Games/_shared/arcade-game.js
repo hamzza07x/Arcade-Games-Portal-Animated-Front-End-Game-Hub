@@ -104,12 +104,24 @@
         return minutes > 0 ? `${minutes}:${String(rest).padStart(2, '0')}` : `${rest}s`;
     };
 
+    const formatLap = (seconds) => {
+        const numeric = Math.max(0, Number(seconds) || 0);
+        if (numeric < 60) return `${numeric.toFixed(2)}s`;
+        const minutes = Math.floor(numeric / 60);
+        const rest = numeric - minutes * 60;
+        return `${minutes}:${rest.toFixed(2).padStart(5, '0')}`;
+    };
+
     const formatBest = (value, format = 'score') => {
         if (value === null || value === undefined || Number.isNaN(Number(value))) return '—';
         const numeric = Number(value);
         switch (format) {
             case 'time':
                 return formatTime(numeric);
+            case 'lap':
+                return formatLap(numeric);
+            case 'clock':
+                return formatClock(numeric);
             case 'ms':
                 return `${Math.round(numeric)} ms`;
             case 'moves':

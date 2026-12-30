@@ -9,6 +9,13 @@ window.ARCADE_UPDATE_CATEGORIES = ['UI', 'Performance', 'Security', 'Games', 'Fe
 
 window.ARCADE_UPDATES = [
     {
+        date: '2026-12-30',
+        title: 'Snow Rally joins the arcade as cabinet 06',
+        category: 'Games',
+        description: 'Added Snow Rally, a 3D winter rally built with Three.js on one 2.02 km alpine circuit with five road surfaces plus deep snow. It includes Time Trial, Checkpoint Rally and Free Drive modes, procedural snow and ice materials, a frozen lake with planar reflections, clear/light/heavy weather, a daylight-to-dusk transition, synthesized WebAudio, keyboard and touch controls, and local best times. The game is registered across Home, Explore, Categories, game overviews, sitemap.xml and llms.txt with original artwork.',
+        games: ['snow-rally']
+    },
+    {
         date: '2026-12-21',
         title: 'Neon Rush starts with staged world loading',
         category: 'Performance',

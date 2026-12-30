@@ -47,6 +47,16 @@ body[data-game="gravity-shift"] {
     --lp-accent-2: #6ef0d0;
 }
 
+body[data-game="snow-rally"] {
+    --lp-accent: #8fe9ff;
+    --lp-accent-2: #ffb347;
+}
+
+[data-theme="light"] body[data-game="snow-rally"] {
+    --lp-accent: #0a6b8a;
+    --lp-accent-2: #94530a;
+}
+
 [data-theme="light"] body[data-game="neon-rush"] {
     --lp-accent: #067a99;
     --lp-accent-2: #9c1678;
@@ -1098,6 +1108,15 @@ body[data-game="gravity-shift"] .lp-hero__motif {
     background-size: auto, auto, auto, auto;
 }
 
+body[data-game="snow-rally"] .lp-hero__motif {
+    background-image:
+        radial-gradient(ellipse at 76% 24%, color-mix(in srgb, var(--lp-accent) 22%, transparent), transparent 48%),
+        radial-gradient(ellipse at 20% 78%, color-mix(in srgb, var(--lp-accent-2) 15%, transparent), transparent 50%),
+        radial-gradient(circle, var(--lp-accent-faint) 1.6px, transparent 2.4px),
+        repeating-linear-gradient(115deg, transparent 0 62px, color-mix(in srgb, var(--lp-accent) 9%, transparent) 62px 64px);
+    background-size: auto, auto, 46px 46px, auto;
+}
+
 /* Reveals ----------------------------------------------------------------- */
 
 .lp-reveal {
@@ -1497,6 +1516,35 @@ body[data-game="neon-rush"] .lp-title {
     box-shadow:
         0 0 0 1px color-mix(in srgb, var(--lp-accent) 18%, transparent),
         0 24px 60px -46px rgba(0, 0, 0, .55);
+}
+
+/* --------------------------------------------------------------------------
+   SNOW RALLY — alpine stage at dusk
+   -------------------------------------------------------------------------- */
+
+body[data-game="snow-rally"] .lp-art__frame {
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--lp-accent) 26%, transparent),
+        0 0 46px -14px color-mix(in srgb, var(--lp-accent) 42%, transparent),
+        0 32px 80px -48px #000;
+}
+
+body[data-game="snow-rally"] .lp-title {
+    text-shadow: 0 0 42px color-mix(in srgb, var(--lp-accent) 22%, transparent);
+}
+
+[data-theme="light"] body[data-game="snow-rally"] .lp-art__frame {
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--lp-accent) 20%, transparent),
+        0 24px 60px -46px rgba(0, 0, 0, .55);
+}
+
+/* The Snow Rally circuit badge is wider than the shared landing badges, so
+   on wide screens it sits inside the frame instead of hanging off the left. */
+@media (min-width: 1180px) {
+    body[data-game="snow-rally"] .lp-float--one {
+        left: .9rem;
+    }
 }
 
 /* --------------------------------------------------------------------------

@@ -1,11 +1,11 @@
 # Arcade Games Portal — Marketing and Quality Report
 
-**Prepared:** 24 December 2026
+**Prepared:** 24 December 2026 · **Social graphics added:** 25 December 2026
 **Product:** Arcade Games Portal — <https://arcade-game-hub-coral.vercel.app/>
 **Repository:** <https://github.com/hamzza07x/Arcade-Games-Portal-Animated-Front-End-Game-Hub>
 **Related documents:** [`AUDIT-REPORT.md`](AUDIT-REPORT.md) · [`POST-FIX-AUDIT.md`](POST-FIX-AUDIT.md) · [`CHANGELOG.md`](CHANGELOG.md)
 
-**Publishing status:** nothing in this package was uploaded, posted, scheduled, committed or pushed. All repository changes remain uncommitted on the working tree.
+**Publishing status:** nothing in this package was uploaded, posted or scheduled. The repository changes made during the audit and film work were committed by the repository owner as `34dafad` ("Update Arcade Games Portal", 24 December 2026, 12:29 +05:00) after the films were delivered; local `main` and the tracked `origin/main` are level at that commit. The only uncommitted change on the working tree is this report's 25 December social-graphics update.
 
 ---
 
@@ -20,9 +20,14 @@ Everything requested is in `C:\Users\hamzz\OneDrive\Desktop\social\` (the existi
 | 3 | 9:16 metadata | `social\9x16\metadata.txt` | **PASS** | 2,846 bytes |
 | 4 | 16:9 landscape ad | `social\16x9\advertisement.mp4` | **PASS** | 97,317,654 bytes (92.8 MiB), 160.0 s |
 | 5 | 16:9 metadata | `social\16x9\metadata.txt` | **PASS** | 3,260 bytes |
-| 6 | Exact-name archive | `social\advertisements.zip` | **PASS** | 119,143,753 bytes (113.6 MiB) — exact `9:16/` and `16:9/` entry names |
+| 6 | Exact-name archive | `social\advertisements.zip` | **PASS** *(see §9 status note)* | 119,143,753 bytes (113.6 MiB) — exact `9:16/` and `16:9/` entry names |
+| 7 | 16:9 video thumbnail | `social\thumbnail-16x9.png` | **PASS** | 482,343 bytes (0.46 MiB), 1280×720 PNG |
+| 8 | Carousel slide 1 — cover | `social\linkedin-carousel\slide-01.png` | **PASS** | 696,789 bytes (0.66 MiB), 1080×1350 PNG |
+| 9 | Carousel slide 2 — the five games | `social\linkedin-carousel\slide-02.png` | **PASS** | 374,066 bytes (0.36 MiB), 1080×1350 PNG |
+| 10 | Carousel slide 3 — under the hood | `social\linkedin-carousel\slide-03.png` | **PASS** | 443,451 bytes (0.42 MiB), 1080×1350 PNG |
+| 11 | Carousel slide 4 — CTA / final card | `social\linkedin-carousel\slide-04.png` | **PASS** | 257,472 bytes (0.25 MiB), 1080×1350 PNG |
 
-SHA-256 checksums and archive verification are in §9.
+SHA-256 checksums and archive verification are in §9. The five social graphics are loose PNG files; `advertisements.zip` holds the two films and their metadata only and was not rebuilt to include them.
 
 **Windows folder-name limitation.** NTFS does not allow `:` in a folder name, so `social\9:16\` and `social\16:9\` cannot exist on this machine. On disk the films live in `social\9x16\` and `social\16x9\`. `social\advertisements.zip` carries the same four files under the exact paths `9:16/advertisement.mp4`, `9:16/metadata.txt`, `16:9/advertisement.mp4` and `16:9/metadata.txt` (verified entry list and SHA-256 match, §9). Each metadata file also records this folder note.
 
@@ -32,6 +37,22 @@ SHA-256 checksums and archive verification are in §9.
 - Opens with the build story, names **all five games** with their genre and verified mechanics/run structure, lists verified technical details, and ends with the live URL, the GitHub URL and a question CTA.
 - No user numbers, download counts, ratings, awards, revenue or performance claims. Every statement traces to the repository or QA evidence (§6).
 - Says "Source on GitHub", not "open source": the repository has no `LICENSE` file (audit finding F8).
+
+### Social graphics (added 25 December 2026)
+
+One 1280×720 thumbnail for the 16:9 film and four 1080×1350 (4:5) carousel slides for the LinkedIn post. They are composited by `video\build\make_social_gfx.py` from genuine 1920×1080 frames captured from the live site (`video\cfr\d-*.mp4`, extracted to `video\build\cand\` and copied to `video\build\assets\`), using the same brand mark (`video\assets\icon-512.png`), the same two self-hosted typefaces (Bricolage Grotesque, Inter), the same colour tokens and the same pill/gradient styling as the site and the two films. No stock art, mock-ups, AI imagery or invented UI is used.
+
+| File | Size | What it shows | Genuine frames used |
+| --- | --- | --- | --- |
+| `thumbnail-16x9.png` | 1280×720 | Brand lockup; "5 ORIGINAL 3D GAMES"; eyebrow "FREE IN YOUR BROWSER"; headline "Five 3D worlds. One local arcade."; sub "Five original Three.js games, free in your browser. No installs. No accounts."; "PLAY FREE AT" + live URL; one large gameplay card (pill "LIVE GAMEPLAY · NEON RUSH", "01 / 05") above four labelled game tiles | Hero: Neon Rush 8.5 s. Tiles: Skybound 3.0 s, Cyber Maze 3.0 s, Asteroid Escape 3.0 s, Gravity Shift 10.0 s |
+| `linkedin-carousel\slide-01.png` | 1080×1350 | "01 / 04" cover. Eyebrow "BROWSER ARCADE · FIVE ORIGINAL GAMES"; headline "Five 3D worlds. One local arcade."; sub as above; large Neon Rush gameplay card in front of two tilted side cards; five game-name chips; footer URL + "Swipe →" | Front: Neon Rush 8.5 s. Tilted sides: Skybound 3.0 s, Cyber Maze 3.0 s |
+| `linkedin-carousel\slide-02.png` | 1080×1350 | "02 / 04" — "THE COLLECTION": "Five genres. Five worlds." and "Real landing pages, full-screen play and one clear goal for every game." Five rows numbered 01–05 with gameplay thumbnail, game name, genre label, hook line and verified run structure | 01 Neon Rush 11.5 s · 02 Skybound 3.0 s · 03 Cyber Maze 3.0 s · 04 Asteroid Escape 3.0 s · 05 Gravity Shift 10.0 s |
+| `linkedin-carousel\slide-03.png` | 1080×1350 | "03 / 04" — "UNDER THE HOOD": "Small stack. Serious craft." and "A hand-written static site with real pages and local-only progress." A genuine Explore capture with a caption pill "SEARCH “neon” · 2 OF 5 MATCH", then three feature cards: 01 Zero-build static — "Plain HTML, CSS, JS · Three.js r170 vendored"; 02 Local-only data — "Scores and theme stay in localStorage · no accounts"; 03 Keys + touch — "Keys or on-screen controls · pause, resume, mute" | Explore 18.0 s (search field shows "neon", result counter reads "2 games of 5 match your filters", Neon Rush and Cyber Maze cards visible) |
+| `linkedin-carousel\slide-04.png` | 1080×1350 | "04 / 04" CTA card: brand mark, "ARCADE GAMES PORTAL", tagline, "Pick a cabinet. Press play.", "Five original Three.js games, free in your browser.", "PLAY FREE AT" + mint URL pill, four check chips (Free to play · No installs · No accounts · Keyboard + touch), five game chips, then "Source on GitHub" and the repository URL | Typographic card (same layout language as the 16:9 final frame); no capture |
+
+- **Lineup and run facts on slide 2:** 01 Neon Rush — Racing & Running, "Outrun the city lights.", 3 sectors · 35, 40, 45 s · 02 Skybound — Platformer, "Every island is one jump further.", 3 islands · 90, 100, 110 s · 03 Cyber Maze — Puzzle & Adventure, "Find the keys. Find the door.", 3 procedural grids · 9×9 to 17×17 · 04 Asteroid Escape — Space Survival, "The field does not stop.", 3 sectors × 40 s · collect energy cells · 05 Gravity Shift — Physics & Skill, "Gravity is a suggestion.", 3 tunnels · 4 surfaces · reach the core. Category names, hooks and run structures match `Games/_shared/landing-data.js` and the two films.
+- **Legibility:** thumbnail headline is 80/116 px, URL 34 px, sub-line 26 px; at a 320×180 preview the headline, URL, gameplay card and tile labels still read. Slides use 88–94 px display headlines, 26–30 px body copy and 17–22 px pill/label text, with 64 px side margins and a 19 px footer.
+- **Files:** 8-bit RGB PNG, no alpha, no embedded ICC profile, saved with Pillow `optimize=True, compress_level=9`. All are far below typical upload limits (YouTube custom thumbnail < 2 MB, LinkedIn slide images < 5 MB).
 
 ---
 
@@ -159,7 +180,7 @@ Reviewed through contact sheets built from the delivered MP4s — scene midpoint
 
 ### Build & QA scripts (temporary, outside the repository)
 
-`C:\Users\hamzz\AppData\Local\Temp\opencode\qa\capture-take.mjs` (capture), `...\video\normalize.py`, `render169.py`, `render916.py`, `gfx.py`, `overlays169.py`, `render_core.py`, `audio_synth.py`, `qc.py`, `make_zip.py`, `build\splice916.py`, `build\splice169.py`. None of these are shipped in the site or committed.
+`C:\Users\hamzz\AppData\Local\Temp\opencode\qa\capture-take.mjs` (capture), `...\video\normalize.py`, `render169.py`, `render916.py`, `gfx.py`, `overlays169.py`, `render_core.py`, `audio_synth.py`, `qc.py`, `make_zip.py`, `build\splice916.py`, `build\splice169.py`, `build\make_social_gfx.py` (thumbnail and carousel graphics). None of these are shipped in the site or committed.
 
 ---
 
@@ -193,6 +214,10 @@ Reviewed through contact sheets built from the delivered MP4s — scene midpoint
 | "Source on GitHub" / "Source, changelog and build notes on GitHub" + GitHub URL | 9:16 CTA & final; 16:9 under-the-hood footer, CTA & final; post | Repository `origin` = `github.com/hamzza07x/Arcade-Games-Portal-Animated-Front-End-Game-Hub`; `CHANGELOG.md`, `README.md` present. Deliberately not "open source" — no `LICENSE` file (F8) |
 | "Recorded in-browser, in real time. Every gameplay clip in this film is a real capture from the site — no mock-ups, no engine renders." | 16:9 cold open panel | §4 methodology; raw takes in the temporary video folder, final contact sheets and QC logs in `evidence/video/` |
 | "Five cabinets, one front door. A 3D hero, quick stats and three curated starting points open the page." / "Three good places to start. Then the full collection, recent updates and clear answers to common questions." / "A self-contained 3D arcade. The page explains the stack, the changelog and the rules before you play." | 16:9 Home panels 1–3 | Home page structure (`index.html`, `pages.js`): hero + 5/15/3D/0 stats, curated cards, full collection grid, updates, FAQ, "How it works" |
+| "Real landing pages, full-screen play and one clear goal for every game." | Carousel slide 2 | Five per-game landing pages `Games/<id>/index.html` with objective, tips and controls from `landing-data.js`; full-screen cabinet shell (`game-shell.js`); README collection table |
+| "3 procedural grids · 9×9 to 17×17" / "3 sectors × 40 s · collect energy cells" / "3 tunnels · 4 surfaces · reach the core" | Carousel slide 2 rows 03–05 | Same sources as the Cyber Maze, Asteroid Escape and Gravity Shift rows above (`landing-data.js`, README table) |
+| "SEARCH “neon” · 2 OF 5 MATCH" pill + Explore capture | Carousel slide 3 | `d-explore` 18.0 s capture: "neon" typed in the Explore search field, on-screen counter "2 games of 5 match your filters", two result cards |
+| "Scores and theme stay in localStorage · no accounts" / "Keys or on-screen controls · pause, resume, mute" | Carousel slide 3 cards 02–03 | README privacy table (`arcade-theme`, `arcade-best-*` …); pause dialog (`Games/_shared/game-shell.js`: "Resume run", "P to resume · M to mute"); per-game touch controls (`touch.js`) |
 | "Pick a cabinet. Press play." and other slogans | CTAs, titles | Marketing copy, not factual claims |
 
 ---
@@ -206,12 +231,15 @@ Reviewed through contact sheets built from the delivered MP4s — scene midpoint
 - **16:9 audio peak margin.** The first 16:9 mux (same −0.5 dB trim as the 9:16 film) measured a −0.26 dBTP true peak from AAC overshoot. The audio was re-muxed at a −0.8 dB trim (video stream copied untouched), giving −14.9 LUFS and −0.5 dBTP with no clipped samples.
 - **Archive entry names.** A first ZIP build using `ZipFile.write()` on Windows silently produced `16/advertisement.mp4` for the 9:16 entry because `os.path.splitdrive()` treats `9:` as a drive letter. The packager now constructs `ZipInfo` objects directly; the delivered archive lists `9:16/...` and `16:9/...` exactly (§9).
 - **16:9 master frame supply.** `d-home` (368 f) and `d-pause` (180 f) were re-normalized so the Home and Pause scenes never need to repeat a frame; the Explore window was moved to 13.45–19.45 s so the typed "neon" filter state is on screen.
+- **Graphics — thumbnail spacing.** In the first thumbnail render the sub-headline's second line ended about 6 px from the hero card and the headline about 10 px from it. The right column was pulled in 8 px (588 px wide, 330 px hero), the headline set to 80 px and the sub-line to 26 px, so every left-column line keeps at least ~35 px clear of the card.
+- **Graphics — slide 3 pill and wording.** The first "LIVE SEARCH · TYPED “neon” · 2 OF 5 MATCH" pill ran into the captured Explore heading ("Find your next world."). It was shortened to "SEARCH “neon” · 2 OF 5 MATCH" and now sits over empty background to the right of the heading. The third feature card was also corrected from "pause, mute, focus" to "pause, resume, mute": "focus" in the films means keyboard-focus handling, not a user-facing mode.
+- **Graphics — slide 2 Asteroid frame and slide 4 balance.** The first Asteroid Escape thumbnail (8.5 s) was mostly empty space, so the 3.0 s frame (ringed planet, two asteroids, lit ship) was used instead. Slide 4 content was shifted down 40 px so the brand mark and the repository URL sit at equal ~165 px top and bottom margins.
 
 ---
 
 ## 8. What was not done or not tested
 
-- **No publishing.** Nothing was uploaded to LinkedIn, YouTube, TikTok or any other platform; no post was scheduled; nothing was committed, pushed or deployed. `linkedin.txt` is a text file to paste into LinkedIn; the two MP4s are local files.
+- **No publishing by this package.** Nothing was uploaded to LinkedIn, YouTube, TikTok or any other platform and no post was scheduled. `linkedin.txt` and the five PNGs are local files to add by hand; the two MP4s are local files. The site code, audit and evidence changes were committed by the repository owner as `34dafad` after delivery (see header); this report's social-graphics update is the only uncommitted change.
 - **No playback on physical devices or in social apps.** "Playback" was verified by full FFmpeg decode of both delivered files, FFprobe stream facts, frame extraction and visual review, and loudness/peak analysis — not by watching in a hardware player, a phone browser, or a platform's upload/transcode preview. No real-device audio listening test (headphones/speakers) was done; the soundtrack is code-generated and checked numerically.
 - **Sampled visual review.** Contact sheets covered every scene (midpoints, boundaries, CTA, final hold), with extra tiles for the five 16:9 game-page panels, plus full-size checks of the CTA cards, final-frame strips and the splice transitions; the remaining individual frames were not inspected one by one. Contact sheets and QC logs are kept in `evidence/video/`.
 - **9:16 footage caveats** (kept deliberately, not hidden): the Explore take does not type a query (see §7); the Skybound take includes one genuine fall and respawn before recovery.
@@ -221,6 +249,8 @@ Reviewed through contact sheets built from the delivered MP4s — scene midpoint
 - **No tracking or UTM links.** The URL shown is the plain live URL.
 - **Site-level limits carry over:** see `POST-FIX-AUDIT.md` §7 (no real-device site testing, accessibility conformance not proven, F5 performance variance, F7 host headers, F8 no licence/lockfile, F9 JS-rendered catalogue).
 - **No physical folder named `9:16` or `16:9`** on this Windows machine — see §1 and §9.
+- **No social-platform upload or preview for the graphics.** The five PNGs were not uploaded to LinkedIn or YouTube and were not run through either platform's compressor. Review was on the delivered files at full size (every slide) plus a 320×180 thumbnail preview and a four-slide contact sheet; YouTube's duration badge / player overlay and LinkedIn's feed crop were not simulated. The PNGs are untagged 8-bit RGB without an embedded colour profile.
+- **Graphics are not inside `advertisements.zip`.** The archive was built for the videos and metadata only; the five PNGs are loose files in `social\`.
 
 ---
 
@@ -249,6 +279,20 @@ All deliverables in `C:\Users\hamzz\OneDrive\Desktop\social\` — SHA-256 comput
 - Entry list is exactly the four names above, in that order; `zipfile.testzip()` returns `OK`; the SHA-256 of every entry's extracted bytes equals the source file's.
 - Both MP4s are stored uncompressed inside the archive (they are already H.264/AAC); only the two small text files are deflated.
 
+### Social graphics (added 25 December 2026)
+
+SHA-256 computed on the files in `C:\Users\hamzz\OneDrive\Desktop\social\`, 25 December 2026. Each file is byte-identical to its build copy in `video\build\out\`, and Pillow `verify()` plus an RGB reopen succeeded on every file:
+
+| File on disk | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `thumbnail-16x9.png` | 1280×720 | 482,343 | `B0152766759BB971CE59EF12ED088DA65C79B1C728B76C4EBE8FD2DC1C0619F3` |
+| `linkedin-carousel\slide-01.png` | 1080×1350 | 696,789 | `3920C5BF764AAC77866ACFD71A5C55FDF713DC677BC0FA14D1C2CD68617A4025` |
+| `linkedin-carousel\slide-02.png` | 1080×1350 | 374,066 | `F57516F5EC46ADE9CDFA98590D6047F01D7954A63BECBF4474E7045AF420EB4C` |
+| `linkedin-carousel\slide-03.png` | 1080×1350 | 443,451 | `9FD8504E16FA0850A9060E3D1EECB9ABA540F80D16983B3E6C1FF3BFECF9174E` |
+| `linkedin-carousel\slide-04.png` | 1080×1350 | 257,472 | `C733DEEB4F42DDF61E65168B5BD4499B3100D06E1003B3E8E892FF4593C59B50` |
+
+**Status note (25 December 2026):** on re-hashing, the five loose original deliverables (`linkedin.txt`, both MP4s and both metadata files) still matched the first table above, byte for byte. `social\advertisements.zip` was **not present** in `social\` at that check. A file named `advertisements.zip`, 119,143,753 bytes, deleted from `C:\Users\hamzz\OneDrive\Desktop\social`, is held in the Windows Recycle Bin (deleted 24 December 2026, 06:48 UTC) and its SHA-256 is `259A33F4D3DCE2BEFC9FB57E6693F55887DE16D0CFEF8B2C5EE585EB178C6A26` — identical to the archive verified above. It was left untouched; restoring it from the Recycle Bin or rebuilding it with `video\make_zip.py` reproduces the delivered archive.
+
 ---
 
 ## 10. Reproducing the build
@@ -262,5 +306,6 @@ The scripts live outside the repository in `C:\Users\hamzz\AppData\Local\Temp\op
 5. `video\audio_synth.py` — synthesize the original beds; mux with FFmpeg (`-c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -af volume=-0.5dB -shortest -movflags +faststart`, with `volume=-0.8dB` for the 16:9 film).
 6. `video\qc.py` — FFprobe/FFmpeg QC (decode, black/freeze detection, loudness, contact sheets).
 7. `video\make_zip.py` — build `social\advertisements.zip` with the exact `9:16/` and `16:9/` entry names and verify CRC/SHA-256.
+8. `video\build\make_social_gfx.py` — composite the 16:9 thumbnail and the four carousel slides from the extracted captures in `video\build\assets\` (copied from `video\build\cand\`) using the `video\gfx.py` tokens and fonts; run `python make_social_gfx.py all` to write `video\build\out\`.
 
 These scripts are kept for reproducibility only; they are not linked from the site and were not committed.

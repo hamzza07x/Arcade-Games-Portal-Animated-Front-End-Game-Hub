@@ -80,11 +80,11 @@
     const faq = [
         {
             q: 'What is Arcade Games Portal?',
-            a: 'Arcade Games Portal is a free browser arcade with five original 3D games built with Three.js: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. It is a static website, so there is nothing to install and no account to create.'
+            a: 'Arcade Games Portal is a free browser arcade with six original 3D games built with Three.js: Neon Rush, Skybound, Cyber Maze, Asteroid Escape, Gravity Shift and Snow Rally. It is a static website, so there is nothing to install and no account to create.'
         },
         {
             q: 'Are the games free to play?',
-            a: 'Yes. All five games are free, with no ads, purchases or sign-ups. Open a game overview, press Play and the run starts in your browser.'
+            a: 'Yes. All six games are free, with no ads, purchases or sign-ups. Open a game overview, press Play and the run starts in your browser.'
         },
         {
             q: 'Do I need an account or a download?',
@@ -96,7 +96,7 @@
         },
         {
             q: 'How do I control the games?',
-            a: 'Each game overview lists its exact keys and touch layout. Neon Rush uses hold pads for steering, boosting and braking; Asteroid Escape adds a stick or drag; Skybound pairs a stick with a jump button; Cyber Maze uses a D-pad; and Gravity Shift uses shift buttons. P or Esc pauses a run and M toggles sound.'
+            a: 'Each game overview lists its exact keys and touch layout. Neon Rush uses hold pads for steering, boosting and braking; Asteroid Escape adds a stick or drag; Skybound pairs a stick with a jump button; Cyber Maze uses a D-pad; Gravity Shift uses shift buttons; and Snow Rally drives with W, A, S, D or the arrow keys, Space for the handbrake and C for camera views. P or Esc pauses a run and M toggles sound.'
         },
         {
             q: 'Are my scores saved online?',
@@ -133,9 +133,9 @@
         return `
         <section class="hero shell" aria-labelledby="heroTitle">
             <div class="hero__copy">
-                <p class="eyebrow">Five original 3D browser games</p>
-                <h1 id="heroTitle">Five 3D worlds.<br><em>One local arcade.</em></h1>
-                <p class="hero__lead">Arcade Games Portal is a free browser arcade with five original Three.js games: Neon Rush, Skybound, Cyber Maze, Asteroid Escape and Gravity Shift. Play instantly with a keyboard or touch screen — no downloads, no accounts, and every record stays on your device.</p>
+                <p class="eyebrow">Six original 3D browser games</p>
+                <h1 id="heroTitle">Six 3D worlds.<br><em>One local arcade.</em></h1>
+                <p class="hero__lead">Arcade Games Portal is a free browser arcade with six original Three.js games: Neon Rush, Skybound, Cyber Maze, Asteroid Escape, Gravity Shift and Snow Rally. Play instantly with a keyboard or touch screen — no downloads, no accounts, and every record stays on your device.</p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="explore.html">Explore Games ${icons.arrow}</a>
                     <a class="btn btn--ghost" href="Games/neon-rush/game.html" aria-label="Play Neon Rush now">Play Neon Rush ${icons.play}</a>
@@ -156,14 +156,14 @@
 
         <div class="shell">
             <dl class="stats-strip" aria-label="Arcade at a glance">
-                <div><dt>Original 3D games</dt><dd>5</dd></div>
-                <div><dt>Levels &amp; sectors</dt><dd>15</dd></div>
+                <div><dt>Original 3D games</dt><dd>${games.length}</dd></div>
+                <div><dt>Levels, sectors &amp; stages</dt><dd>16</dd></div>
                 <div><dt>Procedural scenes</dt><dd>3D</dd></div>
                 <div><dt>Downloads or accounts</dt><dd>0</dd></div>
             </dl>
 
             <section class="section" aria-labelledby="featuredTitle">
-                ${sectionHead('Featured games', 'featuredTitle', 'Three good places to start.', 'Different rhythms, same contract: a short run, a clear score and a reason to try again.', `<a class="link-arrow" href="explore.html">All five games ${icons.arrow}</a>`)}
+                ${sectionHead('Featured games', 'featuredTitle', 'Three good places to start.', 'Different rhythms, same contract: a short run, a clear score and a reason to try again.', `<a class="link-arrow" href="explore.html">All six games ${icons.arrow}</a>`)}
                 <div class="game-grid">${featured.map((game, index) => site.card(game, { eager: index === 0 })).join('')}</div>
             </section>
 
@@ -183,14 +183,14 @@
                 <div class="answer__copy">
                     <p class="eyebrow">What is Arcade Games Portal?</p>
                     <h2 id="aboutArcadeTitle">A self-contained 3D arcade that runs entirely in your browser.</h2>
-                    <p>Arcade Games Portal is a static website that hosts five original 3D games. Every scene — the night city of Neon Rush, the floating islands of Skybound, the labyrinth of Cyber Maze, the asteroid field of Asteroid Escape and the gravity tunnel of Gravity Shift — is assembled procedurally with Three.js when you press Play.</p>
+                    <p>Arcade Games Portal is a static website that hosts six original 3D games. Every scene — the night city of Neon Rush, the floating islands of Skybound, the labyrinth of Cyber Maze, the asteroid field of Asteroid Escape, the gravity tunnel of Gravity Shift and the snowbound alpine circuit of Snow Rally — is assembled procedurally with Three.js when you press Play.</p>
                     <p>There is no backend, no ad network and no analytics. The platform is plain HTML, CSS and JavaScript, so the same files work on GitHub Pages and Vercel. Each game has its own overview page that explains the goal, controls and tips before you commit to a run.</p>
                     <a class="link-arrow" href="about.html">More about the platform and its developer ${icons.arrow}</a>
                 </div>
                 <ul class="feature-list">
                     <li>
                         <span class="feature-list__icon">${icons.layers}</span>
-                        <div><h3>Play in the browser</h3><p>Five self-contained Three.js games built with vanilla JavaScript. No plugins, downloads or installs.</p></div>
+                        <div><h3>Play in the browser</h3><p>Six self-contained Three.js games built with vanilla JavaScript. No plugins, downloads or installs.</p></div>
                     </li>
                     <li>
                         <span class="feature-list__icon">${icons.gamepad}</span>
@@ -225,7 +225,7 @@
                 <div>
                     <p class="eyebrow">Ready when you are</p>
                     <h2 id="ctaTitle">Pick a cabinet. One more run.</h2>
-                    <p>All five games open instantly, remember your best locally and never ask you to sign up.</p>
+                    <p>All six games open instantly, remember your best locally and never ask you to sign up.</p>
                 </div>
                 <div class="cta-band__actions">
                     <a class="btn btn--primary" href="explore.html">Explore Games ${icons.arrow}</a>
@@ -377,55 +377,57 @@
     };
 
     const explore = () => `
-        ${pageHead('Explore Games', 'Find your next <em>world.</em>', 'Search and filter all five original 3D games. Every card opens a full overview with the goal, controls, tips and your local best before you play.', `<span class="chip chip--accent">5 games</span><span class="chip">Free · no sign-up</span>`)}
+        ${pageHead('Explore Games', 'Find your next <em>world.</em>', `Search and filter all ${games.length} original 3D games. Every card opens a full overview with the goal, controls, tips and your local best before you play.`, `<span class="chip chip--accent">${games.length} games</span><span class="chip">Free · no sign-up</span>`)}
         ${exploreToolbar()}
         <div class="results shell" id="exploreResults"></div>`;
 
     /* Categories ---------------------------------------------------------- */
 
-    const categoryGame = (category) => games.find((game) => game.category === category.name);
+    const categoryGames = (category) => games.filter((game) => game.category === category.name);
 
     const selectedCategory = () => {
         const query = new URLSearchParams(window.location.search).get('category');
         return categories.find((category) => category.slug === query) || categories[0];
     };
 
+    const categoryDetailCard = (category, game, index) => `
+        <div class="category-detail" data-game-accent="${esc(game.id)}">
+            <div class="category-detail__copy">
+                <p class="eyebrow">${index === 0 ? 'Selected category' : `${esc(category.name)} · also on this shelf`}</p>
+                <h2>${esc(game.title)}</h2>
+                <p class="category-detail__blurb">${esc(category.blurb)}</p>
+                <p>${esc(game.description)}</p>
+                <ul class="fact-chips" aria-label="Game facts">
+                    <li class="chip">${esc(game.category)}</li>
+                    <li class="chip">${esc(game.players)}</li>
+                    <li class="chip">${esc(game.controls)}</li>
+                    <li class="chip">${esc(game.difficultyLabel)}</li>
+                    <li class="chip">${esc(game.stat?.label || 'Best')}: ${esc(site.bestText(game))}</li>
+                </ul>
+                <div class="category-detail__actions">
+                    <a class="btn btn--primary" href="${esc(game.url)}">Open ${esc(game.title)} overview ${icons.arrow}</a>
+                    ${playButton(game, 'Play now', 'btn--ghost')}
+                </div>
+            </div>
+            <div class="category-detail__game">${site.card(game)}</div>
+        </div>`;
+
     const categoryDetail = (category) => {
-        const game = categoryGame(category);
-        if (!game) {
+        const list = categoryGames(category);
+        if (!list.length) {
             return emptyState({ title: 'This category is empty.', copy: 'Explore the full collection instead.', action: '<a class="btn btn--small" href="explore.html">Explore Games</a>' });
         }
-        return `
-            <div class="category-detail" data-game-accent="${esc(game.id)}">
-                <div class="category-detail__copy">
-                    <p class="eyebrow">Selected category</p>
-                    <h2>${esc(category.name)}</h2>
-                    <p class="category-detail__blurb">${esc(category.blurb)}</p>
-                    <p>${esc(game.description)}</p>
-                    <ul class="fact-chips" aria-label="Game facts">
-                        <li class="chip">${esc(game.title)}</li>
-                        <li class="chip">${esc(game.players)}</li>
-                        <li class="chip">${esc(game.controls)}</li>
-                        <li class="chip">${esc(game.difficultyLabel)}</li>
-                        <li class="chip">${esc(game.stat?.label || 'Best')}: ${esc(site.bestText(game))}</li>
-                    </ul>
-                    <div class="category-detail__actions">
-                        <a class="btn btn--primary" href="${esc(game.url)}">Open ${esc(game.title)} overview ${icons.arrow}</a>
-                        ${playButton(game, 'Play now', 'btn--ghost')}
-                    </div>
-                </div>
-                <div class="category-detail__game">${site.card(game)}</div>
-            </div>`;
+        return list.map((game, index) => categoryDetailCard(category, game, index)).join('');
     };
 
     const categoriesPage = () => {
         const active = selectedCategory();
         return `
-            ${pageHead('Categories', 'Five genres. <em>Five worlds.</em>', 'Each game belongs to one genre shelf. Pick a category to see its game, the key facts and a direct route to the overview or straight into play.', `<span class="chip">${categories.length} categories</span><span class="chip">5 games</span>`)}
+            ${pageHead('Categories', 'Five genres. <em>Six worlds.</em>', 'Each game lives on a genre shelf, and the Racing &amp; Running shelf holds two. Pick a category to see its games, the key facts and a direct route to the overview or straight into play.', `<span class="chip">${categories.length} categories</span><span class="chip">${games.length} games</span>`)}
             <div class="shell">
                 <div class="category-grid" role="group" aria-label="Game categories">
                     ${categories.map((category) => {
-                        const game = categoryGame(category);
+                        const game = categoryGames(category)[0];
                         return `<button class="category-card" type="button" data-category="${esc(category.slug)}" data-game-accent="${esc(game?.id || 'default')}" aria-pressed="${category.slug === active.slug}">
                             <span class="category-card__icon">${icons[category.icon] || icons.gamepad}</span>
                             <span class="category-card__count">${categoryCount(category.name)} game${categoryCount(category.name) === 1 ? '' : 's'}</span>
@@ -558,7 +560,7 @@
             title: 'Arcade Games Portal',
             image: 'assets/projects/arcade.webp',
             alt: 'Arcade Games Portal home page with the Neon Rush hero artwork, intro and arcade stats',
-            desc: 'A five-game 3D browser arcade built with Three.js and vanilla JavaScript. Static-hosted, responsive and backed by local records instead of accounts.',
+            desc: 'A six-game 3D browser arcade built with Three.js and vanilla JavaScript. Static-hosted, responsive and backed by local records instead of accounts.',
             tags: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
             links: [
                 { label: 'Live site', href: 'https://arcade-game-hub-coral.vercel.app/' },
@@ -662,7 +664,7 @@
             <div class="about-hero__copy">
                 <p class="eyebrow">About Arcade Games Portal</p>
                 <h1 id="aboutTitle">A small arcade, built by <em>one developer.</em></h1>
-                <p class="about-hero__lead">Arcade Games Portal is a self-contained collection of five original 3D browser games, built and maintained by Muhammad Hamza. No accounts, no ads, no installs — every scene is generated in code and every record stays on your device.</p>
+                <p class="about-hero__lead">Arcade Games Portal is a self-contained collection of six original 3D browser games, built and maintained by Muhammad Hamza. No accounts, no ads, no installs — every scene is generated in code and every record stays on your device.</p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="explore.html">Explore Games ${icons.arrow}</a>
                     <a class="btn btn--ghost" href="#developer">Meet the developer</a>
@@ -678,7 +680,7 @@
 
         <div class="shell">
             <section class="section" id="platform" aria-labelledby="platformTitle">
-                ${sectionHead('The platform', 'platformTitle', 'How the arcade works.', 'Five deliberately different games that share one shell: an overview page, a start screen with controls, a clear HUD, pause and resume, a proper end screen, a local best and a share action.')}
+                ${sectionHead('The platform', 'platformTitle', 'How the arcade works.', 'Six deliberately different games that share one contract: an overview page, a start screen with controls, a clear HUD, pause and resume, a proper end screen, a local best and a share action.')}
                 <div class="about-grid">
                     <article class="about-card">
                         <span class="about-card__icon">${icons.layers}</span>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Arcade Games Portal — central game registry
-   The five cabinets, their categories, local-record keys and artwork paths.
+   The six cabinets, their categories, local-record keys and artwork paths.
    Add a game here and it appears on every page, filter and picker.
    ========================================================================== */
 
@@ -209,6 +209,43 @@ window.ARCADE_GAMES = [
             keys: ['arcade-best-time-gravity-shift'],
             mode: 'min',
             format: 'time'
+        }
+    },
+    {
+        id: 'snow-rally',
+        title: 'Snow Rally',
+        shortTitle: 'Snow Rally',
+        description: 'Drive a rally hatchback up an alpine circuit of packed snow, hairpins and a frozen lake. Thread eight gates across five surfaces in Time Trial, Checkpoint Rally or Free Drive.',
+        category: 'Racing & Running',
+        categories: ['Racing & Running'],
+        difficulty: 3,
+        difficultyLabel: 'Hard',
+        players: '1 player',
+        controls: 'Keyboard · touch',
+        thumb: 'assets/games/snow-rally/thumb.webp',
+        thumbAlt: 'Snow Rally gameplay: a white rally hatchback with orange stripes on a snowy alpine stage beside a frozen lake',
+        logo: 'assets/games/snow-rally/logo.svg',
+        ogImage: 'assets/games/snow-rally/og.jpg',
+        url: 'Games/snow-rally/index.html',
+        playUrl: 'Games/snow-rally/game.html',
+        available: true,
+        accent: '#8fe9ff',
+        accent2: '#ffb347',
+        tags: ['3d', 'rally', 'driving', 'snow', 'ice', 'winter', 'time trial', 'checkpoints'],
+        added: '2026-12-28',
+        order: 6,
+        featured: false,
+        stat: {
+            label: 'Best time',
+            keys: ['arcade-best-time-snow-rally'],
+            mode: 'min',
+            format: 'lap'
+        },
+        timeStat: {
+            label: 'Best rally',
+            keys: ['arcade-best-rally-snow-rally'],
+            mode: 'min',
+            format: 'lap'
         }
     }
 ];

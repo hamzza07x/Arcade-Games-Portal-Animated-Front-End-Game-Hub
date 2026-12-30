@@ -165,9 +165,24 @@
         return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
     };
 
+    const formatLap = (seconds) => {
+        const numeric = Math.max(0, Number(seconds) || 0);
+        if (numeric < 60) return `${numeric.toFixed(2)}s`;
+        const minutes = Math.floor(numeric / 60);
+        const rest = numeric - minutes * 60;
+        return `${minutes}:${rest.toFixed(2).padStart(5, '0')}`;
+    };
+
+    const formatClock = (seconds) => {
+        const whole = Math.max(0, Math.ceil(Number(seconds) || 0));
+        return `${String(Math.floor(whole / 60)).padStart(2, '0')}:${String(whole % 60).padStart(2, '0')}`;
+    };
+
     const formatBest = (value, format = 'score') => {
         if (value === null || value === undefined || !Number.isFinite(Number(value))) return '—';
         if (format === 'time') return formatTime(value);
+        if (format === 'lap') return formatLap(value);
+        if (format === 'clock') return formatClock(value);
         return formatNumber(value);
     };
 
@@ -275,7 +290,7 @@
             <div class="mobile-menu" id="mobileMenu" hidden>
                 <nav class="mobile-menu__inner shell" aria-label="Mobile">
                     ${navItems.map((item, index) => `<a href="${rootPath}${item.href}" data-menu-link${item.page === currentPage ? ' aria-current="page"' : ''}><span>${item.label}</span><span class="mobile-menu__num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span></a>`).join('')}
-                    <p class="mobile-menu__note">Five original 3D games. Keyboard and touch controls. Records stay on this device.</p>
+                    <p class="mobile-menu__note">Six original 3D games. Keyboard and touch controls. Records stay on this device.</p>
                 </nav>
             </div>
         </header>`;
@@ -285,7 +300,7 @@
             <div class="footer-grid shell">
                 <div class="footer-brand">
                     ${brand()}
-                    <p class="footer-brand__copy">A focused browser arcade: five original 3D games built with Three.js, free to play with no accounts and no installs. Scores and preferences stay in your browser.</p>
+                    <p class="footer-brand__copy">A focused browser arcade: six original 3D games built with Three.js, free to play with no accounts and no installs. Scores and preferences stay in your browser.</p>
                     <ul class="footer-socials" aria-label="Developer links">
                         <li><a href="https://github.com/hamzza07x" target="_blank" rel="noopener noreferrer" aria-label="Muhammad Hamza on GitHub (opens in a new tab)">${icons.globe}<span>GitHub</span></a></li>
                         <li><a href="https://hamzza07x-portfollio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Developer portfolio (opens in a new tab)">${icons.globe}<span>Portfolio</span></a></li>
