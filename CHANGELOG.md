@@ -22,6 +22,9 @@ Notable changes to Arcade Games Portal are recorded here. This project remains a
 - Updated Home, Explore, Categories, About, Updates, 404, `index.html` static fallback and FAQ / JSON-LD copy from five to six games; added Snow Rally to `sitemap.xml`, `llms.txt`, `updates.js` (2026-12-30 entry) and the main `README.md`.
 - Home "Explore games" and hero counts now derive from `games.length`; levels/stages total updated to 16.
 
+### Fixed
+- Mobile start-card legibility: at viewports up to 720 px, mode descriptions and bests, the kicker, control hint, start note and segmented controls render at 12 px, and segmented controls get a 40 px minimum height. Lighthouse mobile best-practices for `game.html` rose from 96 (failing `font-size`) to 100.
+
 ### Documentation
 - Added `Games/snow-rally/README.md`, `Games/snow-rally/ASSET-CREDITS.md` and `SNOW-RALLY-TEST-REPORT.md` (full QA, responsive, accessibility, performance and security evidence for this build).
 

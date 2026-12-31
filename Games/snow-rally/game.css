@@ -2057,11 +2057,21 @@
 
     .sr-mode small {
         grid-column: 2;
+        font-size: .75rem;
+        line-height: 1.42;
     }
 
     .sr-mode b {
         grid-column: 2;
         padding-top: .12rem;
+        font-size: .75rem;
+    }
+
+    .sr-kicker,
+    .sr-hint,
+    .sr-start__note {
+        font-size: .75rem;
+        line-height: 1.45;
     }
 
     .sr-options {
@@ -2107,7 +2117,9 @@
     }
 
     .sr-seg button {
-        padding: .3rem .6rem;
+        min-height: 40px;
+        padding: .32rem .66rem;
+        font-size: .75rem;
     }
 
     .sr-controls__grid {
